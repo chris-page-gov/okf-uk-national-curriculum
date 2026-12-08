@@ -1,5 +1,7 @@
 # Local AI comparison check
 
+Gemma 4 12B Instruct repeated all three conditions and scored 12/15, 12/15 and 14/15. [Gemma comparison, marks and replay](gemma-comparison.md)
+
 On 8 December 2026 the installed Ollama 0.40.21 client ran five cases against Qwen2.5 1.5B, quantisation Q4_K_M. Each request supplied short evidence cards from the comparison. Three factual criteria per case gave a maximum of 15 marks. The first run scored **6/15**, with no case answering all three parts. One revised prompt per case scored **9/15**, with the KS1 computing case answering all three parts.
 
 | Case | Initial | Retest | Main issue |
