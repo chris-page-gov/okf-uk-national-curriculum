@@ -1,0 +1,11 @@
+{
+  "bundle": "bundle/",
+  "okf_version": "0.3",
+  "files_checked": 7934,
+  "errors": 0,
+  "warnings": 0,
+  "info": 0,
+  "findings": [],
+  "validator": "1.0.0",
+  "operation": "validate"
+}

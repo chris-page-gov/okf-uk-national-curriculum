@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "consumer_revision": "0e608e350ae6a437ead2977749c9a5b148f8ebe2",
+  "consumer_version": "0.9.2",
+  "scope": "First edition compatibility window, two supported descriptor formats and one pinned consumer.",
+  "browser_receipt": "validation/browser.json",
+  "browser_sha256": "2cb26a89003d16dc66cc79179e736c0f96e947a8ef58408b2039d4fedf8910e1",
+  "fixtures": [
+    {
+      "path": "okf-explorer.json",
+      "sha256": "a6eff635f4c29a52932ff792f8db8504685b60314b2c531062d1493e62350d9b",
+      "schema": "okf-explorer-large-corpus.v1"
+    },
+    {
+      "path": "okf-bundle.json",
+      "sha256": "1e1128b3d3e1c7883babff302c68754a2ae8123e6fcc11b2548aefcead4a0629",
+      "schema": "okf-explorer-bundle.v0"
+    }
+  ]
+}

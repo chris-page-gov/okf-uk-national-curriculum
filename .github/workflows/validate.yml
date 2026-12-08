@@ -1,0 +1,30 @@
+name: Curriculum validation
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.13.4"
+      - if: github.event_name == 'pull_request'
+        env:
+          TRACKING_BASE: ${{ github.event.pull_request.base.sha }}
+        run: uv run --locked --script scripts/check_producer_tracking.py --base "$TRACKING_BASE"
+      - if: github.event_name != 'pull_request'
+        run: uv run --locked --script scripts/check_producer_tracking.py
+      - name: Install the locked producer environment
+        run: uv sync --locked --python 3.12
+      - name: Check the producer code
+        run: uv run --locked ruff check scripts --exclude check_producer_tracking.py
+      - name: Verify the graph, every source RDF file and both reader projections
+        run: |
+          uv run --locked python scripts/check.py
+          uv run --locked python scripts/source_graphs.py
+          uv run --locked python scripts/check_mcp.py
+          uv run --locked python scripts/release_checks.py

@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## Edition 0.1.0 — 8 December 2026
 
-- Created a disabled OKF repository bootstrap with explicit semantic and
-  publication migration boundaries.
+- Published the complete named-record graph for the England 2028 consultation draft, with original Turtle, source-faithful YAML-LD and JSON-LD, OKF 0.3 Markdown and qualified evidence-bearing relationships.
+- Added the atlas, large-corpus Explorer delivery, worked key stage 1 computing activity, command-line and read-only MCP interfaces.
+- Added the persona inventory, blind questions, additive marking harness, international research and repeatable producer and consumer checks. [Coverage and evidence](docs/verification.md)
+
+## Repository foundations — 8 December 2026
+
+- Created a disabled OKF repository bootstrap with explicit semantic and publication migration boundaries. BOOT-01 records the review in the repository status.

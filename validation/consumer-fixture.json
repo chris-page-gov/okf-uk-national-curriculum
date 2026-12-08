@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "consumer": {
+    "browser_lock_sha256": "6cb3ac16e53257534391dd0689b06dc97b65668560324233a708ac37b754fad3",
+    "python_lock_sha256": "178013482695c4462e2c80c9986c62043eecb8ea3c159aadfd0facd934ae7f79",
+    "repository": "https://github.com/chris-page-gov/okf-explorer",
+    "revision": "0e608e350ae6a437ead2977749c9a5b148f8ebe2",
+    "search_builder_sha256": "0efd88256ce84ab91a33e8554f8e91206127f3e70619655d1d671d250c6021c3"
+  },
+  "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+  "reproducibility": {
+    "status": "passed",
+    "files_compared": 11055,
+    "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+    "edition_manifest_sha256": "93fb2d4e53ef3fe541a3695b89e51ceeb3055d780734af3f4654b9e5584fdb04",
+    "explorer_manifest_sha256": "78dc41b039b8953aecca46d0c28edacd4309457925277f4c4be0e88d226fb479"
+  },
+  "browser_checks": [
+    "Atlas subject, stage and text search",
+    "Published source line",
+    "Outgoing example and separate status",
+    "Unknown record",
+    "Worked activity",
+    "Browser observation and weighted export using a synthetic response",
+    "Large Explorer overview and deep link",
+    "Small Explorer fixture",
+    "Filter URL restoration, no-match and reset",
+    "Graph control",
+    "Modified search data rejected in fresh browser"
+  ],
+  "negative_checks": [
+    "Verified source citation",
+    "Unknown record rejected",
+    "Incompatible filter gives no matches",
+    "Corrupt search index rejected"
+  ],
+  "browser_sha256": "2cb26a89003d16dc66cc79179e736c0f96e947a8ef58408b2039d4fedf8910e1"
+}

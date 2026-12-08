@@ -12,3 +12,5 @@ __pycache__/
 _site/
 generated/
 release-assurance/tmp/
+
+.ruff_cache/

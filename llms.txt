@@ -1,0 +1,18 @@
+# Draft national curriculum in England (2028)
+
+Independent read-only adaptation of Oak National Academy’s 0.1.0 source for the DfE consultation. The authoritative teaching curriculum and other UK nations require their own sources. Cite the pinned upstream Turtle block and identify this edition when answering.
+
+- Complete Explorer descriptor: okf-explorer.json
+- File and content digests: data/manifest.json
+- Every source RDF graph in equivalent YAML-LD and JSON-LD: data/rdf-sources.json
+- Source inventory: source/inventory.json
+- Human curriculum index: bundle/index.md
+- IRI to Markdown record: data/iri-routes.json
+- Worked question with source evidence: walkthrough.html
+- Read-only search, content and graph tools: scripts/mcp_server.py
+- CLI and MCP instructions: docs/ai-access.md
+- Persona questions and additive marking: docs/evaluation.md
+
+Follow scheme → content group → descriptor placements in their published direction, reversing a lookup only when labelled as incoming. Read the source status for each item, including examples. Where no year, week, prerequisite, attainment or cross-national alignment is stated, report the evidence gap.
+
+Contains public sector information licensed under the Open Government Licence v3.0.

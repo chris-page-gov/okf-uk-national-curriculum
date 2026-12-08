@@ -1,0 +1,41 @@
+# Verify the curriculum edition
+
+The source register pins the input revision and individual file digests. Verification starts from those bytes. A record count, an RDF graph comparison, a browser journey and a learner observation each answer a different question.
+
+| Question | Evidence |
+| --- | --- |
+| Does the entire Markdown tree satisfy core 0.3 and import into the deterministic Explorer projection? | [Core checker](../validation/core.json) and [guarded validator](../validation/guard.json) |
+| Was the original RDF preserved? | Each file has an isomorphic JSON-LD expansion, including blank nodes. The YAML-LD companion decodes to the same object. [File-level audit](../validation/source-rdf.json) · [Publisher SHACL report](../validation/upstream-shacl.nt) |
+| Can each directed relationship be traced? | The checker independently enumerates typed nodes and edges from the pinned RDF, checks each source and evidence hash, compares direct triples and reified statements, and verifies the runtime and every incident-route commitment. [Graph check](../validation/graph.json) · [Reconciler](../validation/reconciler.json) |
+| Do the facet counts describe the actual records? | [Facet report](../validation/facets.json) · [Classification plane](../domain-profile/facet-plane.json) |
+| Can a person or AI client reach the source? | [Real-browser journeys](../validation/browser.json) · [MCP transport journey](../validation/mcp.json) · [Evaluation and observed answers](evaluation.md) |
+| Can another build reproduce the edition? | [Independent double-build comparison](../validation/rebuild.json) · [Public deployment history](https://github.com/chris-page-gov/okf-uk-national-curriculum/deployments/github-pages) |
+
+## Rebuild locally
+
+Use Python 3.12 and the locked environment. In the following commands, the producer and Explorer are sibling checkouts. Use a clean separate Explorer checkout if your working copy has changes. The source inventory is already included.
+
+```sh
+git clone https://github.com/chris-page-gov/okf-explorer.git ../okf-explorer
+git -C ../okf-explorer checkout --detach 0e608e350ae6a437ead2977749c9a5b148f8ebe2
+uv sync --locked
+uv run --locked python scripts/build.py
+uv run --locked python scripts/build_explorer.py --explorer ../okf-explorer
+uv run --locked python scripts/editorial.py
+uv run --locked python scripts/check.py
+uv run --locked python scripts/check_mcp.py
+uv run --locked python scripts/release_checks.py
+uv run --locked python scripts/release_checks.py --compare /path/to/independent/rebuild
+```
+
+For an independent rebuild, repeat the two build commands with `--out /path/to/independent/rebuild`. Use the same `--out` option for the editorial builder. The comparison reads every generated file in the second directory and checks the two edition manifests. A changed source edition requires a new inventory and reviewed change to the corpus contract.
+
+The producer also runs Explorer’s `scripts/check_okf_03_source.py bundle --require-0.3`, `scripts/reconcile_okf_repositories.py --repo . --strict` and the domain profile and facet checkers from the pinned authoring kit. Run these with the dependencies and uv version in the Explorer lock. Its reconciler samples documents and relationships. The producer’s graph verifier checks the complete named graph. The semantic output contract uses the plain YAML-LD paths for cross-tool readability. Compressed copies are bound by the edition manifest.
+
+## Browser and publication
+
+Install the pinned Explorer app dependencies with `pnpm --dir ../okf-explorer/apps/okf-explorer install --frozen-lockfile`. Use installed Chrome. Run `node scripts/browser_check.cjs` against the public atlas and Explorer, or supply the producer and Explorer base URLs and an optional receipt filename. Set `EXPLORER_ROOT` if the pinned Explorer is elsewhere. The checks inspect the full descriptor, follow a source-backed statement, open the compact fixture and collect browser errors.
+
+Promote the exact committed files to the public default branch. GitHub Pages serves its root, with Jekyll disabled. Compare the Pages build revision with GitHub’s default-branch revision and compare the served descriptor and manifest SHA-256 values with the same Git objects. Exercise the public overview and record routes in a fresh browser. Keep observations with the release so a future change in the shared Explorer remains detectable.
+
+The producer does not collect learner data. Human observations, client answers and deterministic checks have distinct evidence records. [Research and evaluation](evaluation.md) · [Source rights](../LICENSE_DECISIONS.md)

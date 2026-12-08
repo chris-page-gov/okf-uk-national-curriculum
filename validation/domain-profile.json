@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "profile": "domain-profile/profile.json",
+  "sha256": "c4a25942baf5b3dd96376dd8d31904b8c969288f6656948d4f81d25a12c7333c",
+  "yaml_equivalence": "passed",
+  "validator": "pinned Explorer check_domain_profile.py"
+}
