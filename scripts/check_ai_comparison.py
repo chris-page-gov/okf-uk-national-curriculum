@@ -6,7 +6,8 @@ import yaml
 from ai_comparison import MISLEADING, PRIMARY, build, query
 from comparison_graph import BASE, RELATIONS
 from corpus import COMMIT, ROOT, N
-from rdflib import Graph, URIRef
+from jsonschema import Draft202012Validator, FormatChecker
+from rdflib import RDF, Dataset, URIRef
 
 
 def check():
@@ -178,12 +179,31 @@ def check():
             raise AssertionError("Invalid page accepted")
     linked = json.loads((ROOT / "data/ai-comparison.jsonld").read_bytes())
     assert yaml.safe_load((ROOT / "data/ai-comparison.yamlld").read_bytes()) == linked
-    graph = Graph().parse(data=json.dumps(linked), format="json-ld")
+    dataset = Dataset()
+    dataset.parse(data=json.dumps(linked), format="json-ld")
+    graph = dataset.graph(URIRef(linked["@id"]))
     assert (URIRef(misleading["iri"]), N.hasExample, URIRef(example["iri"])) in graph
     assert (URIRef(example["iri"]), URIRef(BASE + "draftStatus"), None) in graph
     ids = {n["@id"] for n in linked["@graph"]}
     assert len(ids) == len(linked["@graph"])
-    for node in linked["@graph"]:
+    entities = [node for node in linked["@graph"] if "route" in node]
+    assertions = [node for node in linked["@graph"] if "assertion_status" in node]
+    validator = Draft202012Validator(
+        json.loads(
+            (
+                ROOT / "profiles/bundle-wiki/v1/semantic-assertion.schema.json"
+            ).read_bytes()
+        ),
+        format_checker=FormatChecker(),
+    )
+    for edge in assertions:
+        validator.validate(edge)
+        triple = tuple(
+            URIRef(edge[field]) for field in ("source", "predicate", "target")
+        )
+        assert triple in graph
+        assert (URIRef(edge["@id"]), RDF.subject, triple[0]) in graph
+    for node in entities:
         for field in RELATIONS.keys() & node.keys():
             targets = node[field] if isinstance(node[field], list) else [node[field]]
             assert all(t["@id"] in ids for t in targets)
@@ -195,7 +215,8 @@ def check():
         and types.count("ai:AssessmentExample") == 13
     )
     descriptor = json.loads((ROOT / "data/ai-comparison-explorer.json").read_bytes())
-    assert len(descriptor["nodes"]) == len(ids)
+    assert len(descriptor["nodes"]) == len(entities)
+    assert len(descriptor["edges"]) == len(assertions)
     assert len({edge["id"] for edge in descriptor["edges"]}) == len(descriptor["edges"])
     for edge in descriptor["edges"]:
         for field in ("source", "target"):

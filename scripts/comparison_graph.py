@@ -1,10 +1,23 @@
 """Project the reviewed comparison into a graph with stable named resources."""
 
+import json
 from urllib.parse import quote
 
-from corpus import NS, N
+from build import OKF, PROFILE, assertion
+from corpus import NS, Corpus, N, digest, json_bytes
+from rdflib import URIRef
 
 BASE = NS + "data/ai-comparison.yamlld#"
+FACETS = {
+    "subject": "Subject",
+    "stage": "Key stage",
+    "domain": "Competency domain",
+    "draftStatus": "Curriculum status",
+    "classification": "Interpretation",
+    "intent": "Learning intent",
+    "publisher": "Publisher",
+}
+
 RELATIONS = {
     "contains": ("contains", "part of"),
     "framework": ("belongs to framework", "has item"),
@@ -379,15 +392,109 @@ def semantic(data):
                 if e["@id"] in source_ids
             ]
 
-    return {
-        "@context": {
+    context = json.loads((PROFILE / "semantic-context.jsonld").read_bytes())["@context"]
+    context["RelationshipAssertion"] = {
+        "@id": OKF + "RelationshipAssertion",
+        "@context": context["assertions"]["@context"],
+    }
+    context.update(
+        {
             "ai": BASE,
             "@vocab": BASE,
             "nc": str(N),
-            "label": "http://www.w3.org/2000/01/rdf-schema#label",
+            "route": "okf:route",
+            "meta": {"@id": "ai:readerMetadata", "@type": "@json"},
+            "semantic_facets": {"@id": "ai:readerFacets", "@type": "@json"},
+            "label": "rdfs:label",
             "edition": "http://purl.org/dc/terms/hasVersion",
             "licence": "http://purl.org/dc/terms/license",
             "evidence": "http://purl.org/dc/terms/source",
+        }
+    )
+    entities = [records[key] for key in sorted(records)]
+    for node in entities:
+        node["semantic_facets"] = {
+            key.lower(): node[key] for key in FACETS if node.get(key)
+        }
+        node["route"] = (
+            "records/" + node["@id"].rsplit("#", 1)[-1].rsplit("/", 1)[-1] + ".md"
+        )
+    return {
+        "@context": context,
+        "@id": BASE + "comparison",
+        "@type": "okf:Bundle",
+        "title": "AI curriculum evidence",
+        "meta": {
+            "title": "AI curriculum evidence",
+            "description": "Independent framework comparisons and consultation proposals",
+            "okf_version": "0.3",
+            "semantic_facet_presentation": {
+                "schema": "okf-semantic-facets.v1",
+                "facets": [{"key": k.lower(), "label": v} for k, v in FACETS.items()],
+            },
         },
-        "@graph": [records[k] for k in sorted(records)],
+        "okf_version": "0.3",
+        "@graph": entities + qualified_links(entities, data),
     }
+
+
+def qualified_links(entities, data):
+    """Bind each editorial projection to its source distribution and each DfE edge to its Turtle."""
+    corpus = Corpus()
+    dataset_sha = digest(json_bytes(data))
+    url = NS + "data/ai-comparison.json"
+    observed = "2026-12-08T10:04:49Z"
+    assertions = []
+    for node in entities:
+        source = node["@id"]
+        for field, (label, inverse) in RELATIONS.items():
+            values = node.get(field, [])
+            for item in values if isinstance(values, list) else [values]:
+                target = item["@id"]
+                if field.startswith("nc:"):
+                    assertions.append(
+                        assertion(corpus, URIRef(source), N[field[3:]], URIRef(target))
+                    )
+                    continue
+                predicate = BASE + field
+                sha = digest(json_bytes([source, predicate, target]))
+                ident = BASE + "edge-" + sha
+                assertions.append(
+                    {
+                        "@id": ident,
+                        "@type": ["RelationshipAssertion", "rdf:Statement"],
+                        "source": source,
+                        "target": target,
+                        "predicate": predicate,
+                        "kind": field,
+                        "label": label,
+                        "inverse_label": inverse,
+                        "assertion_scope": "real-world",
+                        "assertion_status": "normalized",
+                        "authority": {
+                            "class": "derived",
+                            "label": "Independent curriculum comparison",
+                            "source": url,
+                        },
+                        "derivation": NS + "scripts/comparison_graph.py",
+                        "observed_at": observed,
+                        "evidence": [
+                            {
+                                "@id": ident + "-evidence",
+                                "type": "EditorialProjection",
+                                "url": url,
+                                "source_artifact": "data/ai-comparison.json",
+                                "source_sha256": dataset_sha,
+                                "source_field": field,
+                                "source_value_sha256": sha,
+                                "source_value_hash_canonicalization": "UTF-8 compact JSON array of the source, predicate and target IRIs plus LF",
+                                "retrieved_at": observed,
+                            }
+                        ],
+                        "rights": {
+                            "source": NS + "LICENSE_DECISIONS.md",
+                            "assertion": "Independent projection. Each framework has its own attribution and reuse terms.",
+                        },
+                    }
+                )
+    return assertions

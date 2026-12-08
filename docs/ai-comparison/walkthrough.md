@@ -23,3 +23,9 @@ Call the read-only tool `curriculum_ai_comparison` with the fields below. The ov
 | `contributors` | `julia-adamson` | Confirmed appointment and source. Unresolved statement authorship is recorded in the evidence review. |
 
 The same records are available in the local JSON export for offline work. For example, `jq '.mapping_coverage["oecd-final"]' data/ai-comparison.json` reproduces the final edition denominator. [Downloadable evidence](../../data/ai-comparison.json)
+
+## Verify the graph itself
+
+The YAML-LD and JSON-LD files contain the same named RDF graph, identified by `https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#comparison`. Its 582 entities and 1,030 qualified relationships use the same routes as the compact Reader descriptor. A native curriculum relationship retains its original evidence and authority. The comparison’s normalised relationships link independently authored records and carry a checksum of the comparison data. The mapping record itself holds the alignment, direction, rationale and two source locators.
+
+In the key stage 1 example, Graph shows the England descriptor, the OECD competency, the mapping and the independent imagination proposal. The proposal points to the mapping as evidence. The graph does not assign that proposal to DfE. [Open YAML-LD in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fdata%2Fai-comparison.yamlld#records/eng-oecd-ks1-output.md)

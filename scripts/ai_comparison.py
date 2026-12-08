@@ -8,12 +8,9 @@ from functools import cache
 from pathlib import Path
 
 from build import yaml_bytes
-from comparison_graph import RELATIONS, semantic
+from comparison_graph import semantic
 from corpus import (
-    ATTRIBUTION,
     COMMIT,
-    NS,
-    OGL,
     ROOT,
     Corpus,
     N,
@@ -367,26 +364,11 @@ def build():
     }
 
 
-def explorer_bundle(data):
+def explorer_bundle(data, linked):
     """Project the editorial evidence graph through the existing small-bundle reader."""
-    root = NS + "data/ai-comparison.yamlld"
-    graph = semantic(data)["@graph"]
-    routes = {
-        node["@id"]: "records/"
-        + node["@id"].rsplit("#", 1)[-1].rsplit("/", 1)[-1]
-        + ".md"
-        for node in graph
-    }
+    graph = [row for row in linked["@graph"] if "route" in row]
+    routes = {row["@id"]: row["route"] for row in graph}
     nodes = {}
-    labels = {
-        "subject": "Subject",
-        "stage": "Key stage",
-        "domain": "Competency domain",
-        "draftStatus": "Curriculum status",
-        "classification": "Interpretation",
-        "intent": "Learning intent",
-        "publisher": "Publisher",
-    }
     for node in graph:
         iri = node["@id"]
         route = routes[iri]
@@ -458,9 +440,7 @@ def explorer_bundle(data):
             "id": route,
             "iri": iri,
             "semantic_iri": iri,
-            "semantic_facets": {
-                key.lower(): node[key] for key in labels if node.get(key)
-            },
+            "semantic_facets": node["semantic_facets"],
             "source_path": route,
             "section": "records",
             "core_role": "concept",
@@ -470,51 +450,18 @@ def explorer_bundle(data):
         }
     if len(set(routes.values())) != len(routes):
         raise ValueError("Duplicate Explorer route")
-    graph_by_id = {n["@id"]: n for n in graph}
-    edges = []
-    for node in graph:
-        subject = node["@id"]
-        for predicate, (label, inverse) in RELATIONS.items():
-            values = node.get(predicate, [])
-            for value in values if isinstance(values, list) else [values]:
-                target = value["@id"]
-                native = predicate.startswith("nc:")
-                cited = node.get("evidence") or graph_by_id[target].get("evidence", [])
-                url = cited[0]["@id"] if cited else NS + "docs/ai-comparison/README.md"
-                edges.append(
-                    {
-                        "id": root
-                        + "#edge-"
-                        + digest(json_bytes([subject, predicate, target]))[:24],
-                        "source": routes[subject],
-                        "source_iri": subject,
-                        "target": routes[target],
-                        "target_iri": target,
-                        "predicate": str(N[predicate[3:]])
-                        if predicate.startswith("nc:")
-                        else root + "#" + predicate,
-                        "kind": predicate,
-                        "label": label,
-                        "inverse_label": inverse,
-                        "assertion_status": "official" if native else "editorial",
-                        "assertion_scope": "real-world",
-                        "authority": {
-                            "class": "official" if native else "editorial",
-                            "label": "Department for Education · consultation draft"
-                            if native
-                            else "Independent curriculum comparison",
-                            "source": url,
-                        },
-                        "evidence": [{"url": r["@id"]} for r in cited]
-                        or [{"url": url}],
-                        "rights": {
-                            "source": OGL if native else NS + "LICENSE_DECISIONS.md",
-                            "assertion": ATTRIBUTION
-                            if native
-                            else "Source-specific terms and attribution are recorded for each framework.",
-                        },
-                    }
-                )
+    edges = [
+        {
+            **edge,
+            "id": edge["@id"],
+            "source_iri": edge["source"],
+            "target_iri": edge["target"],
+            "source": routes[edge["source"]],
+            "target": routes[edge["target"]],
+        }
+        for edge in linked["@graph"]
+        if "assertion_status" in edge
+    ]
     return {
         "schema": "okf-explorer-bundle.v0",
         "kind": "okf-bundle",
@@ -522,15 +469,7 @@ def explorer_bundle(data):
         "version": "0.1.0",
         "bundle_id": "england-curriculum-ai-comparison",
         "snapshot": digest(json_bytes(data)),
-        "meta": {
-            "title": "AI curriculum evidence",
-            "semantic_facet_presentation": {
-                "schema": "okf-semantic-facets.v1",
-                "facets": [{"key": k.lower(), "label": v} for k, v in labels.items()],
-            },
-            "description": "Independent framework comparisons and consultation proposals",
-            "okf_version": "0.3",
-        },
+        "meta": linked["meta"],
         "nodes": nodes,
         "edges": edges,
     }
@@ -735,7 +674,7 @@ if __name__ == "__main__":
         ("ai-comparison.json", json_bytes(result)),
         ("ai-comparison.yamlld", yaml_bytes(linked)),
         ("ai-comparison.jsonld", json_bytes(linked)),
-        ("ai-comparison-explorer.json", json_bytes(explorer_bundle(result))),
+        ("ai-comparison-explorer.json", json_bytes(explorer_bundle(result, linked))),
     ):
         path = args.out / "data" / filename
         if args.check:
