@@ -19,7 +19,7 @@
     "Large Explorer overview and deep link",
     "Small Explorer fixture",
     "Filter URL restoration, no-match and reset",
-    "Graph control",
+    "Large graph neighbourhood with named metadata endpoints",
     "Modified search data rejected in fresh browser"
   ],
   "console_errors": []

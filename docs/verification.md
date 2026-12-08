@@ -42,3 +42,5 @@ Promote the exact committed files to the public default branch. GitHub Pages ser
 The producer does not collect learner data. Human observations, client answers and deterministic checks have distinct evidence records. [Research and evaluation](evaluation.md) · [Source rights](../LICENSE_DECISIONS.md)
 
 The complete Explorer descriptor reports zero publisher resource records. The independent activity and its teaching and assessment links are distributed separately from the official curriculum graph. The persona graph has its own counts and evidence. [Teaching resource](../examples/learning.jsonld) · [Persona graph check](../validation/evaluation-graph.json)
+
+Every reader-generated format, topic and tag has an entry in the endpoint label index. The producer checks these labels across every record shard. The real graph journey opens the selected computing descriptor, waits for its neighbourhood to draw and checks that each endpoint has a label.

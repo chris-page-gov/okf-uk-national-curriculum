@@ -4,6 +4,7 @@ import gzip
 import json
 import sys
 from collections import Counter, defaultdict
+from urllib.parse import quote
 
 import yaml
 from corpus import COMMIT, ID, ROOT, SOURCE, Corpus, N, digest, json_bytes
@@ -228,6 +229,26 @@ def check():
             projected.add((s, predicate, o))
             require([p, row[0]] in reader.read(slug)["in"], "Incoming link differs")
     require(projected == expected, "Reader edge coverage differs")
+    labels = read("data/explorer/labels.json")
+    label_routes = {entry["route"]: entry["label"] for entry in labels["entries"]}
+    require(
+        len(label_routes) == len(labels["entries"]), "Duplicate endpoint label route"
+    )
+    for chunk in sorted((ROOT / "data/explorer").glob("records-*.json.gz")):
+        for record in read(chunk):
+            require(bool(label_routes.get(record["route"])), "Missing record label")
+            for kind, field in (
+                ("format", "formats"),
+                ("topic", "topics"),
+                ("tag", "tags"),
+            ):
+                for value in record[field]:
+                    route = kind + "/" + quote(value, safe="")
+                    require(
+                        label_routes.get(route) == value,
+                        "Missing metadata label: " + route,
+                    )
+
     return {
         "revision": COMMIT,
         "source_files": len(c.files),
@@ -238,6 +259,7 @@ def check():
         "runtime_rows": len(added),
         "bound_incident_routes": len(committed),
         "isolated_routes": len(independent) - len(committed),
+        "labelled_explorer_endpoints": len(label_routes),
         "source_field_note": "Named-to-named edges receive qualified assertions. Original Turtle also preserves blank nodes, language, datatypes, DCAT and SHACL.",
         "scope": "Deterministic structural and provenance checks. Classroom and human marking are recorded separately.",
     }

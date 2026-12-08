@@ -6,6 +6,7 @@ import importlib.util
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 from build import compressed
 from corpus import NS, ROOT, STAMP, digest, json_bytes
@@ -109,6 +110,27 @@ def build(root, tooling):
         k: [{"value": v, "count": n} for v, n in sorted(values.items())]
         for k, values in facet_counts.items()
     }
+    metadata = {
+        (kind, value)
+        for kind, field in (("format", "formats"), ("topic", "topics"), ("tag", "tags"))
+        for record in records
+        for value in record[field]
+    }
+    for kind, value in sorted(metadata):
+        route = kind + "/" + quote(value, safe="")
+        entries.append(
+            {
+                "route": route,
+                "iri": NS + "index.html#metadata-" + route,
+                "label": value,
+                "language": "en-GB",
+                "type": kind,
+                "label_authority": {
+                    "class": "domain-profile",
+                    "source": NS + "domain-profile/profile.yaml",
+                },
+            }
+        )
     facets = put("data/explorer/facets.json", facet_rows)
     entries.append(
         {

@@ -58,7 +58,7 @@ async function run() {
     assert.equal(observation.weighted_score,observation.weighted_max);
     assert.equal(observation.answer,'Browser test response, used only to check the marking controls.');
     const base = new URL(explorer);
-    base.searchParams.set('bundle', base.origin === descriptor.origin ? descriptor.pathname : descriptor.href);
+    base.searchParams.set('bundle', descriptor.protocol === 'http:' && base.origin === descriptor.origin ? descriptor.pathname : descriptor.href);
     await page.goto(base.href);
     await expect(page.getByText('7,932',{exact:true}).first()).toBeVisible({timeout:35000});
     await expect(page.getByText('38,918',{exact:true}).first()).toBeVisible();
@@ -67,10 +67,12 @@ async function run() {
     await expect(page.getByRole('link',{name:/Open source JSON/}).first()).toHaveAttribute('href',new RegExp(source),{timeout:30000});
     const graphButton = page.getByRole('button',{name:'Graph',exact:true}).last();
     await graphButton.click();
-    await expect(page.locator('body')).toContainText(/graph/i);
+    await expect(page.getByLabel('Large corpus graph')).toBeVisible();
+    await expect(page.locator('body')).toContainText('nodes directly related to');
+    await expect(page.locator('body')).not.toContainText('Missing label');
     const companion = new URL(explorer);
     const small = new URL('okf-bundle.json',site);
-    companion.searchParams.set('bundle',companion.origin === small.origin ? small.pathname : small.href);
+    companion.searchParams.set('bundle',small.protocol === 'http:' && companion.origin === small.origin ? small.pathname : small.href);
     await page.goto(companion.href);
     await expect(page.locator('body')).toContainText(/artificial intelligence|AI in key stage 1/i,{timeout:25000});
     const fresh = await browser.newPage();
@@ -79,7 +81,7 @@ async function run() {
     await expect(fresh.locator('#message')).toContainText('Checksum mismatch');
     await fresh.close();
     assert.deepEqual(errors,[]);
-    const receipt = {status:'passed',browser:browser.version(),scope:site.startsWith('http://127.')?'local pinned Explorer and producer':'public Pages and public Explorer',source_revision:source,overview_records:7932,overview_relationships:38918,record,example,source:href,checks:['Atlas subject, stage and text search','Published source line','Per-edge qualified assertion, native predicate, hash and source','Outgoing example and separate status','Unknown record','Worked activity','Browser observation and weighted export using a synthetic response','Large Explorer overview and deep link','Small Explorer fixture','Filter URL restoration, no-match and reset','Graph control','Modified search data rejected in fresh browser'],console_errors:errors};
+    const receipt = {status:'passed',browser:browser.version(),scope:site.startsWith('http://127.')?'local pinned Explorer and producer':'public Pages and public Explorer',source_revision:source,overview_records:7932,overview_relationships:38918,record,example,source:href,checks:['Atlas subject, stage and text search','Published source line','Per-edge qualified assertion, native predicate, hash and source','Outgoing example and separate status','Unknown record','Worked activity','Browser observation and weighted export using a synthetic response','Large Explorer overview and deep link','Small Explorer fixture','Filter URL restoration, no-match and reset','Large graph neighbourhood with named metadata endpoints','Modified search data rejected in fresh browser'],console_errors:errors};
     const output=JSON.stringify(receipt,null,2)+'\n';
     if(report) fs.writeFileSync(report,output);
     process.stdout.write(output);

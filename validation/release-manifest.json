@@ -7,15 +7,15 @@
   "artifacts": [
     {
       "path": "validation/digests/control-plane.json",
-      "sha256": "3da56fcd60c1cb68cd3733682f01f93470a997294e6129f89952a98dd92d1244"
+      "sha256": "d3b23dd6c30c115f6593285964f9d1808e4020ed75555fddacf7d6bca6bb0260"
     },
     {
       "path": "validation/digests/data-plane.json",
-      "sha256": "74a296b8663e6e8c024e9f8ff1c8c2cb764fab0a50820fdc1d5545a19e2670fb"
+      "sha256": "acfc81ce668f567613178f057aa230f76270d7c9b01b4e49eaff283e72848479"
     },
     {
       "path": "validation/digests/presentation-plane.json",
-      "sha256": "713038475bf0bc5bab9694c6284d7ee2d5e4c4445bd198893ff8c5edb5dfef31"
+      "sha256": "e8dbf72f65fda55c287f866f232822f89a6c189d2332c097e303707c41c96950"
     }
   ]
 }

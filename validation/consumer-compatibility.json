@@ -4,11 +4,11 @@
   "consumer_version": "0.9.2",
   "scope": "First edition compatibility window, two supported descriptor formats and one pinned consumer.",
   "browser_receipt": "validation/browser.json",
-  "browser_sha256": "7b6821c35e2dcbd8608fa2ba92d3959e9bb1ab377bfae8de772ca89c167758ec",
+  "browser_sha256": "6c9099d7afff1940192b961e14a5eaaf32b988bc42c546cd52a4e369b76898e9",
   "fixtures": [
     {
       "path": "okf-explorer.json",
-      "sha256": "a6eff635f4c29a52932ff792f8db8504685b60314b2c531062d1493e62350d9b",
+      "sha256": "9f033ffc880df970b9d00ec099ea776a97d2b7a2c38cc54b8f597678cbf04465",
       "schema": "okf-explorer-large-corpus.v1"
     },
     {
