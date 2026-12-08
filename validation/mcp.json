@@ -5,6 +5,7 @@
   "status": "passed",
   "transport": "stdio",
   "tools": [
+    "curriculum_ai_comparison",
     "curriculum_links",
     "curriculum_trail",
     "list_curriculum_questions",

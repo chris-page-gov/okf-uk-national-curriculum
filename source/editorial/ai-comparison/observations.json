@@ -1,0 +1,86 @@
+[
+  {
+    "id": "metr-q4",
+    "type": "capability-observation",
+    "title": "Technical agents and judgement",
+    "date": "2026-11-20",
+    "publisher": "METR",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+    "locator": "Sections 3.B.2 and 3.C.1, Tables 1 and 3",
+    "method": "Independent task-suite evaluation on public models through GPT-6 Astra and Claude Opus 5.5, with human baselines and task verifiability analysis.",
+    "finding": "Measured horizons rose on the combined task suite. Results for subjective judgement and sparse feedback were weaker than for tasks with clearer feedback.",
+    "limitations": "Technical task-suite findings depend on task mix, scaffolding and the method for estimating human duration. They do not establish reliable general autonomy or educational outcomes."
+  },
+  {
+    "id": "bastani-high-school",
+    "type": "research-finding",
+    "title": "Assisted practice and independent mathematics performance",
+    "date": "2025-06-25",
+    "publisher": "PNAS",
+    "url": "https://doi.org/10.1073/pnas.2422633122",
+    "locator": "Abstract and Results, Figure 2",
+    "method": "Classroom experiment comparing ordinary GPT-4 chat, a hint-oriented GPT-4 tutor and a comparison condition in secondary mathematics.",
+    "finding": "Both AI conditions improved assisted practice. Unguarded chat use reduced later unassisted performance. The hint-oriented condition largely avoided this loss.",
+    "limitations": "One school context and subject. The study does not establish effects for English schools or other AI products."
+  },
+  {
+    "id": "kestin-tutor",
+    "type": "research-finding",
+    "title": "Designed tutoring in undergraduate physics",
+    "date": "2025",
+    "publisher": "Scientific Reports",
+    "url": "https://doi.org/10.1038/s41598-025-97652-6",
+    "locator": "Abstract, Methods and Results",
+    "method": "Randomised crossover comparison of a designed AI tutor and classroom active learning in an undergraduate physics course.",
+    "finding": "The tutor condition showed higher short-term learning gains in the study.",
+    "limitations": "Undergraduate population and specific lessons. Sustained classroom impact and school-aged transfer remain open."
+  },
+  {
+    "id": "ico-edtech",
+    "type": "regulatory-observation",
+    "title": "Children’s data in education technology",
+    "date": "2026",
+    "publisher": "Information Commissioner’s Office",
+    "url": "https://ico.org.uk/media2/13yfm55z/edtech-examined-key-findings-from-our-audits.pdf",
+    "locator": "Foreword and key findings",
+    "method": "Consensual audits of 28 education technology providers during 2024 and 2025.",
+    "finding": "Auditors found gaps in role identification, data flows, minimisation, retention and impact assessment.",
+    "limitations": "Provider audit evidence. It does not estimate risk or compliance for an individual product or quantify AI-specific exposure."
+  },
+  {
+    "id": "iea-energy-2026",
+    "type": "capability-observation",
+    "title": "Energy use and demand",
+    "date": "2026-04-16",
+    "publisher": "International Energy Agency",
+    "url": "https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions",
+    "locator": "2025 electricity demand and projections",
+    "method": "International energy data and separate modelling of future demand.",
+    "finding": "The IEA estimated that data-centre electricity demand increased by 17% in 2025. Its 2030 estimates are projections.",
+    "limitations": "Sector estimates cannot allocate resource use to a particular lesson or individual prompt."
+  },
+  {
+    "id": "aisi-agent-tools",
+    "type": "capability-observation",
+    "title": "Availability of agent tools",
+    "date": "2026",
+    "publisher": "AI Security Institute",
+    "url": "https://www.aisi.gov.uk/blog/how-are-ai-agents-used-evidence-from-177000-ai-agent-tools",
+    "locator": "Method and findings",
+    "method": "Observational analysis of 177,436 published MCP tools in public repositories created between November 2024 and February 2026.",
+    "finding": "Published agent tools enable consequential actions. The analysis supports teaching permission boundaries and reviewing actions before execution.",
+    "limitations": "Publication is a proxy for availability. It is not a measure of usage in schools or reliability in a classroom."
+  },
+  {
+    "id": "openai-multimodal",
+    "type": "vendor-observation",
+    "title": "Text and image input of GPT-6.2",
+    "date": "2026-11-17",
+    "publisher": "OpenAI",
+    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "locator": "17 November 2026, GPT-6.2 Astra and GPT-6.2 Sol in the API",
+    "method": "Vendor product release notes specifying modalities and interfaces.",
+    "finding": "Both listed models accept text and image input and return text through the API.",
+    "limitations": "Product functionality does not validate image interpretation, accessibility, source accuracy or performance for children."
+  }
+]

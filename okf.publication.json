@@ -380,6 +380,54 @@
         "check_command_ids": [
           "check-case-comparisons"
         ]
+      },
+      {
+        "path": "data/ai-comparison.json",
+        "role": "other",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-ai-comparison"
+        ],
+        "check_command_ids": [
+          "check-ai-comparison"
+        ]
+      },
+      {
+        "path": "data/ai-comparison.yamlld",
+        "role": "semantic-yaml-ld",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-ai-comparison"
+        ],
+        "check_command_ids": [
+          "check-ai-comparison"
+        ]
+      },
+      {
+        "path": "data/ai-comparison.jsonld",
+        "role": "semantic-json-ld",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-ai-comparison"
+        ],
+        "check_command_ids": [
+          "check-ai-comparison"
+        ]
+      },
+      {
+        "path": "data/ai-comparison-explorer.json",
+        "role": "explorer-runtime",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-ai-comparison"
+        ],
+        "check_command_ids": [
+          "check-ai-comparison"
+        ]
       }
     ]
   },
@@ -428,12 +476,15 @@
       "paths": [
         "bundle/**",
         "data/linked/**",
-        "data/rdf/**"
+        "data/rdf/**",
+        "data/ai-comparison.*"
       ],
       "command_ids": [
         "build-core",
         "check-graph",
-        "build-evaluation"
+        "build-evaluation",
+        "build-ai-comparison",
+        "check-ai-comparison"
       ]
     },
     {
@@ -466,7 +517,8 @@
         "source/editorial/worked-answers.json",
         "scripts/walkthroughs.py",
         "data/walkthrough*",
-        "source/editorial/timelines.json"
+        "source/editorial/timelines.json",
+        "ai-comparison.html"
       ],
       "command_ids": [
         "build-editorial",
@@ -705,6 +757,32 @@
         "source": "docs/maintainer.md",
         "review_status": "reviewed-local-guidance",
         "network": "bounded-read",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "build-ai-comparison",
+        "kind": "build",
+        "planes": [
+          "semantic"
+        ],
+        "command": "uv run --locked python scripts/ai_comparison.py",
+        "source": "docs/ai-comparison/README.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-ai-comparison",
+        "kind": "check",
+        "planes": [
+          "semantic"
+        ],
+        "command": "uv run --locked python scripts/ai_comparison.py --check",
+        "source": "docs/ai-comparison/README.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
         "mutates": "none",
         "timeout_minutes": 5
       }

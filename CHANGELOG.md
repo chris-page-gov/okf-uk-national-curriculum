@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added an independently authored AI curriculum comparison with versioned framework metadata, scoped inventory, evidence-linked mappings, browser and MCP access and working consultation documents. [Comparison evidence](docs/ai-comparison/README.md)
+
 ## Edition 0.2.0 — 8 December 2026
 
 - Added 90 source-linked question walkthroughs with case-specific worked answers, task timelines and a filterable graph of all 38,918 directed relationships. [Walkthroughs](docs/walkthroughs.md)

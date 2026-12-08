@@ -139,6 +139,26 @@ async function check(page, site, report) {
     cases_without_horizontal_overflow:cases.length, complete_graph_edges:38918, sample_bookmark:bookmark,
     filtered_result:filtered, assertion_verified:true, accessibility, console_errors:errors};
 }
+async function checkComparison(context, site) {
+  const comparison = await context.newPage();
+  try {
+    await comparison.goto(new URL('ai-comparison.html', site).href);
+    await expect(comparison.locator('#comparison')).toBeVisible();
+    await comparison.locator('select[name="subject"]').selectOption('Citizenship');
+    await expect(comparison.locator('#counts')).toHaveText('1–1 of 1');
+    await expect(comparison.locator('#results a').first()).toHaveAttribute('href', /bbeadfe17683104f1cefe6bbd226fbb6de5a6870.*#L/);
+    await comparison.locator('#view').selectOption('progression');
+    await expect(comparison.locator('#results > li')).toHaveCount(4);
+    await expect(comparison.locator('#results')).toContainText('Pupils are not required to operate AI tools independently');
+    await comparison.locator('#view').selectOption('ledger');
+    await comparison.locator('select[name="subject"]').selectOption('Music');
+    await comparison.getByRole('button', {name:'Next', exact:true}).click();
+    await expect(comparison.locator('#counts')).toHaveText(/^11–20 of /);
+    await comparison.setViewportSize({width:390,height:844});
+    const overflow = await comparison.locator('body').evaluate(body => body.scrollWidth > innerWidth + 1);
+    assert(!overflow, 'Comparison ledger overflows on a phone');
+  } finally { await comparison.close(); }
+}
 async function main() {
   const [target='--local', report] = process.argv.slice(2);
   const server = target === '--local' ? await localServer() : null;
@@ -148,6 +168,7 @@ async function main() {
     const context = await browser.newContext({viewport:{width:1280,height:900}});
     const page = await context.newPage();
     const result = await check(page, server?.url || target, report);
+    if (server) await checkComparison(context, server.url);
     if (report) fs.writeFileSync(report, JSON.stringify(result, null, 2) + '\n');
     console.log(result.checked + ' question journeys passed on desktop and mobile; ' + result.filtered_result);
   } finally {try { await browser?.close(); } finally { server?.close(); }}

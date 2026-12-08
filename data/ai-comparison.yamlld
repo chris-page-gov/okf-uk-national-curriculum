@@ -1,0 +1,819 @@
+'@context':
+  ai: https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#
+  label: http://www.w3.org/2000/01/rdf-schema#label
+  edition: http://purl.org/dc/terms/hasVersion
+  evidence: http://purl.org/dc/terms/source
+  licence: http://purl.org/dc/terms/license
+  '@vocab': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#
+'@graph':
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students
+  '@type': ai:Framework
+  label: AI competency framework for students
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+  licence:
+    '@id': https://creativecommons.org/licenses/by-sa/3.0/igo/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers
+  '@type': ai:Framework
+  label: AI competency framework for teachers
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+  licence:
+    '@id': https://creativecommons.org/licenses/by-sa/3.0/igo/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final
+  '@type': ai:Framework
+  label: Empowering Learners for the Age of AI
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+  licence:
+    '@id': https://creativecommons.org/licenses/by/4.0/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-review
+  '@type': ai:Framework
+  label: Empowering Learners for the Age of AI — Review Draft
+  edition: 2025-05
+  evidence:
+  - '@id': https://ailiteracyframework.org/wp-content/uploads/2025/05/AILitFramework_ReviewDraft.pdf
+  licence:
+    '@id': https://creativecommons.org/licenses/by-sa/4.0/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency
+  '@type': ai:Framework
+  label: The AI Fluency Framework
+  edition: '2025'
+  evidence:
+  - '@id': https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf
+  licence:
+    '@id': https://creativecommons.org/licenses/by-nc-sa/4.0/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human
+  '@type': ai:CompetencyDomain
+  label: Human-centred mindset
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics
+  '@type': ai:CompetencyDomain
+  label: Ethics of AI
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques
+  '@type': ai:CompetencyDomain
+  label: AI techniques and applications
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design
+  '@type': ai:CompetencyDomain
+  label: AI system design
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human
+  '@type': ai:CompetencyDomain
+  label: Human-centred mindset
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics
+  '@type': ai:CompetencyDomain
+  label: Ethics of AI
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-foundations
+  '@type': ai:CompetencyDomain
+  label: AI foundations and applications
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-foundations-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-foundations-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-foundations-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-pedagogy
+  '@type': ai:CompetencyDomain
+  label: AI pedagogy
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-pedagogy-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-pedagogy-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-pedagogy-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-development
+  '@type': ai:CompetencyDomain
+  label: AI for professional development
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-development-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-development-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-development-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage
+  '@type': ai:CompetencyDomain
+  label: Engage with AI
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-4
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-5
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-6
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-7
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create
+  '@type': ai:CompetencyDomain
+  label: Create with AI
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-4
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage
+  '@type': ai:CompetencyDomain
+  label: Manage AI
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-4
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape
+  '@type': ai:CompetencyDomain
+  label: Shape AI
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-4
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency
+  '@type': ai:CompetencyDomain
+  label: AI fluency
+  framework:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency
+  contains:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-4
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-1
+  '@type': ai:competency
+  label: Human agency
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-2
+  '@type': ai:competency
+  label: Human accountability
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-3
+  '@type': ai:competency
+  label: Citizenship in the era of AI
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-1
+  '@type': ai:competency
+  label: Embodied ethics
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-2
+  '@type': ai:competency
+  label: Safe and responsible use
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-3
+  '@type': ai:competency
+  label: Ethics by design
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques-1
+  '@type': ai:competency
+  label: AI foundations
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques-2
+  '@type': ai:competency
+  label: Application skills
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques-3
+  '@type': ai:competency
+  label: Creating AI tools
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design-1
+  '@type': ai:competency
+  label: Problem scoping
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design-2
+  '@type': ai:competency
+  label: Architecture design
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design-3
+  '@type': ai:competency
+  label: Iteration and feedback loops
+  edition: '2024'
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human-1
+  '@type': ai:competency
+  label: Human agency
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human-2
+  '@type': ai:competency
+  label: Human accountability
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human-3
+  '@type': ai:competency
+  label: Social responsibility
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics-1
+  '@type': ai:competency
+  label: Ethical principles
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics-2
+  '@type': ai:competency
+  label: Safe and responsible use
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics-3
+  '@type': ai:competency
+  label: Co-creating ethical rules
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-foundations-1
+  '@type': ai:competency
+  label: Basic AI techniques and applications
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-foundations-2
+  '@type': ai:competency
+  label: Application skills
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-foundations-3
+  '@type': ai:competency
+  label: Creating with AI
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-pedagogy-1
+  '@type': ai:competency
+  label: AI-assisted teaching
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-pedagogy-2
+  '@type': ai:competency
+  label: AI–pedagogy integration
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-pedagogy-3
+  '@type': ai:competency
+  label: AI-enhanced pedagogical transformation
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-development-1
+  '@type': ai:competency
+  label: AI enabling lifelong professional learning
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-development-2
+  '@type': ai:competency
+  label: AI to enhance organisational learning
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-development-3
+  '@type': ai:competency
+  label: AI to support professional transformation
+  edition: '2024'
+  evidence:
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-1
+  '@type': ai:competency
+  label: Spot where AI influences everyday activity
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-2
+  '@type': ai:competency
+  label: Explain AI operation and common mistaken beliefs
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-3
+  '@type': ai:competency
+  label: Decide whether to keep, edit or discard an output
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-4
+  '@type': ai:competency
+  label: Examine how recommendations shape what people see
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-5
+  '@type': ai:competency
+  label: Compare energy and material costs
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-6
+  '@type': ai:competency
+  label: Explain how AI can reinforce social bias
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-7
+  '@type': ai:competency
+  label: Judge AI uses against values and ethics
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-1
+  '@type': ai:competency
+  label: Build on your own idea by exploring other perspectives
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-2
+  '@type': ai:competency
+  label: Make and combine prototypes with different AI tools
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-3
+  '@type': ai:competency
+  label: Use generated feedback to revise and reflect
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-4
+  '@type': ai:competency
+  label: Examine authenticity and ownership when AI is involved
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-1
+  '@type': ai:competency
+  label: Decide if a task merits AI
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-2
+  '@type': ai:competency
+  label: Choose a suitable AI approach
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-3
+  '@type': ai:competency
+  label: Break down work to decide where to delegate and where to collaborate
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-4
+  '@type': ai:competency
+  label: Review the use of AI while solving a problem
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-1
+  '@type': ai:competency
+  label: Investigate purpose, intended users and system limits
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-2
+  '@type': ai:competency
+  label: Test a system against criteria and user feedback
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-3
+  '@type': ai:competency
+  label: Consider how data and information flows affect system design
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-4
+  '@type': ai:competency
+  label: Improve a system in the interests of people and society
+  edition: '2026-06-18'
+  evidence:
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-1
+  '@type': ai:competency
+  label: Delegation
+  edition: '2025'
+  evidence:
+  - '@id': https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-2
+  '@type': ai:competency
+  label: Description
+  edition: '2025'
+  evidence:
+  - '@id': https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-3
+  '@type': ai:competency
+  label: Discernment
+  edition: '2025'
+  evidence:
+  - '@id': https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-4
+  '@type': ai:competency
+  label: Diligence
+  edition: '2025'
+  evidence:
+  - '@id': https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#metr-q4
+  '@type': ai:capability-observation
+  label: Technical agents and judgement
+  edition: '2026-11-20'
+  evidence:
+  - '@id': https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#bastani-high-school
+  '@type': ai:research-finding
+  label: Assisted practice and independent mathematics performance
+  edition: '2025-06-25'
+  evidence:
+  - '@id': https://doi.org/10.1073/pnas.2422633122
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#kestin-tutor
+  '@type': ai:research-finding
+  label: Designed tutoring in undergraduate physics
+  edition: '2025'
+  evidence:
+  - '@id': https://doi.org/10.1038/s41598-025-97652-6
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#ico-edtech
+  '@type': ai:regulatory-observation
+  label: Children’s data in education technology
+  edition: '2026'
+  evidence:
+  - '@id': https://ico.org.uk/media2/13yfm55z/edtech-examined-key-findings-from-our-audits.pdf
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#iea-energy-2026
+  '@type': ai:capability-observation
+  label: Energy use and demand
+  edition: '2026-04-16'
+  evidence:
+  - '@id': https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#aisi-agent-tools
+  '@type': ai:capability-observation
+  label: Availability of agent tools
+  edition: '2026'
+  evidence:
+  - '@id': https://www.aisi.gov.uk/blog/how-are-ai-agents-used-evidence-from-177000-ai-agent-tools
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#openai-multimodal
+  '@type': ai:vendor-observation
+  label: Text and image input of GPT-6.2
+  edition: '2026-11-17'
+  evidence:
+  - '@id': https://help.openai.com/en/articles/9624314-model-release-notes
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  '@type': ai:curriculum-record
+  label: understand that information produced by AI technology may be incorrect or misleading
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-evaluate-how-the-selection-and-quality-of-training-data-61b86ff2
+  '@type': ai:curriculum-record
+  label: evaluate how the selection and quality of training data affect the predictions made by AI technology
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L268
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-explain-the-benefits-and-challenges-that-ai-technology-da07c487
+  '@type': ai:curriculum-record
+  label: explain the benefits and challenges that AI technology creates for individuals and society and the importance of human supervision
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L380
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-the-environmental-impact-of-training-and-running-8f1cf77c
+  '@type': ai:curriculum-record
+  label: understand the environmental impact of training and running AI technology and how it can be minimised
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L840
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-use-ai-technology-responsibly-making-informed-judgements-8ee23076
+  '@type': ai:curriculum-record
+  label: use AI technology responsibly, making informed judgements about when and how to use it, applying iterative development practices, and critically evaluating AI-generated outputs and their effects
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L872
+- '@id': https://nationalcurriculum.uk/id/2028/example-c92a6d12
+  '@type': ai:curriculum-record
+  label: Example - 1
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L1251
+- '@id': https://nationalcurriculum.uk/id/2028/example-e0ae2ac0
+  '@type': ai:curriculum-record
+  label: Example - 1
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L1418
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-8c9b57fb
+  '@type': ai:curriculum-record
+  label: Guidance - 2
+  edition: bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl#L6583
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-unesco-ks1-output
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-2
+  classification: partially-aligned
+  rationale: Recognising that output may be false is one part of responsible use. The statement asks for understanding and provides no observed test of safe use.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-oecd-ks1-output
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-3
+  classification: partially-aligned
+  rationale: Awareness of misleading information prepares a pupil to judge an output. It does not require evaluating and acting on a specific output.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-oecd-ks2-training
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-evaluate-how-the-selection-and-quality-of-training-data-61b86ff2
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-3
+  classification: partially-aligned
+  rationale: The draft requires evaluating how training data affects predictions. The benchmark includes this consideration within the broader activity of designing a system.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L268
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-unesco-ks3-supervision
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-explain-the-benefits-and-challenges-that-ai-technology-da07c487
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-2
+  classification: partially-aligned
+  rationale: Explaining why supervision matters supports human accountability. Applying accountability to a real decision is broader.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L380
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-oecd-ks3-environment
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-the-environmental-impact-of-training-and-running-8f1cf77c
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-5
+  classification: partially-aligned
+  rationale: Both recognise environmental costs. OECD and the European Commission go further by asking learners to compare resource use between systems.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L840
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-oecd-ks4-manage
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-use-ai-technology-responsibly-making-informed-judgements-8ee23076
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-4
+  classification: substantially-aligned
+  rationale: The draft requires responsible use, iteration and critical evaluation. The benchmark explicitly calls for monitoring during the wider problem-solving process.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L872
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-oecd-ks4-create
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-use-ai-technology-responsibly-making-informed-judgements-8ee23076
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-3
+  classification: partially-aligned
+  rationale: Iteration and critical evaluation can support revision. The draft statement does not specify generative feedback or evidence of reflection.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L872
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-fluency-ks4
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-use-ai-technology-responsibly-making-informed-judgements-8ee23076
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#anthropic-fluency-fluency-3
+  classification: substantially-aligned
+  rationale: Evaluating generated output is a direct intersection. The supplementary framework also covers judgement about AI behaviour more broadly.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L872
+  - '@id': https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-oecd-create-systems
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-techniques-3
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-1
+  classification: related-but-distinct
+  rationale: Making an AI tool is a different learning objective from using AI to extend the learner’s own idea.
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-oecd-iteration
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-design-3
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-2
+  classification: substantially-aligned
+  rationale: Both consider evaluation and feedback in development. The OECD and European Commission also spell out criteria, test cases and user feedback.
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#student-teacher-accountability
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-2
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-human-2
+  classification: related-but-distinct
+  rationale: Teachers carry professional responsibility for decisions about instruction. Pupils learn how to recognise and exercise accountability at an appropriate level.
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#student-teacher-safe-use
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-ethics-2
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-teachers-ethics-2
+  classification: related-but-distinct
+  rationale: Professional oversight helps pupils practise safe use. The teacher competency carries responsibilities for adoption, policy and learning conditions.
+  evidence:
+  - '@id': https://unesdoc.unesco.org/ark:/48223/pf0000391105
+  - '@id': https://doi.org/10.54675/ZJTE2084
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#metr-eng-oversight
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#metr-q4
+  to:
+    '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-explain-the-benefits-and-challenges-that-ai-technology-da07c487
+  classification: related-but-distinct
+  rationale: Limited evaluator agreement on ambiguous technical tasks illustrates the value of human oversight. This research does not assess school pupils.
+  evidence:
+  - '@id': https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L380
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#citizenship-oecd-verify
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/example-c92a6d12
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-3
+  classification: partially-aligned
+  rationale: One optional example uses AI-generated information in verification and fact-checking. The example does not make AI use a requirement.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L1251
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#computing-oecd-prototype
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/example-e0ae2ac0
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-2
+  classification: partially-aligned
+  rationale: Prompt-generated code is one possible way to make and test a prototype. The example illustrates an option without establishing pupil access or a statutory requirement.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L1418
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#science-oecd-verify
+  '@type': ai:EditorialMapping
+  from:
+    '@id': https://nationalcurriculum.uk/id/2028/guidance-8c9b57fb
+  to:
+    '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-engage-3
+  classification: partially-aligned
+  rationale: Reviewing AI-generated output is suggested in science guidance. It does not specify how pupils judge the output or demonstrate transfer.
+  evidence:
+  - '@id': https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl#L6583
+  - '@id': https://doi.org/10.1787/65cd27d4-en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks1
+  '@type': ai:IndependentProposal
+  label: Imagination
+  rationale: Explain which idea came from you and choose how to use or change a suggestion.
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#unesco-students-human-1
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks2
+  '@type': ai:IndependentProposal
+  label: Exploration
+  rationale: Compare possible approaches and revise an idea against a clear test.
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks3
+  '@type': ai:IndependentProposal
+  label: Collaboration
+  rationale: Combine subject knowledge, evidence and selected AI assistance across a sustained project.
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-create-3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-4
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#bastani-high-school
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks4
+  '@type': ai:IndependentProposal
+  label: Innovation
+  rationale: Set the purpose and limits of a tool-supported workflow and defend the quality, originality and impact of the resulting work.
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-shape-2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#metr-q4
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#ico-edtech
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#slower-progress
+  '@type': ai:FutureScenario
+  label: Slower progress
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#ico-edtech
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#bastani-high-school
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#continuing-progress
+  '@type': ai:FutureScenario
+  label: Continuing progress
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#bastani-high-school
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#oecd-final-manage-3
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#accelerated-agents
+  '@type': ai:FutureScenario
+  label: Accelerated agent adoption
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#metr-q4
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#ico-edtech
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#add-creativity-progression
+  '@type': ai:ConsultationRecommendation
+  label: Add a cross-curricular progression in creativity and judgement
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks1
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks2
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks4
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#computing-oecd-prototype
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#assess-independent-transfer
+  '@type': ai:ConsultationRecommendation
+  label: Assess learning with the tool removed
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks3
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#creativity-ks4
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#bastani-high-school
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#publish-source-alignment
+  '@type': ai:ConsultationRecommendation
+  label: Publish a source-linked bibliography and curriculum alignment table
+  informedBy:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-unesco-ks1-output
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld#eng-oecd-ks4-manage

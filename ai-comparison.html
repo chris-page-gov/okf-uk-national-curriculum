@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI curriculum evidence · Curriculum atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="web/atlas.css">
+  <script type="module" src="web/ai-comparison.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast"><a class="brand" href="./">Curriculum atlas</a><nav aria-label="Main"><a href="walkthroughs.html">Question walkthroughs</a></nav></div></header>
+  <main class="wrap">
+    <h1>AI curriculum evidence</h1>
+    <p>Compare England’s consultation draft with published AI competency frameworks. The mappings are independent judgements. The ledger distinguishes lexical screening from source review.</p>
+    <p><a id="explorer-link" href="https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fdata%2Fai-comparison-explorer.json">Open comparison graph in OKF Explorer</a> · <a href="data/ai-comparison.json">Download comparison data</a> · <a href="data/ai-comparison.yamlld">Download YAML-LD</a> · <a href="https://github.com/chris-page-gov/okf-uk-national-curriculum/tree/main/docs/ai-comparison">Read the methods and consultation drafts</a></p>
+    <p id="load" role="status">Loading comparison evidence…</p>
+    <section id="comparison" hidden aria-label="Comparison evidence">
+      <label>View <select id="view">
+        <option value="mappings">Crosswalks</option><option value="ledger">Audit ledger</option>
+        <option value="progression">Computing progression</option><option value="frameworks">Framework editions</option>
+        <option value="proposals">Creativity proposals</option><option value="observations">Capability evidence</option>
+      </select></label>
+      <div id="filters"></div>
+      <p id="counts" role="status"></p>
+      <ol id="results"></ol>
+      <nav aria-label="Results pages"><button type="button" id="previous">Previous</button> <button type="button" id="next">Next</button></nav>
+    </section>
+  </main>
+</body>
+</html>

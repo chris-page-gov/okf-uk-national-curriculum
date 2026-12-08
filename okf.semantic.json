@@ -22,7 +22,8 @@
       "evaluation/cases.json",
       "source/editorial/walkthroughs.json",
       "source/editorial/worked-answers.json",
-      "source/editorial/timelines.json"
+      "source/editorial/timelines.json",
+      "source/editorial/ai-comparison/"
     ],
     "outputs": [
       {
@@ -138,6 +139,18 @@
         "role": "semantic-yaml-ld",
         "generated": false,
         "required": true
+      },
+      {
+        "path": "data/ai-comparison.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/ai-comparison.jsonld",
+        "role": "semantic-json-ld",
+        "generated": true,
+        "required": true
       }
     ],
     "context_policy": "pinned-local-contexts-no-browser-remote-expansion",
@@ -180,11 +193,13 @@
       "uv run --locked python scripts/build_explorer.py --explorer ../okf-explorer",
       "uv run --locked python scripts/editorial.py",
       "uv run --locked python scripts/evaluation_graph.py",
-      "uv run --locked python scripts/walkthroughs.py"
+      "uv run --locked python scripts/walkthroughs.py",
+      "uv run --locked python scripts/ai_comparison.py"
     ],
     "check": [
       "uv run --locked python scripts/check.py",
-      "uv run --locked python scripts/walkthroughs.py --check"
+      "uv run --locked python scripts/walkthroughs.py --check",
+      "uv run --locked python scripts/ai_comparison.py --check"
     ]
   },
   "reader": {
