@@ -128,7 +128,9 @@ case labels.
 
 See the [trial results](../evaluation/results-summary.md) for completed counts,
 model and source digests, sampled grading, material errors and remaining limits.
-All 84 constituent tasks received answers from two local generative clients. A
+All 84 constituent tasks received answers from Qwen2.5, Qwen3 and Gemma. Two separate AI reviewers marked every Gemma response. A third reviewed the disputed cases. The original marks and adjudications are available alongside the answers. [Gemma comparison and model options](../evaluation/gemma-personas.md)
+
+For the historical Qwen trials, a
 second-model revision pass covered 22 cases with critical failures or recurring
 evidence gaps. A separate open-book, source-linked route is reported apart from
 generative scores. The evaluation replay validates the answer/evidence joins
@@ -145,4 +147,5 @@ join check with:
 
 ```bash
 uv run --locked python scripts/check_evaluation.py
+uv run --locked python scripts/check_gemma_personas.py
 ```

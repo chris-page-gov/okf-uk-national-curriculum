@@ -382,6 +382,18 @@
         ]
       },
       {
+        "path": "data/walkthrough-comparisons.json",
+        "role": "other",
+        "plane": "application",
+        "required": true,
+        "build_command_ids": [
+          "build-case-comparisons"
+        ],
+        "check_command_ids": [
+          "check-case-comparisons"
+        ]
+      },
+      {
         "path": "data/ai-comparison.json",
         "role": "other",
         "plane": "semantic",
@@ -459,7 +471,8 @@
         "scripts/check_producer_tracking.py",
         "scripts/check_producer_tracking.py.lock",
         "evaluation/case-comparisons.md",
-        "evaluation/results-summary.md"
+        "evaluation/results-summary.md",
+        "evaluation/gemma-personas.md"
       ],
       "command_ids": [
         "check-scaffold",
@@ -522,7 +535,9 @@
       ],
       "command_ids": [
         "build-editorial",
-        "build-walkthroughs"
+        "build-walkthroughs",
+        "build-case-comparisons",
+        "check-case-comparisons"
       ]
     },
     {
@@ -553,7 +568,8 @@
       ],
       "command_ids": [
         "verify-browser",
-        "check-client-trials"
+        "check-client-trials",
+        "check-gemma-personas"
       ]
     },
     {
@@ -712,7 +728,8 @@
         "id": "build-case-comparisons",
         "kind": "build",
         "planes": [
-          "documentation"
+          "documentation",
+          "application"
         ],
         "command": "uv run --locked python scripts/case_comparisons.py",
         "source": "docs/maintainer.md",
@@ -725,7 +742,8 @@
         "id": "check-case-comparisons",
         "kind": "check",
         "planes": [
-          "documentation"
+          "documentation",
+          "application"
         ],
         "command": "uv run --locked python scripts/case_comparisons.py --check",
         "source": "docs/maintainer.md",
@@ -741,6 +759,19 @@
           "release"
         ],
         "command": "uv run --locked python scripts/check_evaluation.py",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-gemma-personas",
+        "kind": "check",
+        "planes": [
+          "release"
+        ],
+        "command": "uv run --locked python scripts/check_gemma_personas.py",
         "source": "docs/maintainer.md",
         "review_status": "reviewed-local-guidance",
         "network": "none",

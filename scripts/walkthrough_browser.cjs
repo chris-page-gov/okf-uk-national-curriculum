@@ -30,6 +30,11 @@ async function check(page, site, report) {
   assert.equal(response.status(), 200);
   const {cases} = await response.json();
   assert.equal(cases.length, 90);
+  const comparisonFile = await page.request.get(new URL('data/walkthrough-comparisons.json', site).href);
+  assert.equal(comparisonFile.status(), 200);
+  const reviews = await comparisonFile.json();
+  assert.equal(Object.keys(reviews).length, 84);
+  assert.equal(Object.values(reviews).filter(r => r.attempts.length === 4).length, 22);
   await page.goto(url.href);
   await expect(page.locator('#guide')).toBeVisible();
   const accessibility = [];
@@ -59,7 +64,28 @@ async function check(page, site, report) {
     if (c.id.startsWith('P-')) {
       await expect(comparison).toBeVisible();
       assert.equal(new URL(await comparison.getAttribute('href')).hash, '#' + c.id.toLowerCase());
-    } else await expect(comparison).toBeHidden();
+      const review = reviews[c.id];
+      await expect(page.locator('#recommendation')).toHaveText(review.recommendation);
+      const evidence = page.locator('#recommendation-evidence a');
+      await expect(evidence).toHaveCount(c.sources.length + 1);
+      assert((await evidence.first().getAttribute('href')).endsWith('/' + review.recommendation_record));
+      const maximum = 2 * c.weights.reduce((sum, value) => sum + value, 0);
+      const displayed = await page.locator('#attempts article').evaluateAll(articles => articles.map(a => ({
+        title: a.querySelector('h4').textContent, score: a.querySelector('p').textContent,
+        flags: [...a.querySelectorAll(':scope > ul li')].map(li => li.textContent),
+        answer: a.querySelector('.recorded-answer').textContent,
+        criteria: [...a.querySelectorAll('ol li')].map(li => li.textContent),
+      })));
+      assert.deepEqual(displayed, review.attempts.map(a => ({
+        title: a.title, score: 'Score ' + a.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + a.weighted + '/' + maximum,
+        flags: a.flags, answer: a.answer,
+        criteria: c.criteria.map((criterion, i) => criterion + ' · ' + a.scores[i] + '/2, weight ' +
+          c.weights[i] + (a.marks === review.recommendation_record ? review.criterion_notes[i] : '')),
+      })));
+    } else {
+      await expect(page.locator('#model-review')).toBeHidden();
+      await expect(page.locator('#attempts article')).toHaveCount(0);
+    }
     assert.equal(await page.locator('#predicate').inputValue(), c.predicate);
     const rows = page.locator('#links li');
     const size = await rows.count();
@@ -74,6 +100,8 @@ async function check(page, site, report) {
   const selection = 'P-SUBJECT_EDITOR-APP';
   await page.goto(url.href + '?case=' + selection);
   await expect(page.locator('#count')).toContainText('1 relationship');
+  await page.locator('#attempts article').nth(2).locator('summary').click();
+  await expect(page.locator('#attempts article').nth(2).locator('.recorded-answer')).toBeVisible();
   await page.locator('#links li .pivot').last().click();
   assert(new URL(page.url()).searchParams.has('focus'));
   await expect(page.locator('#focusLine')).toContainText('classify future outcomes');
@@ -118,6 +146,12 @@ async function check(page, site, report) {
   for (const c of cases) {
     await page.locator('#role').selectOption(c.persona);
     await page.locator('#case').selectOption(c.id);
+    if (c.id.startsWith('P-')) {
+      const gemma = page.locator('#attempts article').nth(2);
+      await gemma.locator('summary').click();
+      await expect(gemma.locator('.recorded-answer')).toHaveText(reviews[c.id].attempts[2].answer);
+      await expect(page.locator('#recommendation')).toBeVisible();
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile overflow ' + c.id);
   }
   if (report) await page.locator('#graph').screenshot({path: path.join(path.dirname(report),'walkthrough-mobile.png')});

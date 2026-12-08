@@ -1,14 +1,17 @@
-"""Publish the marked client answers alongside each role's source-linked walkthrough."""
+"""Publish marked client answers and recommendations for each role walkthrough."""
 
 import argparse
 import json
 import re
 from pathlib import Path
 
-from corpus import ROOT
+from corpus import COMMIT, ROOT
 
 EVALUATION = ROOT / "evaluation"
 SITE = "https://chris-page-gov.github.io/okf-uk-national-curriculum/"
+UPSTREAM = (
+    f"https://github.com/chris-page-gov/national-curriculum-dataset/blob/{COMMIT}/"
+)
 
 
 def labelled_rows(filename, key):
@@ -28,36 +31,37 @@ def quotation(answer):
     return "\n".join(("> " + line).rstrip() for line in plain.splitlines())
 
 
-def section(title, answer, grade, case):
+def attempt(title, answer, grade, case, grade_run_key):
     run, run_ref = answer
     marks, mark_ref = grade
-    assert run["case_id"] == marks["case_id"] == case["id"]
+    if (
+        run["case_id"] != case["id"]
+        or marks["case_id"] != case["id"]
+        or run["run_id"] != marks[grade_run_key]
+    ):
+        raise ValueError(f"Mismatched answer and marks for {case['id']}: {title}")
     scores = marks["scores"]
-    weighted = sum(s * w for s, w in zip(scores, case["weights"], strict=True))
-    flags = [case["failure_checks"][i - 1] for i in marks["failure_checks"]]
-    out = [
-        f"### {title}",
-        "",
-        quotation(run["answer"]),
-        "",
-        (
-            f"The three criteria earned **{' + '.join(map(str, scores))} = {sum(scores)}/6**. "
-            f"The weighted total is **{weighted}/{2 * sum(case['weights'])}**."
-        ),
-        "",
-    ]
-    if flags:
-        out.extend(
-            ["Critical checks flagged by the reviewer", ""]
-            + ["- " + f for f in flags]
-            + [""]
-        )
-    out.extend([f"[Observed answer]({run_ref}) · [Marking record]({mark_ref})", ""])
-    return out
+    if len(scores) != len(case["expected"]) or any(
+        type(s) is not int or s not in (0, 1, 2) for s in scores
+    ):
+        raise ValueError(f"Invalid scores for {case['id']}: {title}")
+    flags = marks["failure_checks"]
+    if any(
+        type(i) is not int or not 1 <= i <= len(case["failure_checks"]) for i in flags
+    ):
+        raise ValueError(f"Invalid critical check for {case['id']}: {title}")
+    return {
+        "title": title,
+        "answer": run["answer"],
+        "scores": scores,
+        "weighted": sum(s * w for s, w in zip(scores, case["weights"], strict=True)),
+        "flags": [case["failure_checks"][i - 1] for i in flags],
+        "run": run_ref,
+        "marks": mark_ref,
+    }
 
 
-def render():
-    cases = json.loads((EVALUATION / "persona-cases.json").read_bytes())["cases"]
+def comparison_data(cases):
     baseline = labelled_rows("runs.jsonl", "run_id")
     grades = labelled_rows("grades.jsonl", "run_id")
     grades.update(labelled_rows("baseline-adjudication.jsonl", "run_id"))
@@ -65,30 +69,109 @@ def render():
     reviews = labelled_rows("remediation-assessments.jsonl", "case_id")
     follow_ups = labelled_rows("follow-up-runs.jsonl", "case_id")
     follow_up_reviews = labelled_rows("follow-up-assessments.jsonl", "case_id")
-    if set(follow_ups) != set(follow_up_reviews) or not set(follow_ups) <= set(
-        repeated
-    ):
+    gemma = labelled_rows("gemma-persona-runs.jsonl", "case_id")
+    gemma_reviews = labelled_rows("gemma-persona-assessments.jsonl", "case_id")
+    expected = {c["id"] for c in cases}
+    if any(set(rows) != expected for rows in (repeated, reviews, gemma, gemma_reviews)):
+        raise ValueError("Each role task requires a marked Qwen3 and Gemma answer")
+    if set(follow_ups) != set(follow_up_reviews) or not set(follow_ups) <= expected:
         raise ValueError("Each follow-up must match a marked role task")
-    if set(repeated) != {c["id"] for c in cases} or set(reviews) != set(repeated):
-        raise ValueError(
-            "The paired comparison requires both clients for every role task"
+    result = {}
+    for case in cases:
+        cid = case["id"]
+        original_id = repeated[cid][0]["original_run_id"]
+        items = [
+            attempt(
+                "First answer · Qwen2.5 1.5B",
+                baseline[original_id],
+                grades[original_id],
+                case,
+                "run_id",
+            ),
+            attempt(
+                "Second answer · Qwen3 4B",
+                repeated[cid],
+                reviews[cid],
+                case,
+                "remediation_run_id",
+            ),
+            attempt(
+                "Gemma 4 12B Instruct", gemma[cid], gemma_reviews[cid], case, "run_id"
+            ),
+        ]
+        if cid in follow_ups:
+            items.append(
+                attempt(
+                    "Targeted follow-up · Qwen3 4B",
+                    follow_ups[cid],
+                    follow_up_reviews[cid],
+                    case,
+                    "follow_up_run_id",
+                )
+            )
+        mark, mark_ref = gemma_reviews[cid]
+        notes = mark["criterion_notes"]
+        if len(notes) != len(case["expected"]) or any(
+            not isinstance(n, str) or not n.strip() for n in notes
+        ):
+            raise ValueError(f"Missing Gemma criterion notes for {cid}")
+        if (
+            not isinstance(mark["recommendation"], str)
+            or not mark["recommendation"].strip()
+        ):
+            raise ValueError(f"Missing recommendation for {cid}")
+        result[cid] = {
+            "attempts": items,
+            "criterion_notes": notes,
+            "recommendation": mark["recommendation"],
+            "recommendation_record": mark_ref,
+        }
+    return result
+
+
+def section(item, maximum):
+    scores = item["scores"]
+    lines = [
+        f"### {item['title']}",
+        "",
+        quotation(item["answer"]),
+        "",
+        (
+            f"The three criteria earned **{' + '.join(map(str, scores))} = {sum(scores)}/6**. "
+            f"The weighted total is **{item['weighted']}/{maximum}**."
+        ),
+        "",
+    ]
+    if item["flags"]:
+        lines.extend(
+            ["Critical checks flagged by the reviewer", ""]
+            + ["- " + flag for flag in item["flags"]]
+            + [""]
         )
+    else:
+        lines.extend(["The reviewer flagged no critical checks.", ""])
+    lines.extend(
+        [f"[Observed answer]({item['run']}) · [Marking record]({item['marks']})", ""]
+    )
+    return lines
+
+
+def outputs():
+    cases = json.loads((EVALUATION / "persona-cases.json").read_bytes())["cases"]
+    data = comparison_data(cases)
     lines = [
         "# Marked answers by question",
         "",
         (
-            "Each of the 84 role questions has a walkthrough, two observed answers and the author's marks. "
-            "The Qwen3 client received the first answer and revised evidence instructions. "
-            "Marks describe these recorded attempts. Each of three criteria earns 0, 1 or 2 points. "
-            "The weighted total uses the individual case's published weights. Selected cases include a further run with revised evidence. "
-            "[Evaluation method and results](results-summary.md)"
+            "Each role question has recorded answers from Qwen2.5, Qwen3 and Gemma and an editorial recommendation. "
+            "Each criterion earns 0, 1 or 2 points before weighting. Qwen3 received the first answer and revised evidence instructions. "
+            "Selected questions also have a separately marked Qwen3 follow-up. [Evaluation method and results](results-summary.md)"
         ),
         "",
     ]
     for case in cases:
         cid = case["id"]
-        second = repeated[cid]
-        original_id = second[0]["original_run_id"]
+        review = data[cid]
         lines.extend(
             [
                 f'<a id="{cid.lower()}"></a>',
@@ -99,31 +182,34 @@ def render():
                 "",
                 f"[Open the walkthrough, timeline and graph]({SITE}walkthroughs.html?case={cid})",
                 "",
+                "### Reviewer recommendation",
+                "",
+                review["recommendation"],
+                "",
+                f"[Recommendation and marking record]({review['recommendation_record']}) · "
+                + " · ".join(
+                    f"[Source {i}]({UPSTREAM}{src})"
+                    for i, src in enumerate(case["sources"], 1)
+                ),
+                "",
+                "### Marking criteria",
+                "",
             ]
         )
-        lines.extend(
-            f"{i}. {criterion}" for i, criterion in enumerate(case["expected"], 1)
-        )
+        for criterion, weight, note in zip(
+            case["expected"], case["weights"], review["criterion_notes"], strict=True
+        ):
+            lines.append(f"- {criterion} (weight {weight}). Gemma assessment: {note}")
         lines.append("")
-        lines.extend(
-            section(
-                "First answer · Qwen2.5 1.5B",
-                baseline[original_id],
-                grades[original_id],
-                case,
-            )
+        for item in review["attempts"]:
+            lines.extend(section(item, 2 * sum(case["weights"])))
+    return {
+        "evaluation/case-comparisons.md": "\n".join(lines),
+        "data/walkthrough-comparisons.json": json.dumps(
+            data, ensure_ascii=False, separators=(",", ":")
         )
-        lines.extend(section("Second answer · Qwen3 4B", second, reviews[cid], case))
-        if cid in follow_ups:
-            lines.extend(
-                section(
-                    "Targeted follow-up · Qwen3 4B",
-                    follow_ups[cid],
-                    follow_up_reviews[cid],
-                    case,
-                )
-            )
-    return "\n".join(lines)
+        + "\n",
+    }
 
 
 if __name__ == "__main__":
@@ -131,11 +217,11 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--out", type=Path, default=ROOT, help="Output repository root")
     args = parser.parse_args()
-    target = args.out / "evaluation/case-comparisons.md"
-    content = render()
-    if args.check:
-        if target.read_text() != content:
-            raise SystemExit("Regenerate the marked case comparisons")
-    else:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(content)
+    for filename, content in outputs().items():
+        target = args.out / filename
+        if args.check:
+            if not target.is_file() or target.read_text() != content:
+                raise SystemExit(f"Regenerate {filename}")
+        else:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content)
