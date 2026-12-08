@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "Curriculum and Assessment Review Final Report",
+    "publisher": "Department for Education",
+    "edition": "November 2025",
+    "locator": "Footnote 77",
+    "url": "https://assets.publishing.service.gov.uk/media/690b96bbc22e4ed8b051854d/Curriculum_and_Assessment_Review_final_report_-_Building_a_world-class_curriculum_for_all.pdf",
+    "source_sha256": "1613d855c105aa95831750c21d9f6baf13e717f23624d660ca48f9a31cf464b8"
+  },
+  "references": [
+    {
+      "id": "christodoulou-2025",
+      "title": "Are we living in a stupidogenic society?",
+      "author": "Daisy Christodoulou",
+      "year": 2025,
+      "type": "commentary",
+      "url": "https://substack.nomoremarking.com/p/are-we-living-in-a-stupidogenic-society",
+      "appraisal": "This argument highlights the value of practice and stored knowledge. It does not measure pupils’ attainment or isolate the effect of AI."
+    },
+    {
+      "id": "yan-et-al-2024",
+      "title": "Promises and challenges of generative artificial intelligence for human learning",
+      "author": "Lixiang Yan, Samuel Greiff, Ziwen Teuber and Dragan Gašević",
+      "year": 2024,
+      "type": "peer-reviewed perspective",
+      "url": "https://doi.org/10.1038/s41562-024-02004-5",
+      "appraisal": "This perspective synthesises learning science, educational technology and human-computer interaction. It identifies considerations for design and research and supplies no classroom treatment effect of its own."
+    },
+    {
+      "id": "giannini-unesco",
+      "title": "Generative Artificial Intelligence in education: Think piece by Stefania Giannini",
+      "author": "Stefania Giannini",
+      "year": 2023,
+      "year_cited": 2024,
+      "type": "UNESCO policy thought piece",
+      "url": "https://www.unesco.org/en/articles/generative-artificial-intelligence-education-think-piece-stefania-giannini",
+      "appraisal": "The report’s embedded link resolves to the 2023 UNESCO article, while its footnote labels it 2024. The piece argues for scrutiny and human-centred goals. It supplies no direct outcome estimate."
+    },
+    {
+      "id": "ahmad-et-al-2023",
+      "title": "Impact of artificial intelligence on human loss in decision making, laziness and safety in education",
+      "author": "Sayed Fayaz Ahmad and colleagues",
+      "year": 2023,
+      "type": "retracted observational study",
+      "url": "https://doi.org/10.1057/s41599-023-01787-8",
+      "retraction": "https://doi.org/10.1057/s41599-026-06602-8",
+      "appraisal": "The original used a purposive sample of 285 university students in Pakistan and China. The publisher retracted the article. It is retained as part of the review’s citation history and excluded from the supporting evidence."
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "experience-ai",
+      "name": "Experience AI",
+      "organisation": "Raspberry Pi Foundation and Google DeepMind",
+      "type": "Teaching programme and classroom resources",
+      "audience": "Teachers and learners, including a foundations unit for ages 11 to 14",
+      "url": "https://www.raspberrypi.org/teach/ai-education",
+      "limits": "Programme provider’s description. Curriculum resources and teacher support do not establish impact on pupils’ learning."
+    },
+    {
+      "id": "singapore-ai",
+      "name": "Singapore Ministry of Education Committee of Supply 2026",
+      "organisation": "Singapore Ministry of Education",
+      "type": "National implementation strategy",
+      "audience": "School pupils and teachers",
+      "url": "https://cos.moe.gov.sg/2026-announcements/",
+      "limits": "Government description of staged AI literacy across curriculum, co-curriculum and independent resources. No item-level equivalence to England is inferred."
+    },
+    {
+      "id": "anthropic-rwanda",
+      "name": "Rwanda and ALX deployment",
+      "organisation": "Anthropic, Government of Rwanda and ALX",
+      "type": "Vendor partnership and training initiative",
+      "audience": "Educators, university graduates, civil servants and young professionals",
+      "url": "https://www.anthropic.com/news/rwandan-government-partnership-ai-education",
+      "limits": "Vendor announcement of intended reach and deployment. It does not evaluate attainment or specify a statutory school curriculum."
+    },
+    {
+      "id": "openai-kings-trust",
+      "name": "The King’s Trust and OpenAI partnership",
+      "organisation": "The King’s Trust and OpenAI",
+      "type": "Youth employment and training partnership",
+      "audience": "Young people, prioritising those outside education, employment or training",
+      "url": "https://openai.com/index/the-kings-trust-and-openai/",
+      "limits": "Vendor announcement of goals and funding. The initiative is separate from statutory curriculum drafting."
+    },
+    {
+      "id": "france-pix",
+      "name": "Pix AI pathways",
+      "organisation": "French Ministry of National Education",
+      "type": "National requirement for specified cohorts",
+      "audience": "Pupils in quatrième, seconde and the first year of the CAP",
+      "url": "https://www.education.gouv.fr/bo/2026/Hebdo6/MENE2527173N",
+      "limits": "Section e of the bulletin specifies phased implementation. Its requirements apply to the named French cohorts."
+    },
+    {
+      "id": "estonia-ai-leap",
+      "name": "AI Leap",
+      "organisation": "Education Estonia",
+      "type": "Public–private deployment and professional development",
+      "audience": "Teachers and pupils initially in grades 10 and 11",
+      "url": "https://www.educationestonia.org/estonia-launches-ai-leap-2025-to-transform-education/",
+      "limits": "Announcement names OpenAI and Anthropic. It does not measure attainment."
+    },
+    {
+      "id": "google-unicef",
+      "name": "Google for UNICEF",
+      "organisation": "UNICEF and Google",
+      "type": "UN and industry education partnership",
+      "audience": "Government-led programmes in Brazil, India, Kenya and Pakistan",
+      "url": "https://www.unicef.org/digitaleducation/google-unicef",
+      "limits": "The partners describe planned support for teachers and instruction. Classroom outcomes need a separate evaluation."
+    }
+  ]
+}

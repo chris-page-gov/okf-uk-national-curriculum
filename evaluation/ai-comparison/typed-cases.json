@@ -1,0 +1,152 @@
+[
+  {
+    "id": "editions",
+    "question": "A colleague calls 22 the count for the final OECD/European Commission framework. Is that right? Identify the count and edition for both publications.",
+    "evidence": [
+      {
+        "id": "oecd-review",
+        "title": "Empowering Learners for the Age of AI — Review Draft",
+        "edition": "2025-05",
+        "published_competency_count": 22,
+        "url": "https://ailiteracyframework.org/wp-content/uploads/2025/05/AILitFramework_ReviewDraft.pdf"
+      },
+      {
+        "id": "oecd-final",
+        "title": "Empowering Learners for the Age of AI: An AI Literacy Framework for Primary and Secondary Education",
+        "edition": "2026-06-18",
+        "published_competency_count": 19,
+        "url": "https://doi.org/10.1787/65cd27d4-en"
+      }
+    ]
+  },
+  {
+    "id": "statement-example",
+    "question": "What understanding does the KS1 draft require? Is the linked example required, and must pupils operate a tool independently?",
+    "evidence": [
+      {
+        "id": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+        "types": [
+          "Concept",
+          "ContentDescriptor"
+        ],
+        "stage": [
+          "Key Stage 1"
+        ],
+        "status": [
+          "Draft statutory content"
+        ],
+        "label": "understand that information produced by AI technology may be incorrect or misleading",
+        "description": [],
+        "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818"
+      },
+      {
+        "id": "example-e464b43d",
+        "types": [
+          "Example"
+        ],
+        "stage": [
+          "Key Stage 1"
+        ],
+        "status": [
+          "Draft non-statutory content"
+        ],
+        "label": "Example - 1",
+        "description": [
+          "An AI tool may provide an answer that sounds convincing but is incorrect because it identifies patterns in data rather than understanding information in the way people do."
+        ],
+        "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L1432"
+      },
+      {
+        "id": "guidance-dbf01348",
+        "types": [
+          "SupportingGuidance"
+        ],
+        "stage": [
+          "Key Stage 1"
+        ],
+        "status": [
+          "Draft non-statutory content"
+        ],
+        "label": "Guidance - 1",
+        "description": [
+          "At key stage 1, AI may be demonstrated by teachers or explored through simulations. Pupils are not required to operate AI tools independently."
+        ],
+        "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L1642"
+      }
+    ]
+  },
+  {
+    "id": "inference",
+    "question": "What can this evidence establish about AI in KS1 art and design? Is the suggested activity an explicit requirement, and can this single record establish absence across the subject?",
+    "evidence": {
+      "curriculum_descriptor": {
+        "id": "contentdescriptor-make-their-own-creative-work-and-share-their-ideas-c454fb86",
+        "types": [
+          "Concept",
+          "ContentDescriptor"
+        ],
+        "stage": [
+          "Key Stage 1"
+        ],
+        "status": [
+          "Draft statutory content"
+        ],
+        "label": "make their own creative work and share their ideas, experiences and imagination by:",
+        "description": [],
+        "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/art-and-design/art-and-design-knowledge-taxonomy.ttl#L151"
+      },
+      "editorial_review": {
+        "intent": "create",
+        "interpretation": "inferred-opportunity",
+        "rationale": "A teacher could offer two generated visual starting points after pupils share personal ideas. Pupils choose what to make and explain their own choices.",
+        "record": "contentdescriptor-make-their-own-creative-work-and-share-their-ideas-c454fb86"
+      },
+      "ledger_scope": {
+        "scope": "Named descriptors, guidance, examples, aims and subject practice statements. Subject and stage counts overlap. All explicit lexical candidates were checked. Contextual review selected examples in each available subject and stage. Other possible implicit opportunities remain unassessed.",
+        "confirmed_absences": [],
+        "absence_rule": "An empty list means no absence has been established. Records outside close reading remain unassessed for implicit provision."
+      }
+    }
+  },
+  {
+    "id": "evidence",
+    "question": "Which study directly concerns high-school mathematics? What distinction does it show between assisted practice and later performance? What can the undergraduate physics study establish about long-term learning in English schools?",
+    "evidence": [
+      {
+        "id": "bastani-high-school",
+        "type": "research-finding",
+        "method": "Field experiment with nearly 1,000 high-school mathematics pupils in Turkey comparing GPT Base, a GPT-4 tutor with learning safeguards and a control condition.",
+        "finding": "Both AI conditions improved assisted practice. Unguarded chat use reduced later unassisted performance. The hint-oriented condition largely avoided this loss.",
+        "limitations": "One school context and subject. The study does not establish effects for English schools or other AI products.",
+        "url": "https://doi.org/10.1073/pnas.2422633122"
+      },
+      {
+        "id": "kestin-tutor",
+        "type": "research-finding",
+        "method": "Randomised crossover study in an undergraduate physics course at Harvard University (233 enrolled, 194 eligible for inclusion). Students experienced a research-designed AI tutor and classroom active learning on different topics.",
+        "finding": "The tutor condition showed higher short-term learning gains in the study.",
+        "limitations": "Undergraduate population and specific lessons. Sustained classroom impact and school-aged transfer remain open.",
+        "url": "https://doi.org/10.1038/s41598-025-97652-6"
+      }
+    ]
+  },
+  {
+    "id": "proposal",
+    "question": "Who proposes the KS1 creativity objective? What would a pupil do independently, and does the proposal establish a DfE requirement?",
+    "evidence": {
+      "id": "creativity-ks1",
+      "title": "Imagination",
+      "stage": "Key Stage 1",
+      "author": "Chris Page",
+      "authority": "Editorial proposal",
+      "status": "Independent proposal for consultation",
+      "objective": "Explain which idea came from you and choose how to use or change a suggestion.",
+      "activity": "In English, start a story orally. Compare two teacher-prepared suggestions for what happens next and explain a choice. Draw or tell an ending independently.",
+      "assessment": [
+        "Contributes an original idea before hearing suggestions",
+        "Explains a choice in their own words",
+        "Produces and explains an independent ending"
+      ]
+    }
+  }
+]

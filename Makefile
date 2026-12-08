@@ -11,6 +11,9 @@ check:
 	$(RUN) --script scripts/check_producer_tracking.py
 	$(RUN) python scripts/check.py
 	$(RUN) python scripts/source_graphs.py
+	$(RUN) python scripts/ai_comparison.py --check
+	$(RUN) python scripts/check_ai_comparison.py
+	$(RUN) python evaluation/ai-comparison/check.py
 	$(RUN) python scripts/check_mcp.py
 	$(RUN) python scripts/grounded_client.py
 	$(RUN) python scripts/check_evaluation.py
@@ -26,6 +29,7 @@ build:
 	$(RUN) python scripts/evaluation_graph.py
 	$(RUN) python scripts/walkthroughs.py
 	$(RUN) python scripts/case_comparisons.py
+	$(RUN) python scripts/ai_comparison.py
 
 browser:
 	node scripts/walkthrough_browser.cjs "$(SITE)" $(BROWSER_REPORT)

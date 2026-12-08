@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import tomllib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -35,6 +36,10 @@ def compare(other):
             "examples/personas.jsonld",
             "examples/personas.yamlld",
             "walkthrough.html",
+            "data/ai-comparison.json",
+            "data/ai-comparison.yamlld",
+            "data/ai-comparison.jsonld",
+            "data/ai-comparison-explorer.json",
             "data/walkthroughs.json",
             "data/walkthrough-edges.json.gz",
             "docs/questions.md",
@@ -138,12 +143,18 @@ def digest_planes(record=False):
             "evaluation/persona-cases.json",
             "evaluation/*.jsonl",
             "evaluation/trial-evidence/*.txt",
+            "source/editorial/ai-comparison/*.json",
+            "evaluation/ai-comparison/*.json",
+            "evaluation/ai-comparison/*.jsonl",
+            "data/ai-comparison*.*",
             "validation/evaluation-trials.json",
             "validation/mcp-answer-retest.json",
             "validation/grounded-client.json",
         ],
         "presentation": [
+            "docs/ai-comparison/*.md",
             "index.html",
+            "ai-comparison.html",
             "evaluation.html",
             "walkthroughs.html",
             "walkthrough.html",
@@ -170,7 +181,12 @@ def digest_planes(record=False):
         bind("validation/digests/" + plane + "-plane-root.json", root)
         artefacts.append(root)
     return {
-        "producer": {"name": "okf-uk-national-curriculum", "version": "0.2.0"},
+        "producer": {
+            "name": "okf-uk-national-curriculum",
+            "version": tomllib.loads((ROOT / "pyproject.toml").read_text())["project"][
+                "version"
+            ],
+        },
         "source_revision": COMMIT,
         "artifacts": artefacts,
     }

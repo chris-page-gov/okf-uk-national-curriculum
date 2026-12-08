@@ -83,6 +83,17 @@ async def check():
                 "read_curriculum_walkthrough", {"case_id": "missing"}
             )
         ).isError
+        comparison = await call("curriculum_ai_comparison")
+        assert comparison["framework_counts"]["oecd-final"]["count"] == 19
+        by_subject = await call(
+            "curriculum_ai_comparison", view="audit", identifier="Music", limit=2
+        )
+        assert len(by_subject["records"]) == 2 and by_subject["omitted"] > 0
+        mapping = await call(
+            "curriculum_ai_comparison", view="mapping", identifier="example-c92a6d12"
+        )
+        assert mapping["records"][0]["target"] == "oecd-final-engage-3"
+        assert len(mapping["records"][0]["sources"]) == 2
         return {
             "walkthroughs": len(questions["cases"]),
             "exact_editorial_answers_with_pinned_sources": len(checked),

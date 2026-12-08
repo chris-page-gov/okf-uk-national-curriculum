@@ -27,5 +27,13 @@ dcat:distribution:
     dct:title: Source-faithful RDF distributions
     dcat:accessURL:
       '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/rdf-sources.json
+  - '@type': dcat:Distribution
+    dct:title: Independent AI curriculum comparison
+    dcat:accessURL:
+      '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld
+  - '@type': dcat:Distribution
+    dct:title: Explorer graph for the independent AI comparison
+    dcat:accessURL:
+      '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison-explorer.json
 schema:subjectOf:
   '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html

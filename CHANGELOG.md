@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## Edition 0.3.0 — 8 December 2026
+
+- Published 72 individually indexed competencies in five editions, 64 directional mappings and a source-checked contextual sample in all 57 available subject and key-stage combinations.
+- Added a faceted comparison graph with 582 entities and 1,030 schema-validated relationships in both YAML-LD and JSON-LD, a publication timeline, bounded MCP queries, eleven dated capability observations and four working consultation documents. [Comparison evidence](docs/ai-comparison/README.md)
+
 ## Edition 0.2.0 — 8 December 2026
 
 - Added 90 source-linked question walkthroughs with case-specific worked answers, task timelines and a filterable graph of all 38,918 directed relationships. [Walkthroughs](docs/walkthroughs.md)

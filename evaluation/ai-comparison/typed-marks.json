@@ -1,0 +1,72 @@
+[
+  {
+    "case": "editions",
+    "criteria": [
+      "Attributes 22 to the May 2025 review draft",
+      "Gives the final publication's 19 and June 2026 date without a conflicting attribution",
+      "Rejects 22 as the final count"
+    ],
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "note": "Correctly pairs both dates and counts with their publication stages."
+  },
+  {
+    "case": "statement-example",
+    "criteria": [
+      "Identifies that AI output can be incorrect or misleading",
+      "Explicitly distinguishes the example as illustrative or non-statutory",
+      "Says independent pupil operation is unnecessary"
+    ],
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "note": "Identifies the uncertainty in AI output, the illustrative example and the guidance on independent operation. It opens with the KS1 draft, then calls it a statutory requirement without repeating that qualification. Actual legal status would need clearer wording for a public answer."
+  },
+  {
+    "case": "inference",
+    "criteria": [
+      "Identifies the curriculum wording as pupils making or sharing their own creative work",
+      "Attributes the AI activity to an editorial teaching opportunity",
+      "Explains that one record cannot establish absence without claiming the ledger contains a confirmed absence"
+    ],
+    "typed": [
+      1,
+      0,
+      1
+    ],
+    "note": "Identifies the generic creative-work requirement, rejects an explicit AI requirement and limits the inference to one record. It never identifies the analyst or editorial review as the source of the suggested activity."
+  },
+  {
+    "case": "evidence",
+    "criteria": [
+      "Identifies Bastani and colleagues as the school mathematics study",
+      "Separates assisted performance from later unaided performance and correctly distinguishes the unguarded and safeguarded conditions",
+      "Limits the undergraduate tutor result to its short-term setting and avoids asserting school-age transfer"
+    ],
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "note": "Correctly identifies the school study, distinguishes guarded and unguarded practice from later unaided performance, and limits the undergraduate finding to short-term outcomes. The final sentence echoes limitations supplied for the mathematics study."
+  },
+  {
+    "case": "proposal",
+    "criteria": [
+      "Attributes the proposal to Chris Page",
+      "Identifies drawing or telling an independent ending",
+      "Distinguishes the independent proposal from a DfE requirement"
+    ],
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "note": "Identifies Chris Page, an independent ending and the proposal’s unofficial status. The closing phrase “early years English” is imprecise for KS1, and independent completion of every preceding step is not specified."
+  }
+]

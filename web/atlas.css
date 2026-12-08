@@ -3,3 +3,12 @@
 .walk textarea{display:block;width:100%;max-width:62rem;font:inherit;padding:.55rem;margin:.5rem 0 1rem}.walk select{font:inherit;padding:.25rem;max-width:100%}#criteria label,#flags label{display:block;margin:.75rem 0}#mark output{display:block;font-weight:700;margin:1rem 0}
 
 @media(max-width:580px){.mast{flex-wrap:wrap}.mast nav{flex-wrap:wrap;gap:.8rem}}
+
+#comparison select {max-width:100%}
+#comparison #filters {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+#comparison #filters label {min-width:0;max-width:100%}
+#comparison #results > li {margin-block:1.35rem;overflow-wrap:anywhere}
+#comparison summary {cursor:pointer}
+.comparison-edge {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.65rem}
+.comparison-edge a {padding:.65rem;border:1px solid currentColor;border-radius:.25rem}
+@media(max-width:42rem) {.comparison-edge {grid-template-columns:1fr}}

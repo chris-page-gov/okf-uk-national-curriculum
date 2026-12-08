@@ -1,0 +1,1351 @@
+{
+  "sources": [
+    {
+      "id": "unesco-students",
+      "title": "AI competency framework for students",
+      "publisher": "UNESCO",
+      "url": "https://unesdoc.unesco.org/ark:/48223/pf0000391105",
+      "edition": "2024",
+      "licence": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "locator": "Table 1, p. 19, tables 2–4, pp. 29–51, and table 5, pp. 73–76.",
+      "retrieved_at": "2026-12-08T09:44:29+00:00",
+      "extraction": "Editorial transcription of bibliographic facts and independently worded summaries",
+      "sha256": "3485959ec214e223ab02ccba403bb5b7c34c8a451d9bba536466d5c8da7680f8",
+      "access": "The checksum identifies the UNESCO publication downloaded from KU Leuven. The UNESCO download endpoint returned HTTP 403. Byte identity with a canonical download remains unverified.",
+      "doi": "https://doi.org/10.54675/JKJB9835",
+      "download_url": "https://set.kuleuven.be/LESEC/themes/educationz/unesco2024aicompetencyframeworkforstudents_eng.pdf/@@download/file/UNESCO2024aiCompetencyFrameworkForStudents_eng.pdf",
+      "drafting_contributors": [
+        "Fengchun Miao",
+        "Kelly Shiohira",
+        "Natalie Lao"
+      ],
+      "publication_year": 2024,
+      "publication_page_date": "2024-08-08",
+      "publication_page": "https://www.unesco.org/en/articles/ai-competency-framework-students",
+      "launch_announcement_date": "2024-09-03",
+      "launch_announcement": "https://www.unesco.org/en/articles/what-you-need-know-about-unescos-ai-competency-frameworks-students-and-teachers",
+      "rights_note": "© UNESCO 2024. Competency descriptors and examples below are editorial adaptations under CC BY-SA 3.0 IGO. Images excluded.",
+      "published_competency_count": 12
+    },
+    {
+      "id": "unesco-teachers",
+      "title": "AI competency framework for teachers",
+      "publisher": "UNESCO",
+      "url": "https://doi.org/10.54675/ZJTE2084",
+      "edition": "2024",
+      "licence": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+      "locator": "Table 1, printed page 22 and chapters 4–5",
+      "retrieved_at": "2026-12-08T09:35:34+00:00",
+      "extraction": "Editorial transcription of bibliographic facts and independently worded summaries",
+      "sha256": "2199672ec6106d0e855495541c84393860eecba62018c2a7e3bf70247e4e9d21",
+      "access": "Publisher document verified using the UNESCO ASPnet Denmark mirror. Third-party images excluded.",
+      "drafting_contributors": [
+        "Fengchun Miao",
+        "Mutlu Cukurova"
+      ],
+      "publication_year": 2024,
+      "publication_page_date": "2024-08-08",
+      "publication_page": "https://www.unesco.org/en/articles/ai-competency-framework-teachers",
+      "launch_announcement_date": "2024-09-03",
+      "launch_announcement": "https://www.unesco.org/en/articles/what-you-need-know-about-unescos-ai-competency-frameworks-students-and-teachers",
+      "rights_note": "© UNESCO 2024. Competency descriptors and examples below are editorial adaptations under CC BY-SA 3.0 IGO. Images excluded.",
+      "published_competency_count": 15,
+      "download_url": "https://unesco-asp.dk/wp-content/uploads/2025/02/AI-Competency-framework-for-teachers_UNESCO_2024.pdf"
+    },
+    {
+      "id": "oecd-final",
+      "title": "Empowering Learners for the Age of AI: An AI Literacy Framework for Primary and Secondary Education",
+      "publisher": "OECD and European Commission",
+      "url": "https://doi.org/10.1787/65cd27d4-en",
+      "edition": "2026-06-18",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "locator": "Welcome and chapter 5 competence lists and scenarios",
+      "retrieved_at": "2026-12-08T09:35:34+00:00",
+      "extraction": "Editorial transcription of bibliographic facts and independently worded summaries",
+      "sha256": "8662f4c12a327443dc82de6458a3f084a8fc279e55c982da2cd1bb97aa51fc5e",
+      "attribution": "This is an adaptation of an original work by the OECD and the European Union. The opinions expressed and arguments employed in this adaptation should not be reported as representing the official views of the OECD, its Member countries or the European Union.",
+      "assessment_link": "Printed p. 16 explains how the framework informed PISA 2029 Media and Artificial Intelligence Literacy (MAIL). MAIL covers a wider media landscape and offers more detail on international measurement.",
+      "published_competency_count": 19,
+      "download_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/06/empowering-learners-for-the-age-of-ai_2f8315e7/65cd27d4-en.pdf",
+      "development_credit": "The European Commission co-funded the work. CodeAI supported project management, research, drafting and feedback. International experts contributed, and TeachAI provided feedback (printed p. 2)."
+    },
+    {
+      "id": "oecd-review",
+      "title": "Empowering Learners for the Age of AI — Review Draft",
+      "publisher": "OECD and European Commission",
+      "url": "https://ailiteracyframework.org/wp-content/uploads/2025/05/AILitFramework_ReviewDraft.pdf",
+      "edition": "2025-05",
+      "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "locator": "Licence on p. 2, count on p. 15, domain lists on pp. 27–29, 31–32, 34–35 and 37–38.",
+      "retrieved_at": "2026-12-08T09:35:34+00:00",
+      "extraction": "Editorial transcription of bibliographic facts and independently worded summaries",
+      "sha256": "d554f59d3571236517578ae8204a77bb282a25733a7b5524f1b952ed8c94a7b4",
+      "access": "The review draft has its own item index and identifiers. Mappings in this edition use the final framework. The numbering changes between editions.",
+      "published_competency_count": 22,
+      "domain_counts": {
+        "Engaging with AI": 7,
+        "Creating with AI": 5,
+        "Managing AI": 5,
+        "Designing AI": 5
+      },
+      "rights_note": "Independent summaries adapted from the May 2025 review draft by the OECD and European Commission, under CC BY-SA 4.0. Source illustrations and third-party material are excluded."
+    },
+    {
+      "id": "anthropic-fluency",
+      "title": "The AI Fluency Framework",
+      "publisher": "Rick Dakan, Joseph Feller and Anthropic",
+      "url": "https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf",
+      "edition": "2025",
+      "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "locator": "Page 1, The 4D Framework and Key Concepts",
+      "retrieved_at": "2026-12-08T09:35:34+00:00",
+      "extraction": "Editorial transcription of bibliographic facts and independently worded summaries",
+      "sha256": "0d5fbe80b4e8647bd18253646ad469a938b769eaaf1641972f470d56619e8353",
+      "access": "Bibliographic metadata and short competency and mode names only. Consult the source for definitions and activities.",
+      "published_competency_count": 4
+    }
+  ],
+  "frameworks": [
+    {
+      "source": "unesco-students",
+      "audience": "School students",
+      "levels": [
+        "Understand",
+        "Apply",
+        "Create"
+      ],
+      "status": "complete",
+      "domains": [
+        {
+          "id": "human",
+          "title": "Human-centred mindset",
+          "competencies": [
+            {
+              "id": "unesco-students-human-1",
+              "label": "Human agency",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 2, block 4.1.1, printed pp. 29–30.",
+              "progression": "Understand",
+              "objective": "Explain how people shape an AI system throughout its life.",
+              "objective_reference": "CG4.1.1.1",
+              "learning_activity": "Draw a diagram showing where people make design choices.",
+              "assessment_example": {
+                "summary": "Identify a limit of AI advice in a decision about values.",
+                "locator": "Table 5, printed p. 73, item 1.1.1."
+              }
+            },
+            {
+              "id": "unesco-students-human-2",
+              "label": "Human accountability",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 3, block 4.2.1, printed pp. 37–39.",
+              "progression": "Apply",
+              "objective": "Explain the responsibility of providers and developers for decisions made with their systems.",
+              "objective_reference": "CG4.2.1.1",
+              "learning_activity": "Draft guidance on who is answerable for a system.",
+              "assessment_example": {
+                "summary": "Examine a media claim about future AI capabilities against what the evidence supports.",
+                "locator": "Table 5, printed p. 73, item 1.2.1."
+              }
+            },
+            {
+              "id": "unesco-students-human-3",
+              "label": "Citizenship in the era of AI",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 4, block 4.3.1, printed pp. 45–46.",
+              "progression": "Create",
+              "objective": "Evaluate how AI affects participation in a fair and inclusive society.",
+              "objective_reference": "CG4.3.1.1",
+              "learning_activity": "Investigate a conflict between adoption and equitable access.",
+              "assessment_example": {
+                "summary": "Assess how widespread use could affect fairness in the local community.",
+                "locator": "Table 5, printed p. 73, item 1.3.4."
+              }
+            }
+          ]
+        },
+        {
+          "id": "ethics",
+          "title": "Ethics of AI",
+          "competencies": [
+            {
+              "id": "unesco-students-ethics-1",
+              "label": "Embodied ethics",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 2, block 4.1.2, printed pp. 31–32.",
+              "progression": "Understand",
+              "objective": "Identify the values in conflict when people use AI.",
+              "objective_reference": "CG4.1.2.1",
+              "learning_activity": "Discuss an age-appropriate case where the interests of people affected differ.",
+              "assessment_example": {
+                "summary": "Explain how personal data might enter training without the person agreeing.",
+                "locator": "Table 5, printed p. 74, item 2.1.1."
+              }
+            },
+            {
+              "id": "unesco-students-ethics-2",
+              "label": "Safe and responsible use",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 3, block 4.2.2, printed pp. 39–40.",
+              "progression": "Apply",
+              "objective": "Apply ethical principles to everyday choices about AI.",
+              "objective_reference": "CG4.2.2.1",
+              "learning_activity": "Develop a practical checklist for safe use in a simulated situation.",
+              "assessment_example": {
+                "summary": "Explain a privacy trade-off in using a service.",
+                "locator": "Table 5, printed p. 74, item 2.2.2."
+              }
+            },
+            {
+              "id": "unesco-students-ethics-3",
+              "label": "Ethics by design",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 4, block 4.3.2, printed pp. 47–48.",
+              "progression": "Create",
+              "objective": "Integrate ethical review throughout design and development.",
+              "objective_reference": "CG4.3.2.1",
+              "learning_activity": "Role-play an ethics officer reviewing a development team’s decisions.",
+              "assessment_example": {
+                "summary": "Develop shared rules for safe use at school or at home.",
+                "locator": "Table 5, printed p. 74, item 2.3.3."
+              }
+            }
+          ]
+        },
+        {
+          "id": "techniques",
+          "title": "AI techniques and applications",
+          "competencies": [
+            {
+              "id": "unesco-students-techniques-1",
+              "label": "AI foundations",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 2, block 4.1.3, printed pp. 32–34.",
+              "progression": "Understand",
+              "objective": "Use examples to explain what counts as AI and how it works.",
+              "objective_reference": "CG4.1.3.1",
+              "learning_activity": "Examine familiar tools and identify features that depend on AI.",
+              "assessment_example": {
+                "summary": "Explain the role of data when models are trained, tested and improved.",
+                "locator": "Table 5, printed p. 75, item 3.1.4."
+              }
+            },
+            {
+              "id": "unesco-students-techniques-2",
+              "label": "Application skills",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 3, block 4.2.3, printed pp. 41–42.",
+              "progression": "Apply",
+              "objective": "Apply knowledge of data and algorithms while operating AI tools.",
+              "objective_reference": "CG4.2.3.1",
+              "learning_activity": "Compare outcomes produced with differently biased sample data.",
+              "assessment_example": {
+                "summary": "Explain the basic differences between supervised, unsupervised and reinforcement learning.",
+                "locator": "Table 5, printed p. 75, item 3.2.2."
+              }
+            },
+            {
+              "id": "unesco-students-techniques-3",
+              "label": "Creating AI tools",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 4, block 4.3.3, printed pp. 49–50.",
+              "progression": "Create",
+              "objective": "Build or adapt an AI tool for a defined task.",
+              "objective_reference": "CG4.3.3.1",
+              "learning_activity": "Modify a dataset or program to improve task performance.",
+              "assessment_example": {
+                "summary": "Produce a development plan covering data, implementation and testing for a real need.",
+                "locator": "Table 5, printed p. 75, item 3.3.3."
+              }
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "title": "AI system design",
+          "competencies": [
+            {
+              "id": "unesco-students-design-1",
+              "label": "Problem scoping",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 2, block 4.1.4, printed pp. 35–36.",
+              "progression": "Understand",
+              "objective": "Define a problem and judge whether an AI approach is appropriate.",
+              "objective_reference": "CG4.1.4.1",
+              "learning_activity": "Review a proposal for a system that waters plants.",
+              "assessment_example": {
+                "summary": "Defend a problem definition in a simulated design review.",
+                "locator": "Table 5, printed p. 76, item 4.1.0."
+              }
+            },
+            {
+              "id": "unesco-students-design-2",
+              "label": "Architecture design",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 3, block 4.2.4, printed pp. 43–44.",
+              "progression": "Apply",
+              "objective": "Select components for an AI architecture in response to user needs.",
+              "objective_reference": "CG4.2.4.1",
+              "learning_activity": "Evaluate competing building blocks for a proposed system.",
+              "assessment_example": {
+                "summary": "Demonstrate the configuration of an architecture in a simulation.",
+                "locator": "Table 5, printed p. 76, item 4.2.0."
+              }
+            },
+            {
+              "id": "unesco-students-design-3",
+              "label": "Iteration and feedback loops",
+              "locator": "Table 1, printed p. 19. Chapter 4, table 4, block 4.3.4, printed pp. 50–51.",
+              "progression": "Create",
+              "objective": "Plan how to test and improve a system using performance and user feedback.",
+              "objective_reference": "CG4.3.4.1",
+              "learning_activity": "Simulate a performance test and identify changes to try.",
+              "assessment_example": {
+                "summary": "Improve a simple model by altering data, parameters or interface choices.",
+                "locator": "Table 5, printed p. 76, item 4.3.0."
+              }
+            }
+          ]
+        }
+      ],
+      "assessment_guidance": "Chapter 5, section 5.8, printed pp. 69–76, explains competency assessment. The examples in table 5 use a dimension-first numbering system, distinct from the level-first blocks in chapter 4."
+    },
+    {
+      "source": "unesco-teachers",
+      "audience": "Teachers",
+      "levels": [
+        "Acquire",
+        "Deepen",
+        "Create"
+      ],
+      "status": "complete",
+      "domains": [
+        {
+          "id": "human",
+          "title": "Human-centred mindset",
+          "competencies": [
+            {
+              "id": "unesco-teachers-human-1",
+              "label": "Human agency",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 2, block 1.1, printed p. 28.",
+              "progression": "Acquire",
+              "objective": "Weigh the benefits and risks of a tool for a particular subject, class and setting.",
+              "objective_reference": "LO1.1.1",
+              "learning_activity": "Interrogate inflated claims about an AI tool and discuss how teacher choice can be protected.",
+              "assessment_example": {
+                "summary": "Argue the educational benefits and risks of a specific technology, such as face recognition. Adapt grading criteria to local objectives.",
+                "locator": "Table 5, printed p. 50, Human agency example."
+              }
+            },
+            {
+              "id": "unesco-teachers-human-2",
+              "label": "Human accountability",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 3, block 1.2, printed p. 33.",
+              "progression": "Deepen",
+              "objective": "Recognise the obligation for people to answer for AI-assisted decisions.",
+              "objective_reference": "LO1.2.1",
+              "learning_activity": "Map who is responsible for decisions in a teaching workflow."
+            },
+            {
+              "id": "unesco-teachers-human-3",
+              "label": "Social responsibility",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 4, block 1.3, printed p. 38.",
+              "progression": "Create",
+              "objective": "Evaluate wider social implications of AI and contribute a teacher’s perspective.",
+              "objective_reference": "LO1.3.1",
+              "learning_activity": "Contribute a teacher perspective on human responsibility in policy discussions."
+            }
+          ]
+        },
+        {
+          "id": "ethics",
+          "title": "Ethics of AI",
+          "competencies": [
+            {
+              "id": "unesco-teachers-ethics-1",
+              "label": "Ethical principles",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 2, block 2.1, printed p. 29.",
+              "progression": "Acquire",
+              "objective": "Explain a concrete ethical dispute from the viewpoints of those affected.",
+              "objective_reference": "LO2.1.1",
+              "learning_activity": "Consider an ethical case from the viewpoints of several participants."
+            },
+            {
+              "id": "unesco-teachers-ethics-2",
+              "label": "Safe and responsible use",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 3, block 2.2, printed p. 34.",
+              "progression": "Deepen",
+              "objective": "Identify safety risks for individuals and institutions when working with AI.",
+              "objective_reference": "LO2.2.1",
+              "learning_activity": "Review a case involving personal safety and identify protective measures."
+            },
+            {
+              "id": "unesco-teachers-ethics-3",
+              "label": "Co-creating ethical rules",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 4, block 2.3, printed p. 39.",
+              "progression": "Create",
+              "objective": "Examine the impact of AI from both local and global perspectives.",
+              "objective_reference": "LO2.3.1",
+              "learning_activity": "Relate a local ethical question to broader impacts."
+            }
+          ]
+        },
+        {
+          "id": "foundations",
+          "title": "AI foundations and applications",
+          "competencies": [
+            {
+              "id": "unesco-teachers-foundations-1",
+              "label": "Basic AI techniques and applications",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 2, block 3.1, printed p. 30.",
+              "progression": "Acquire",
+              "objective": "Explain relevant AI concepts and stages in a system’s development.",
+              "objective_reference": "LO3.1.1",
+              "learning_activity": "Draw a concept map of a tool and the skills needed to use it."
+            },
+            {
+              "id": "unesco-teachers-foundations-2",
+              "label": "Application skills",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 3, block 3.2, printed p. 35.",
+              "progression": "Deepen",
+              "objective": "Operate familiar tools and explain the techniques behind their applications.",
+              "objective_reference": "LO3.2.1",
+              "learning_activity": "Represent the workings of a familiar application visually."
+            },
+            {
+              "id": "unesco-teachers-foundations-3",
+              "label": "Creating with AI",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 4, block 3.3, printed p. 40.",
+              "progression": "Create",
+              "objective": "Apply system design skills to a problem in education.",
+              "objective_reference": "LO3.3.1",
+              "learning_activity": "Design an application in response to an educational need."
+            }
+          ]
+        },
+        {
+          "id": "pedagogy",
+          "title": "AI pedagogy",
+          "competencies": [
+            {
+              "id": "unesco-teachers-pedagogy-1",
+              "label": "AI-assisted teaching",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 2, block 4.1, printed p. 31.",
+              "progression": "Acquire",
+              "objective": "Judge whether a tool suits the subject, its learners and the teacher’s ethical responsibilities.",
+              "objective_reference": "LO4.1.1",
+              "learning_activity": "Analyse whether a simple tool addresses an identified teaching need."
+            },
+            {
+              "id": "unesco-teachers-pedagogy-2",
+              "label": "AI–pedagogy integration",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 3, block 4.2, printed p. 36.",
+              "progression": "Deepen",
+              "objective": "Combine subject teaching, ethical principles and learner-centred methods when integrating AI.",
+              "objective_reference": "LO4.2.1",
+              "learning_activity": "Map which tools suit specific learning tasks and examine their use in assessment."
+            },
+            {
+              "id": "unesco-teachers-pedagogy-3",
+              "label": "AI-enhanced pedagogical transformation",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 4, block 4.3, printed p. 41.",
+              "progression": "Create",
+              "objective": "Review how advances in AI interact with changes in teaching methods.",
+              "objective_reference": "LO4.3.1",
+              "learning_activity": "Examine how the choice of method affects the pedagogical use of AI."
+            }
+          ]
+        },
+        {
+          "id": "development",
+          "title": "AI for professional development",
+          "competencies": [
+            {
+              "id": "unesco-teachers-development-1",
+              "label": "AI enabling lifelong professional learning",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 2, block 5.1, printed p. 32.",
+              "progression": "Acquire",
+              "objective": "Describe how AI affects teachers’ roles, rights and professional learning needs.",
+              "objective_reference": "LO5.1.1",
+              "learning_activity": "Assess current skills and identify a professional learning need."
+            },
+            {
+              "id": "unesco-teachers-development-2",
+              "label": "AI to enhance organisational learning",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 3, block 5.2, printed p. 37.",
+              "progression": "Deepen",
+              "objective": "Reflect on the teacher’s role in organising pupils’ use of AI.",
+              "objective_reference": "LO5.2.1",
+              "learning_activity": "Plan self-directed practice to improve teaching with AI."
+            },
+            {
+              "id": "unesco-teachers-development-3",
+              "label": "AI to support professional transformation",
+              "locator": "Table 1, printed p. 22. Chapter 4, table 4, block 5.3, printed p. 42.",
+              "progression": "Create",
+              "objective": "Work with others to create and use tools for continuing professional learning.",
+              "objective_reference": "LO5.3.1",
+              "learning_activity": "Combine feedback from human colleagues and AI in professional coaching."
+            }
+          ]
+        }
+      ],
+      "assessment_guidance": "Chapter 5, section 5.5 and table 5, printed pp. 49–50. Adapt objectives to the teacher’s role, choose evidence of performance and define grading criteria locally. Table 5 illustrates Human agency at Acquire."
+    },
+    {
+      "source": "oecd-final",
+      "audience": "Primary and secondary learners",
+      "levels": [
+        "Basic",
+        "Intermediate",
+        "Advanced"
+      ],
+      "status": "complete",
+      "domains": [
+        {
+          "id": "engage",
+          "title": "Engage with AI",
+          "competencies": [
+            {
+              "id": "oecd-final-engage-1",
+              "label": "Spot where AI influences everyday activity",
+              "locator": "Chapter 5, Engage with AI 1, printed p. 28 (PDF page 30), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.4"
+              ],
+              "skills": [
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Curious",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Compare personalised feeds and discuss which recommendations influenced a choice.",
+                "locator": "Printed p. 28, Engage with AI 1, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Locate AI in daily activities.",
+                "Intermediate": "Explain how an AI system influenced a personal choice.",
+                "Advanced": "Analyse effects on beliefs and behaviour in different social roles."
+              }
+            },
+            {
+              "id": "oecd-final-engage-2",
+              "label": "Explain AI operation and common mistaken beliefs",
+              "locator": "Chapter 5, Engage with AI 2, printed p. 28 (PDF page 30), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.3",
+                "1.4"
+              ],
+              "skills": [
+                "Communication"
+              ],
+              "attitudes": [
+                "Reflective",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Make a short explanation for peers correcting one misconception about how AI works.",
+                "locator": "Printed p. 28, Engage with AI 2, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Recognise how a machine uses patterns to produce responses.",
+                "Intermediate": "Explain one tool precisely enough to correct a misconception.",
+                "Advanced": "Compare systems using language that avoids attributing human qualities."
+              }
+            },
+            {
+              "id": "oecd-final-engage-3",
+              "label": "Decide whether to keep, edit or discard an output",
+              "locator": "Chapter 5, Engage with AI 3, printed p. 29 (PDF page 31), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "3.1",
+                "3.2"
+              ],
+              "skills": [
+                "Critical Thinking"
+              ],
+              "attitudes": [
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Check competing AI accounts of a historical event against primary or reliable secondary sources and defend a selection.",
+                "locator": "Printed p. 29, Engage with AI 3, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Describe a reason and method for checking a response.",
+                "Intermediate": "Verify relevance and factual accuracy against trusted evidence.",
+                "Advanced": "Justify a decision to use, amend or discard the response."
+              }
+            },
+            {
+              "id": "oecd-final-engage-4",
+              "label": "Examine how recommendations shape what people see",
+              "locator": "Chapter 5, Engage with AI 4, printed p. 29 (PDF page 31), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.1",
+                "3.2",
+                "4.1"
+              ],
+              "skills": [
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Curious",
+                "Reflective"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Compare music recommendations with existing favourites and identify an unfamiliar genre or a repeated preference.",
+                "locator": "Printed p. 29, Engage with AI 4, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Link recommendations to data about the user.",
+                "Intermediate": "Identify when recommendations broaden or constrain choices.",
+                "Advanced": "Weigh how personalised access to information can shape opinions."
+              }
+            },
+            {
+              "id": "oecd-final-engage-5",
+              "label": "Compare energy and material costs",
+              "locator": "Chapter 5, Engage with AI 5, printed p. 30 (PDF page 32), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.5"
+              ],
+              "skills": [
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Make an explanation comparing the energy needed for model training with a familiar use of electricity.",
+                "locator": "Printed p. 30, Engage with AI 5, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Identify a resource that computing requires.",
+                "Intermediate": "Describe effects of hardware manufacture, energy or water use.",
+                "Advanced": "Evaluate how user and provider choices change consumption."
+              }
+            },
+            {
+              "id": "oecd-final-engage-6",
+              "label": "Explain how AI can reinforce social bias",
+              "locator": "Chapter 5, Engage with AI 6, printed p. 30 (PDF page 32), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "2.1",
+                "2.5",
+                "4.1"
+              ],
+              "skills": [
+                "Critical Thinking",
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Empathetic",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Investigate differences in face recognition performance across demographic groups and consider consequences.",
+                "locator": "Printed p. 30, Engage with AI 6, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Recognise the possibility of bias in data and design.",
+                "Intermediate": "Explain how a design choice or dataset can disadvantage a group.",
+                "Advanced": "Analyse whose interests deployment serves and how it shapes opportunity."
+              }
+            },
+            {
+              "id": "oecd-final-engage-7",
+              "label": "Judge AI uses against values and ethics",
+              "locator": "Chapter 5, Engage with AI 7, printed p. 31 (PDF page 33), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.4",
+                "4.1",
+                "4.3"
+              ],
+              "skills": [
+                "Critical Thinking",
+                "Problem Solving",
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Reflective",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Discuss whether personalised discounts are worth the privacy cost of tracking browsing habits.",
+                "locator": "Printed p. 31, Engage with AI 7, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Recognise the importance of design choices and user intentions.",
+                "Intermediate": "Identify an unintended effect of a particular use.",
+                "Advanced": "Weigh competing ethical considerations for the people affected."
+              }
+            }
+          ]
+        },
+        {
+          "id": "create",
+          "title": "Create with AI",
+          "competencies": [
+            {
+              "id": "oecd-final-create-1",
+              "label": "Build on your own idea by exploring other perspectives",
+              "locator": "Chapter 5, Create with AI 1, printed p. 34 (PDF page 36), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.4",
+                "4.1",
+                "4.3"
+              ],
+              "skills": [
+                "Critical Thinking",
+                "Problem Solving",
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Reflective",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Generate ideas independently first. Compare them with machine suggestions and discuss effects on originality and confidence.",
+                "locator": "Printed p. 34, Create with AI 1, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Explore an unfamiliar idea suggested by a tool.",
+                "Intermediate": "Compare suggestions with ideas formed independently.",
+                "Advanced": "Select and integrate contributions to develop an original solution."
+              }
+            },
+            {
+              "id": "oecd-final-create-2",
+              "label": "Make and combine prototypes with different AI tools",
+              "locator": "Chapter 5, Create with AI 2, printed p. 34 (PDF page 36), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.4"
+              ],
+              "skills": [
+                "Collaboration",
+                "Creativity"
+              ],
+              "attitudes": [
+                "Adaptable",
+                "Curious"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Combine a design sketch, control logic and code for an interactive prototype. Test their fit and seek peer feedback.",
+                "locator": "Printed p. 34, Create with AI 2, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Use an output to represent an idea.",
+                "Intermediate": "Try tools with different output formats and compare results.",
+                "Advanced": "Combine selected outputs into a coherent product."
+              }
+            },
+            {
+              "id": "oecd-final-create-3",
+              "label": "Use generated feedback to revise and reflect",
+              "locator": "Chapter 5, Create with AI 3, printed p. 35 (PDF page 37), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "2.3",
+                "3.3"
+              ],
+              "skills": [
+                "Computational Thinking",
+                "Creativity"
+              ],
+              "attitudes": [
+                "Adaptable",
+                "Innovative"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Annotate two drafts to show which revisions followed AI feedback, then justify the suggestions kept or discarded.",
+                "locator": "Printed p. 35, Create with AI 3, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Ask for useful feedback on an idea.",
+                "Intermediate": "Choose revisions through successive exchanges while retaining personal goals.",
+                "Advanced": "Reflect critically on how machine feedback influenced the result."
+              }
+            },
+            {
+              "id": "oecd-final-create-4",
+              "label": "Examine authenticity and ownership when AI is involved",
+              "locator": "Chapter 5, Create with AI 4, printed p. 35 (PDF page 37), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.4"
+              ],
+              "skills": [
+                "Collaboration",
+                "Creativity"
+              ],
+              "attitudes": [
+                "Adaptable",
+                "Curious"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Compare human, machine-generated and mixed artworks. Identify creative decisions and discuss who should receive credit.",
+                "locator": "Printed p. 35, Create with AI 4, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Recognise that generated work may reproduce protected material.",
+                "Intermediate": "Choose when to obtain permission, acknowledge a source or work unaided.",
+                "Advanced": "Justify authorship decisions and distinguish imitation from inspiration."
+              }
+            }
+          ]
+        },
+        {
+          "id": "manage",
+          "title": "Manage AI",
+          "competencies": [
+            {
+              "id": "oecd-final-manage-1",
+              "label": "Decide if a task merits AI",
+              "locator": "Chapter 5, Manage AI 1, printed p. 38 (PDF page 40), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "3.1",
+                "4.3"
+              ],
+              "skills": [
+                "Computational Thinking",
+                "Problem Solving"
+              ],
+              "attitudes": [
+                "Innovative",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Plan an essay, identify where personal reasoning matters and check any proposed AI use against school guidance.",
+                "locator": "Printed p. 38, Manage AI 1, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Match systems to tasks they can support.",
+                "Intermediate": "Decide if an AI tool suits a given task.",
+                "Advanced": "Weigh complexity, ethics and the need for human judgement."
+              }
+            },
+            {
+              "id": "oecd-final-manage-2",
+              "label": "Choose a suitable AI approach",
+              "locator": "Chapter 5, Manage AI 2, printed p. 38 (PDF page 40), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.2",
+                "1.4"
+              ],
+              "skills": [
+                "Computational Thinking",
+                "Problem Solving"
+              ],
+              "attitudes": [
+                "Adaptable",
+                "Curious"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Debate rule-based and learned approaches to an application such as route planning. Explain when either is appropriate.",
+                "locator": "Printed p. 38, Manage AI 2, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Distinguish explicit rules from patterns learned from data.",
+                "Intermediate": "Compare these approaches for one problem.",
+                "Advanced": "Justify an approach using data quality, constraints, transparency and impact."
+              }
+            },
+            {
+              "id": "oecd-final-manage-3",
+              "label": "Break down work to decide where to delegate and where to collaborate",
+              "locator": "Chapter 5, Manage AI 3, printed p. 39 (PDF page 41), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.1",
+                "3.1"
+              ],
+              "skills": [
+                "Collaboration",
+                "Computational Thinking",
+                "Problem Solving"
+              ],
+              "attitudes": [
+                "Adaptable",
+                "Innovative"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Produce assisted and unaided versions of a product. Use the differences to reconsider who should do each step.",
+                "locator": "Printed p. 39, Manage AI 3, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Identify what sort of problem needs solving.",
+                "Intermediate": "Break a task into parts and identify where assistance could help.",
+                "Advanced": "Allocate work according to human strengths and system capabilities."
+              }
+            },
+            {
+              "id": "oecd-final-manage-4",
+              "label": "Review the use of AI while solving a problem",
+              "locator": "Chapter 5, Manage AI 4, printed p. 39 (PDF page 41), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "4.1"
+              ],
+              "skills": [
+                "Collaboration",
+                "Problem Solving"
+              ],
+              "attitudes": [
+                "Adaptive",
+                "Reflective",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Pause during a local campaign project to check generated messages against audience needs, then revise the workflow.",
+                "locator": "Printed p. 39, Manage AI 4, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Recognise that choices of tools affect fairness, learning and responsibility.",
+                "Intermediate": "Check progress and recognise when a person should intervene.",
+                "Advanced": "Set checkpoints, assess progress and change responsibilities when needed."
+              }
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "title": "Shape AI",
+          "competencies": [
+            {
+              "id": "oecd-final-shape-1",
+              "label": "Investigate purpose, intended users and system limits",
+              "locator": "Chapter 5, Shape AI 1, printed p. 42 (PDF page 44), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.2",
+                "2.1"
+              ],
+              "skills": [
+                "Communication",
+                "Problem Solving",
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Curious",
+                "Reflective",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Consider who gains from a quicker suggested route and which neighbourhood faces additional traffic.",
+                "locator": "Printed p. 42, Shape AI 1, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Identify a tool’s intended function.",
+                "Intermediate": "Specify users, purpose and basic constraints.",
+                "Advanced": "Assess strengths, limitations and effects on affected groups."
+              }
+            },
+            {
+              "id": "oecd-final-shape-2",
+              "label": "Test a system against criteria and user feedback",
+              "locator": "Chapter 5, Shape AI 2, printed p. 42 (PDF page 44), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.2",
+                "1.4"
+              ],
+              "skills": [
+                "Collaboration",
+                "Computational Thinking"
+              ],
+              "attitudes": [
+                "Adaptable",
+                "Innovative",
+                "Reflective"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Exchange proposals for tools, describe intended users and potential impacts in model cards, then revise from peer feedback.",
+                "locator": "Printed p. 42, Shape AI 2, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Define a successful outcome.",
+                "Intermediate": "Apply agreed criteria and feedback to judge performance.",
+                "Advanced": "Devise criteria, compare performance across users and propose improvements."
+              }
+            },
+            {
+              "id": "oecd-final-shape-3",
+              "label": "Consider how data and information flows affect system design",
+              "locator": "Chapter 5, Shape AI 3, printed p. 43 (PDF page 45), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "1.2",
+                "2.2",
+                "2.4"
+              ],
+              "skills": [
+                "Computational Thinking",
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Innovative",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Advanced",
+                "summary": "Compare class and school survey results and explain how the sample might change a recommendation.",
+                "locator": "Printed p. 43, Shape AI 3, Advanced classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Identify potential sources of training data.",
+                "Intermediate": "Compare collection and selection choices in a consequential application.",
+                "Advanced": "Judge how dataset properties affect performance and impact."
+              }
+            },
+            {
+              "id": "oecd-final-shape-4",
+              "label": "Improve a system in the interests of people and society",
+              "locator": "Chapter 5, Shape AI 4, printed p. 43 (PDF page 45), competency heading and three mastery columns.",
+              "progression": null,
+              "knowledge_codes": [
+                "4.1",
+                "4.2",
+                "4.3"
+              ],
+              "skills": [
+                "Computational Thinking",
+                "Problem Solving",
+                "Self and Social Awareness"
+              ],
+              "attitudes": [
+                "Empathetic",
+                "Innovative",
+                "Responsible"
+              ],
+              "learning_scenario": {
+                "level": "Intermediate",
+                "summary": "Review a library demand prediction tool and propose changes to better serve different readers.",
+                "locator": "Printed p. 43, Shape AI 4, Intermediate classroom example."
+              },
+              "learner_expectations": {
+                "Basic": "Identify a possible design adjustment that benefits people or the environment.",
+                "Intermediate": "Specify a change to help users.",
+                "Advanced": "Defend a proposed improvement against ethical, technical and user requirements."
+              }
+            }
+          ]
+        }
+      ],
+      "knowledge_statements": [
+        {
+          "code": "1.1",
+          "summary": "Algorithms, probability and pattern matching",
+          "locator": "Chapter 4, printed p. 19, statement 1.1"
+        },
+        {
+          "code": "1.2",
+          "summary": "Learning from data and making predictions",
+          "locator": "Chapter 4, printed p. 19, statement 1.2"
+        },
+        {
+          "code": "1.3",
+          "summary": "Probabilistic generation across formats",
+          "locator": "Chapter 4, printed p. 19, statement 1.3"
+        },
+        {
+          "code": "1.4",
+          "summary": "System purposes and visible or hidden uses",
+          "locator": "Chapter 4, printed p. 19, statement 1.4"
+        },
+        {
+          "code": "1.5",
+          "summary": "Resource and infrastructure requirements",
+          "locator": "Chapter 4, printed p. 19, statement 1.5"
+        },
+        {
+          "code": "2.1",
+          "summary": "Human design choices and labour",
+          "locator": "Chapter 4, printed p. 20, statement 2.1"
+        },
+        {
+          "code": "2.2",
+          "summary": "Origins, permissions and quality of training data",
+          "locator": "Chapter 4, printed p. 20, statement 2.2"
+        },
+        {
+          "code": "2.3",
+          "summary": "Data gathered during interaction",
+          "locator": "Chapter 4, printed p. 20, statement 2.3"
+        },
+        {
+          "code": "2.4",
+          "summary": "Selection of data features and feedback",
+          "locator": "Chapter 4, printed p. 20, statement 2.4"
+        },
+        {
+          "code": "2.5",
+          "summary": "Causes and consequences of bias",
+          "locator": "Chapter 4, printed p. 20, statement 2.5"
+        },
+        {
+          "code": "3.1",
+          "summary": "Task capabilities and limits of judgement",
+          "locator": "Chapter 4, printed p. 20, statement 3.1"
+        },
+        {
+          "code": "3.2",
+          "summary": "Plausible fabrications and manipulation",
+          "locator": "Chapter 4, printed p. 20, statement 3.2"
+        },
+        {
+          "code": "3.3",
+          "summary": "Variability across responses",
+          "locator": "Chapter 4, printed p. 20, statement 3.3"
+        },
+        {
+          "code": "3.4",
+          "summary": "Transparency and interpretability",
+          "locator": "Chapter 4, printed p. 20, statement 3.4"
+        },
+        {
+          "code": "4.1",
+          "summary": "Influence on decisions and human agency",
+          "locator": "Chapter 4, printed p. 20, statement 4.1"
+        },
+        {
+          "code": "4.2",
+          "summary": "Oversight, audit and regulation",
+          "locator": "Chapter 4, printed p. 20, statement 4.2"
+        },
+        {
+          "code": "4.3",
+          "summary": "Fairness, explanation, privacy and accountability",
+          "locator": "Chapter 4, printed p. 20, statement 4.3"
+        }
+      ],
+      "assessment_guidance": "The three learner expectations in each chapter 5 block describe increasing mastery of that specific competence. The classroom scenario illustrates practice at its named level. The framework supplies no English key-stage equivalence or cross-domain grading scale."
+    },
+    {
+      "source": "oecd-review",
+      "audience": "Primary and secondary learners",
+      "levels": [],
+      "status": "complete",
+      "domains": [
+        {
+          "id": "engage",
+          "title": "Engaging with AI",
+          "competencies": [
+            {
+              "id": "oecd-review-engage-1",
+              "label": "Identify the influence of AI in different settings",
+              "locator": "May 2025 review draft, Engaging with AI, competency 1, printed p. 27.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-engage-2",
+              "label": "Judge whether an output should be used, changed or set aside",
+              "locator": "May 2025 review draft, Engaging with AI, competency 2, printed p. 27.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-engage-3",
+              "label": "Examine how recommendations can narrow what people encounter",
+              "locator": "May 2025 review draft, Engaging with AI, competency 3, printed p. 27.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-engage-4",
+              "label": "Explain how AI may reinforce social bias",
+              "locator": "May 2025 review draft, Engaging with AI, competency 4, printed p. 28.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-engage-5",
+              "label": "Describe the resources required to run AI",
+              "locator": "May 2025 review draft, Engaging with AI, competency 5, printed p. 28.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-engage-6",
+              "label": "Evaluate a use of AI against ethical commitments",
+              "locator": "May 2025 review draft, Engaging with AI, competency 6, printed p. 28.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-engage-7",
+              "label": "Relate social consequences to technical limits",
+              "locator": "May 2025 review draft, Engaging with AI, competency 7, printed p. 29.",
+              "progression": null
+            }
+          ]
+        },
+        {
+          "id": "create",
+          "title": "Creating with AI",
+          "competencies": [
+            {
+              "id": "oecd-review-create-1",
+              "label": "Extend an original idea by considering another perspective",
+              "locator": "May 2025 review draft, Creating with AI, competency 1, printed p. 31.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-create-2",
+              "label": "Try out and combine ideas across AI tools",
+              "locator": "May 2025 review draft, Creating with AI, competency 2, printed p. 31.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-create-3",
+              "label": "Seek feedback and explain how revising changed the work",
+              "locator": "May 2025 review draft, Creating with AI, competency 3, printed p. 31.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-create-4",
+              "label": "Consider authenticity and the rights of creators",
+              "locator": "May 2025 review draft, Creating with AI, competency 4, printed p. 32.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-create-5",
+              "label": "Describe a system’s actions without giving it human intentions",
+              "locator": "May 2025 review draft, Creating with AI, competency 5, printed p. 32.",
+              "progression": null
+            }
+          ]
+        },
+        {
+          "id": "manage",
+          "title": "Managing AI",
+          "competencies": [
+            {
+              "id": "oecd-review-manage-1",
+              "label": "Decide whether the task calls for an AI tool",
+              "locator": "May 2025 review draft, Managing AI, competency 1, printed p. 34.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-manage-2",
+              "label": "Divide a problem according to human and machine capabilities",
+              "locator": "May 2025 review draft, Managing AI, competency 2, printed p. 34.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-manage-3",
+              "label": "Set instructions, context and criteria for a tool",
+              "locator": "May 2025 review draft, Managing AI, competency 3, printed p. 34.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-manage-4",
+              "label": "Choose which steps in a workflow to delegate",
+              "locator": "May 2025 review draft, Managing AI, competency 4, printed p. 35.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-manage-5",
+              "label": "Agree and explain fair, transparent rules for use",
+              "locator": "May 2025 review draft, Managing AI, competency 5, printed p. 35.",
+              "progression": null
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "title": "Designing AI",
+          "competencies": [
+            {
+              "id": "oecd-review-design-1",
+              "label": "Outline a system that could help a community",
+              "locator": "May 2025 review draft, Designing AI, competency 1, printed p. 37.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-design-2",
+              "label": "Compare a rule-driven system with one that learns from data",
+              "locator": "May 2025 review draft, Designing AI, competency 2, printed p. 37.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-design-3",
+              "label": "Choose representative training data and consider the effects of selection",
+              "locator": "May 2025 review draft, Designing AI, competency 3, printed p. 37.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-design-4",
+              "label": "Test a system against expectations and user feedback",
+              "locator": "May 2025 review draft, Designing AI, competency 4, printed p. 38.",
+              "progression": null
+            },
+            {
+              "id": "oecd-review-design-5",
+              "label": "Explain whom a model serves, its purpose and limits",
+              "locator": "May 2025 review draft, Designing AI, competency 5, printed p. 38.",
+              "progression": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "anthropic-fluency",
+      "audience": "General AI users",
+      "levels": [],
+      "status": "complete",
+      "domains": [
+        {
+          "id": "fluency",
+          "title": "AI fluency",
+          "competencies": [
+            {
+              "id": "anthropic-fluency-fluency-1",
+              "label": "Delegation",
+              "locator": "Page 1, The 4D Framework",
+              "progression": null
+            },
+            {
+              "id": "anthropic-fluency-fluency-2",
+              "label": "Description",
+              "locator": "Page 1, The 4D Framework",
+              "progression": null
+            },
+            {
+              "id": "anthropic-fluency-fluency-3",
+              "label": "Discernment",
+              "locator": "Page 1, The 4D Framework",
+              "progression": null
+            },
+            {
+              "id": "anthropic-fluency-fluency-4",
+              "label": "Diligence",
+              "locator": "Page 1, The 4D Framework",
+              "progression": null
+            }
+          ]
+        }
+      ],
+      "interaction_modes": [
+        "Automation",
+        "Augmentation",
+        "Agency"
+      ]
+    }
+  ]
+}

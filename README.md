@@ -8,6 +8,8 @@ Explore the Department for Education’s **draft national curriculum for England
 
 Two local AI clients answered the same 84 role questions. The author-side reviewer awarded Qwen2.5 1.5B **234/504** points and Qwen3 4B **336/504**. The number of answers triggering a critical check fell from 28 to 11. A further 22 targeted revisions raised the combined score to **343/504**, while the number of flagged answers rose to **15**. Both the model and instructions changed between the first two trials. Read the original responses, each criterion score and the additional targeted trials. A separate Qwen3 client returned the correct sourced walkthrough for all 90 questions. It selected 89 identifiers correctly and recovered one by matching the full question and constituent. Human participant testing remains open. [Open-book client evidence](validation/grounded-client.json) · [Marked answers by question](evaluation/case-comparisons.md) · [Trial results](evaluation/results-summary.md) · [Computing retest over MCP](validation/mcp-answer-retest.json)
 
+**Compare AI competencies.** Compare the draft with 72 competencies across five framework editions, inspect 64 directional mappings and trace Chris Page’s proposed creativity strand. [Open the comparison](https://chris-page-gov.github.io/okf-uk-national-curriculum/ai-comparison.html) · [Research notes](docs/ai-comparison/README.md)
+
 ## What you can do
 
 | If you want to… | Start here |

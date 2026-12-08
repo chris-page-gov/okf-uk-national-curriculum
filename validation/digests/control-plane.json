@@ -2,11 +2,11 @@
   "evaluation/harness.py": "5fe683d23279972cb4d02125061e94a710eb4ea8bcc880de2652012f6cdfd54d",
   "evaluation/remediation_harness.py": "3dc14ae879e6452230ca25711e37e60468f01e5350e0354783c9cafda8e86ecf",
   "okf-bundle.json": "1e1128b3d3e1c7883babff302c68754a2ae8123e6fcc11b2548aefcead4a0629",
-  "okf-bundle.yamlld": "4c15d4ec3d5633e1eae11985a88f0e6324bee6e2f5ecab61070bac032b6b9ae0",
+  "okf-bundle.yamlld": "94a36f5c0098e214465766743c26628d108cccc7eb7c65322df46007560121b0",
   "okf-explorer.json": "9f033ffc880df970b9d00ec099ea776a97d2b7a2c38cc54b8f597678cbf04465",
-  "okf.publication.json": "a8f3ec7f3a13c37b385d037c325ea01d34bf3612582c1fc0dc54ce5aa7978ded",
-  "okf.semantic.json": "2d2c0c1d6d640ce0b13bf2a3ac17cd9ed242b68839d07dfa943b7f7cf0d4676a",
-  "package-lock.json": "cade94a376851da0285c60d7c98a117c5fc81989b3413a17c8311bb5bb87138e",
+  "okf.publication.json": "8afd9b2c191c43cf43a96f2adce61fc48b85f79abdadf761458a5ab431ca7d61",
+  "okf.semantic.json": "3f7c763cbef0bdd482f487e24722f2c7614b5db899d7a82847ada2e8da0c0ec6",
+  "package-lock.json": "c7542c65871ba35caa480fa963a70a8b5e46e5ba854a2a564a871686618fa935",
   "profiles/authoring/v2/domain-profile.schema.json": "744b6a9987a6bf5daa8ae7067792269abdadaa912ddbf3d753a62eae926bdb52",
   "profiles/bundle-wiki/v1/bundle.schema.json": "34cc6181bbdcbdc5a2b98aa3fd6f93dee9af525d2c6623383954b4ec2d644221",
   "profiles/bundle-wiki/v1/concept.schema.json": "5c048c9294f4f1118929de0f89ea5a9b60906f4231acc34d68deecd81dbecd41",
@@ -30,5 +30,5 @@
   "scripts/case_comparisons.py": "7103034e8ff86e6941dc5044fc2cd7dfc7acb2287af53c1e0c0788a5d1ba7594",
   "scripts/grounded_client.py": "7e0d3bffff8405e4e2e8c15efe62c8262adf5b3820281901fbb5d2bb4146041e",
   "source/explorer-lock.json": "ad128660ba2d92b4489aa54e0308afd8515071f536f816d163517120f41e0fd7",
-  "uv.lock": "146479ec275480272e4bf734eb8c0488237ff4265577b240e28bb4a6132eb344"
+  "uv.lock": "e0c7e5a183cb6e79092df5c85537bb27eb17aacc4f0832a1e800202f6f4b047e"
 }

@@ -1,0 +1,28 @@
+{
+  "consultation": {
+    "authority":"Department for Education",
+    "url":"https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/",
+    "opens":"2026-11-30",
+    "closes":"2027-02-07",
+    "intended_publication":"Summer 2027",
+    "proposed_first_teaching":"September 2028"
+  },
+  "contributors":[
+    {"id":"becky-francis","name":"Professor Becky Francis","role":"Independent review chair","status":"confirmed","source":"https://www.gov.uk/government/collections/curriculum-and-assessment-review"},
+    {"id":"julia-adamson","name":"Julia Adamson","role":"Computing lead drafter","status":"confirmed by appointed organisation","source":"https://www.bcs.org/about-us/press-office/press-releases/new-computing-curriculum-will-teach-ai-awareness-and-digital-literacy/"},
+    {"id":"niel-mclean","name":"Niel McLean","role":"Computing lead drafter","status":"confirmed by appointed organisation","source":"https://www.bcs.org/about-us/press-office/press-releases/new-computing-curriculum-will-teach-ai-awareness-and-digital-literacy/"},
+    {"id":"ben-davies","name":"Ben Davies","role":"Computing lead drafter","status":"confirmed by appointed organisation","source":"https://www.bcs.org/about-us/press-office/press-releases/new-computing-curriculum-will-teach-ai-awareness-and-digital-literacy/"},
+    {"id":"becci-peters","name":"Becci Peters","role":"Computing lead drafter","status":"confirmed by appointed organisation","source":"https://www.bcs.org/about-us/press-office/press-releases/new-computing-curriculum-will-teach-ai-awareness-and-digital-literacy/"}
+  ],
+  "unresolved_contributors":["International AI framework authors","OpenAI","Anthropic","Google DeepMind","AI Security Institute","Named specialists involved in specific AI statements"],
+  "scenarios":[
+    {"id":"slower-progress","label":"Slower progress","assumption":"Tools remain uneven, costly or unreliable in school settings.","recommendation":"Use shared, printed or simulated evidence to practise comparison and verification.","evidence":["ico-edtech","bastani-high-school"]},
+    {"id":"continuing-progress","label":"Continuing progress","assumption":"AI features become routine across a larger set of school-approved services.","recommendation":"Teach decisions about delegation, revision and independent transfer.","evidence":["bastani-high-school","oecd-final-manage-3"]},
+    {"id":"accelerated-agents","label":"Accelerated agent adoption","assumption":"Some pupils use systems that can perform several tool-assisted steps within delegated limits.","recommendation":"Simulate permissions, checkpointing, stop conditions and human approval before consequential action.","evidence":["metr-q4","ico-edtech"]}
+  ],
+  "recommendations":[
+    {"id":"add-creativity-progression","label":"Add a cross-curricular progression in creativity and judgement","evidence":["creativity-ks1","creativity-ks2","creativity-ks3","creativity-ks4","computing-oecd-prototype"],"document":"docs/ai-comparison/consultation-response.md"},
+    {"id":"assess-independent-transfer","label":"Assess learning with the tool removed","evidence":["creativity-ks3","creativity-ks4","bastani-high-school"],"document":"docs/ai-comparison/consultation-response.md"},
+    {"id":"publish-source-alignment","label":"Publish a source-linked bibliography and curriculum alignment table","evidence":["eng-unesco-ks1-output","eng-oecd-ks4-manage"],"document":"docs/ai-comparison/consultation-response.md"}
+  ]
+}

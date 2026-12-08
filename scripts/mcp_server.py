@@ -1,5 +1,6 @@
 """Read-only stdio MCP interface to the local, digest-checked curriculum edition."""
 
+from ai_comparison import query
 from curriculum import Reader
 from mcp.server.fastmcp import FastMCP
 
@@ -56,6 +57,14 @@ def list_curriculum_questions(persona: str = "", kind: str = "") -> dict:
 def read_curriculum_walkthrough(case_id: str) -> dict:
     """Return an authored worked answer, separated from cited curriculum evidence. Use outside blind trials."""
     return reader.walkthrough(case_id)
+
+
+@app.tool()
+def curriculum_ai_comparison(
+    view: str = "overview", identifier: str = "", offset: int = 0, limit: int = 12
+) -> dict:
+    """Discover AI evidence with overview. Follow the listed views using their IDs. Mapping accepts either endpoint and retains direction. Use next_offset until it is null."""
+    return query(view, identifier, offset, limit)
 
 
 if __name__ == "__main__":

@@ -42,6 +42,12 @@ def check(revision):
     raw = f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}/"
     selected = [
         "index.html",
+        "ai-comparison.html",
+        "web/ai-comparison.js",
+        "data/ai-comparison.json",
+        "data/ai-comparison.yamlld",
+        "data/ai-comparison.jsonld",
+        "data/ai-comparison-explorer.json",
         "walkthrough.html",
         "walkthroughs.html",
         "data/walkthroughs.json",

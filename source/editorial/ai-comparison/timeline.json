@@ -1,0 +1,97 @@
+[
+  {
+    "id": "unesco-launch",
+    "date": "2024-09-03",
+    "label": "UNESCO announces the launch of its student and teacher frameworks",
+    "status": "Documented event",
+    "source": "https://www.unesco.org/en/articles/what-you-need-know-about-unescos-ai-competency-frameworks-students-and-teachers",
+    "links": [
+      "unesco-students",
+      "unesco-teachers"
+    ]
+  },
+  {
+    "id": "oecd-draft-publication",
+    "date": "2025-05",
+    "label": "OECD and European Commission circulate 22 draft competencies for review",
+    "status": "Review draft",
+    "source": "https://ailiteracyframework.org/wp-content/uploads/2025/05/AILitFramework_ReviewDraft.pdf",
+    "links": [
+      "oecd-review"
+    ]
+  },
+  {
+    "id": "england-evidence-review",
+    "date": "2025-11",
+    "label": "England’s Curriculum and Assessment Review publishes its final report",
+    "status": "Published review",
+    "source": "https://www.gov.uk/government/collections/curriculum-and-assessment-review",
+    "links": [
+      "review-2025"
+    ]
+  },
+  {
+    "id": "oecd-final-publication",
+    "date": "2026-06-18",
+    "label": "OECD and European Commission publish their 19-competency framework",
+    "status": "Published framework",
+    "source": "https://doi.org/10.1787/65cd27d4-en",
+    "links": [
+      "oecd-final"
+    ]
+  },
+  {
+    "id": "england-consultation-open",
+    "date": "2026-11-30",
+    "label": "DfE opens the curriculum consultation",
+    "status": "Documented event",
+    "source": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/",
+    "links": [
+      "source-consultation-2026"
+    ]
+  },
+  {
+    "id": "comparison-snapshot",
+    "date": "2026-12-08",
+    "label": "Independent evidence snapshot for the draft consultation response",
+    "status": "Editorial observation date",
+    "source": "https://github.com/chris-page-gov/okf-uk-national-curriculum/tree/main/docs/ai-comparison",
+    "links": [
+      "add-creativity-progression",
+      "assess-independent-transfer"
+    ]
+  },
+  {
+    "id": "consultation-deadline",
+    "date": "2027-02-07",
+    "label": "Published date for consultation responses",
+    "status": "Scheduled deadline",
+    "source": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/",
+    "links": [
+      "source-consultation-2026"
+    ]
+  },
+  {
+    "id": "curriculum-publication-plan",
+    "date": "Summer 2027",
+    "label": "DfE intends to publish the final curriculum",
+    "status": "Intended timetable",
+    "source": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf",
+    "links": [
+      "source-consultation-document"
+    ]
+  },
+  {
+    "id": "first-teaching-plan",
+    "date": "2028-09",
+    "label": "Proposed first teaching begins",
+    "status": "Proposed timetable",
+    "source": "https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/supporting_documents/consultation-document-education-for-all-a-national-curriculum-with-ambition-for-every-child_accessiblepdf",
+    "links": [
+      "source-consultation-document",
+      "slower-progress",
+      "continuing-progress",
+      "accelerated-agents"
+    ]
+  }
+]
