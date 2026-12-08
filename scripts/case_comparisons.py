@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from corpus import COMMIT, ROOT
 
@@ -20,6 +21,15 @@ BLIND_MODELS = {
 BLIND_RUNS = "blind-model-runs.jsonl"
 BLIND_GRADES = "blind-model-assessments.jsonl"
 BLIND_RECOMMENDATIONS = "blind-model-recommendations.json"
+HOSTED_MODELS = {
+    "claude": "Claude",
+    "gemini": "Gemini",
+    "copilot": "Copilot",
+    "codex": "Codex",
+}
+HOSTED_RUNS = "hosted/answers.jsonl"
+HOSTED_GRADES = "hosted/marks.jsonl"
+HOSTED_RECOMMENDATIONS = "hosted/recommendations.json"
 
 
 def labelled_rows(filename, *keys):
@@ -83,45 +93,76 @@ def assessment_notes(mark, case, title):
     return notes, recommendation
 
 
-def blind_comparisons(cases):
-    inputs = (BLIND_RUNS, BLIND_GRADES, BLIND_RECOMMENDATIONS)
+def rendered_source_links(run):
+    links = run.get("source_links", [])
+    if not isinstance(links, list):
+        raise TypeError(f"Invalid rendered source links for {run['run_id']}")
+    for link in links:
+        label, url = link["label"], link["url"]
+        destination = urlsplit(url)
+        if (
+            not label.strip()
+            or any(not char.isprintable() for char in label)
+            or destination.scheme != "https"
+            or not destination.hostname
+            or destination.username is not None
+            or any(
+                char in "<>\\\"'" or char.isspace() or not char.isprintable()
+                for char in url
+            )
+        ):
+            raise ValueError(f"Invalid rendered source link for {run['run_id']}")
+    return links
+
+
+def first_answer_comparisons(cases, key, label, models, inputs, *, optional=False):
     present = [name for name in inputs if (EVALUATION / name).is_file()]
+    if optional and not present:
+        return {}
     if len(present) != len(inputs):
-        raise ValueError(f"Incomplete blind comparison inputs: {present}")
-    runs = labelled_rows(BLIND_RUNS, "model_key", "case_id")
-    grades = labelled_rows(BLIND_GRADES, "model_key", "case_id")
-    recommendations = json.loads((EVALUATION / BLIND_RECOMMENDATIONS).read_text())
-    expected = {(model, case["id"]) for model in BLIND_MODELS for case in cases}
+        raise ValueError(f"Incomplete {key} comparison inputs: {present}")
+    runs_file, grades_file, recommendations_file = inputs
+    runs = labelled_rows(runs_file, "model_key", "case_id")
+    grades = labelled_rows(grades_file, "model_key", "case_id")
+    recommendations = json.loads((EVALUATION / recommendations_file).read_text())
+    expected = {(model, case["id"]) for model in models for case in cases}
     if set(runs) != expected or set(grades) != expected:
         raise ValueError(
-            "Each blind first-answer model requires a marked run for every role task"
+            f"Each {key} first-answer client requires a marked run for every role task"
         )
     if len({run["run_id"] for run, _ in runs.values()}) != len(runs):
-        raise ValueError("Blind first answers require unique run identifiers")
+        raise ValueError(f"{label}s require unique run identifiers")
     if set(recommendations) != {case["id"] for case in cases} or any(
         not isinstance(note, str) or not note.strip()
         for note in recommendations.values()
     ):
-        raise ValueError("Every role task requires a blind comparison recommendation")
+        raise ValueError(f"Every role task requires a {key} comparison recommendation")
     result = {}
     for case in cases:
         cid = case["id"]
         attempts = []
-        for model, label in BLIND_MODELS.items():
-            key = (model, cid)
-            title = f"Blind first answer · {label}"
-            item = attempt(title, runs[key], grades[key], case, "run_id")
-            notes, recommendation = assessment_notes(grades[key][0], case, label)
+        for model, name in models.items():
+            pair = (model, cid)
+            display_name = name
+            if key == "hosted":
+                display_name = runs[pair][0]["mode"]
+                if not isinstance(display_name, str) or not display_name.strip():
+                    raise ValueError(f"Missing {name} client mode for {cid}")
+            title = f"{label} · {display_name}"
+            item = attempt(title, runs[pair], grades[pair], case, "run_id")
+            notes, recommendation = assessment_notes(grades[pair][0], case, name)
             item.update(
                 model_key=model,
                 criterion_notes=notes,
                 recommendation=recommendation,
             )
+            if key == "hosted" and (links := rendered_source_links(runs[pair][0])):
+                item["source_links"] = links
             attempts.append(item)
         result[cid] = {
-            "blind_attempts": attempts,
-            "blind_recommendation": recommendations[cid],
-            "blind_recommendation_record": BLIND_RECOMMENDATIONS,
+            f"{key}_attempts": attempts,
+            f"{key}_recommendation": recommendations[cid],
+            f"{key}_recommendation_record": recommendations_file,
         }
     return result
 
@@ -136,7 +177,21 @@ def comparison_data(cases):
     follow_up_reviews = labelled_rows("follow-up-assessments.jsonl", "case_id")
     gemma = labelled_rows("gemma-persona-runs.jsonl", "case_id")
     gemma_reviews = labelled_rows("gemma-persona-assessments.jsonl", "case_id")
-    blind_reviews = blind_comparisons(cases)
+    blind_reviews = first_answer_comparisons(
+        cases,
+        "blind",
+        "Blind first answer",
+        BLIND_MODELS,
+        (BLIND_RUNS, BLIND_GRADES, BLIND_RECOMMENDATIONS),
+    )
+    hosted_reviews = first_answer_comparisons(
+        cases,
+        "hosted",
+        "Hosted first answer",
+        HOSTED_MODELS,
+        (HOSTED_RUNS, HOSTED_GRADES, HOSTED_RECOMMENDATIONS),
+        optional=True,
+    )
     expected = {c["id"] for c in cases}
     if any(set(rows) != expected for rows in (repeated, reviews, gemma, gemma_reviews)):
         raise ValueError("Each role task requires a marked Qwen3 and Gemma answer")
@@ -183,6 +238,7 @@ def comparison_data(cases):
             "recommendation": recommendation,
             "recommendation_record": mark_ref,
             **blind_reviews.get(cid, {}),
+            **hosted_reviews.get(cid, {}),
         }
     return result
 
@@ -227,7 +283,7 @@ def outputs():
         "# Marked answers by question",
         "",
         (
-            "Each role question has five blind first answers and an editorial recommendation. "
+            "Each role question has recorded answers and an editorial recommendation. "
             "Each criterion earns 0, 1 or 2 points before weighting. In a separate revision trial Qwen3 4B received the earlier answer and revised evidence instructions. "
             "Selected questions also have a separately marked Qwen3 follow-up. [Evaluation method and results](results-summary.md)"
         ),
@@ -238,6 +294,14 @@ def outputs():
             [
                 "The blind comparison records three independent first answers to each question, with no prior answer or marking material. The historical trials follow the blind answers for each question.",
                 "[Blind first-answer method and results](blind-model-comparison.md)",
+                "",
+            ]
+        )
+    if any("hosted_attempts" in review for review in data.values()):
+        lines.extend(
+            [
+                "The hosted comparison covers four clients. Their answers, marks and recommendations are available from each question walkthrough.",
+                "[Hosted comparison method and results](hosted/comparison.md)",
                 "",
             ]
         )
@@ -256,6 +320,22 @@ def outputs():
                 "",
             ]
         )
+        if "hosted_attempts" in review:
+            lines.extend(
+                [
+                    (
+                        f"[Open hosted answers and marks]({SITE}walkthroughs.html?case={cid}#hosted-review) · "
+                        f"[Read this question in the hosted comparison](hosted/comparison.md#{cid.lower()})"
+                    ),
+                    "",
+                ]
+            )
+            for item in review["hosted_attempts"]:
+                for link in item.get("source_links", []):
+                    label = re.sub(r"([\\\[\]<>`*_!])", r"\\\1", link["label"])
+                    lines.extend(
+                        [f"- {item['title']} · [{label}](<{link['url']}>)", ""]
+                    )
         if "blind_attempts" in review:
             lines.extend(
                 [

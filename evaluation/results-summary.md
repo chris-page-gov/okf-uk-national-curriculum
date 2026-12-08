@@ -1,5 +1,7 @@
 # Trial results
 
+Four hosted products also answered the 84 questions. Compare points, flagged answers, full and clear answers, and task-level results across all nine first-answer trials. [Hosted and local comparison](hosted/comparison.md)
+
 Qwen3 4B, Qwen3.5-9B and Gemma 4 26B A4B Instruct have since answered all 84 matching blind prompts. Qwen3 4B scored 264/504 with 23 flagged answers. Qwen3.5-9B scored 325/504 with 14 flagged answers. Gemma 4 26B A4B Instruct scored 254/504 with 18 flagged answers. [Matched first answers, marks and recommendations](blind-model-comparison.md)
 
 ## Historical Qwen and Gemma 12B trials

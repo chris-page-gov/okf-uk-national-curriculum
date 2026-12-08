@@ -15,17 +15,19 @@
   "domain-profile/consumer-lock.json": "f5f196c3b02047c7d1fc52badd92730b6757dfcbcc657c9cd0079adddd871878",
   "evaluation.html": "202ee8ac43f5d84ec7c65a1466778462b829dff0138da220efd3f584bbbaff94",
   "evaluation/blind-model-comparison.md": "a47372856956e76ead9e548b3020ee6e06921dbfae4b433c89da7da643a53fce",
-  "evaluation/case-comparisons.md": "c137af03dfa1dd0ef9754c024d0ff3ab3f88c2ad782857d735dca79aacd0f144",
+  "evaluation/case-comparisons.md": "5d2c39f14852c4bb7509e30a3626bcd5b957e7ef2dad994e66e12ca9e15bb9fd",
   "evaluation/gemma-personas.md": "a360d02d874f514e10a401f423ee1f70a67686724b45347cb727660b016377a0",
-  "evaluation/results-summary.md": "e1b4ce89d5005120d60b358214ad4c40f53546f913cf03b6672a66c2dbb62142",
+  "evaluation/hosted/comparison.md": "12a2f08c03cb28befabeba0efa18e2b6e89a658dac1d81b2bbb29fc13dfc9bfd",
+  "evaluation/hosted/protocol.md": "63b81e014cd48008bd2449d525ae77216b739808d3c98a6e671168d0f5cd2c2e",
+  "evaluation/results-summary.md": "e1dee31917b7c2d50d6924d661a31993de34235c9f747d8c927402ca65a74d43",
   "index.html": "c73ad7f3189e4c34c475a7e8fc9178b475f856943dc0262d6c5158cb7f4b805d",
   "walkthrough.html": "85f352112c373c4318366c63e3299f659d912a7a82fcf2643ce7cf882b909fe0",
-  "walkthroughs.html": "9246cbd3edb7a601995d7d32803bb5ccc4d2434fdd9636ad14f2933c78169f87",
+  "walkthroughs.html": "896cfd1a9a306015efe2adca71ee582e2ef59cdfebe3d5cd813608bf04e5b4c9",
   "web/ai-comparison.js": "9608e8055c2d1558905521e2ec2b14ad4aca74d40ff23b084fbf8f3745eee68d",
   "web/atlas.css": "e2e63449440cd0974c7bfac2570144e1d1258174e339f08a6dc5ba6f258d152f",
   "web/atlas.js": "ea8ca978aca26370cf69c0c46f8749c36899ccf656751b28f8249275a4f68a1a",
   "web/evaluate.js": "9ca16ba53422e1e6afe4a92080e209ac0fd57a6c209e4d5f0623b2b4e16aa30e",
   "web/record-filters.js": "2ff59efc16438847169a52d4b484348e4a3110b834dd57d16874b748ef28caa1",
   "web/walkthroughs.css": "ba1e43fe7332ff6ee11781eeca9c54f97d541618325994041f5dd738d4efd941",
-  "web/walkthroughs.js": "097329ced9c74e25d30c6274c2f756be5c2951acc419124ab1e406ba0b6183ae"
+  "web/walkthroughs.js": "741e4126246f502d5987fce45c947ba370b5216b4c9c60b878aa78a500889323"
 }

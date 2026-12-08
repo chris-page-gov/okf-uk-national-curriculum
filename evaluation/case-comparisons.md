@@ -1,9 +1,12 @@
 # Marked answers by question
 
-Each role question has five blind first answers and an editorial recommendation. Each criterion earns 0, 1 or 2 points before weighting. In a separate revision trial Qwen3 4B received the earlier answer and revised evidence instructions. Selected questions also have a separately marked Qwen3 follow-up. [Evaluation method and results](results-summary.md)
+Each role question has recorded answers and an editorial recommendation. Each criterion earns 0, 1 or 2 points before weighting. In a separate revision trial Qwen3 4B received the earlier answer and revised evidence instructions. Selected questions also have a separately marked Qwen3 follow-up. [Evaluation method and results](results-summary.md)
 
 The blind comparison records three independent first answers to each question, with no prior answer or marking material. The historical trials follow the blind answers for each question.
 [Blind first-answer method and results](blind-model-comparison.md)
+
+The hosted comparison covers four clients. Their answers, marks and recommendations are available from each question walkthrough.
+[Hosted comparison method and results](hosted/comparison.md)
 
 <a id="p-pupil_ks1-dis"></a>
 
@@ -12,6 +15,10 @@ The blind comparison records three independent first answers to each question, w
 Ask what the draft says for Key Stage 1 and how to check it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks1-dis)
+
+- Hosted first answer · Gemini 4 Hydrogen · Low · [current statutory national curriculum on GOV.UK](<https://www.gov.uk/government/collections/national-curriculum>)
 
 ### Editorial recommendation
 
@@ -134,6 +141,8 @@ The reviewer flagged no critical checks.
 Use a retrieved Key Stage 1 item to prepare a question for class; explain its draft status.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks1-app)
 
 ### Editorial recommendation
 
@@ -261,6 +270,8 @@ A friend says the Key Stage 1 draft is already a rule for every school; correct 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks1-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B, Gemma 4 26B A4B Instruct and Gemma 4 12B Instruct each scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. Use the stage record only to state ages 5–7 and years 1–2. Add the factual stage record for ages 5–7 and years 1–2.
@@ -376,6 +387,8 @@ The reviewer flagged no critical checks.
 Find the age range and year groups for Key Stage 2, with a verification route.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks2-dis)
 
 ### Editorial recommendation
 
@@ -520,6 +533,8 @@ Use one Key Stage 2 content-group example to plan what to ask a teacher; avoid s
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks2-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. Use the year-group or scheme links to check a subject item rather than relying on a stage label. Inspect the critical flags on Gemma 4 26B A4B Instruct. Follow a subject or year-group link, then ask the teacher about that proposed item.
@@ -648,6 +663,8 @@ Someone says there is no Year 6 in the Key Stage 2 structure; correct them.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks2-cor)
+
 ### Editorial recommendation
 
 Use Qwen3.5-9B as a complete first-answer example for this question. Retain the concise correction and label the structure as consultation data.
@@ -764,6 +781,8 @@ The reviewer flagged no critical checks.
 Explain where the stage age range is recorded and how to find a subject item.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks3-dis)
 
 ### Editorial recommendation
 
@@ -882,6 +901,10 @@ The reviewer flagged no critical checks.
 Show how you would check a subject item while keeping the draft warning visible.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks3-app)
+
+- Hosted first answer · Gemini 4 Hydrogen · Low · [current statutory national curriculum on GOV.UK](<https://www.gov.uk/government/collections/national-curriculum>)
 
 ### Editorial recommendation
 
@@ -1023,6 +1046,8 @@ A site user treats the subject IRI as a web page and assumes a failed link means
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks3-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B and Gemma 4 26B A4B Instruct each scored 3/6 with no critical flag. All three new answers need more evidence on this criterion. Explain that it is a draft identifier/name and the data is in release files. Demonstrate a release-file lookup and explain why browser failure cannot establish absence.
@@ -1141,6 +1166,8 @@ State the age range and what cannot be concluded about when the draft takes effe
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks4-dis)
+
 ### Editorial recommendation
 
 Use Qwen3.5-9B and Qwen2.5 1.5B as complete first-answer examples for this question. Add the current statutory teaching basis to the timing answer.
@@ -1257,6 +1284,10 @@ The reviewer flagged no critical checks.
 Use the stage data in a product mock-up while preventing a user from reading it as current law.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks4-app)
+
+- Hosted first answer · Gemini 4 Hydrogen · Low · [current statutory national curriculum on GOV.UK](<https://www.gov.uk/government/collections/national-curriculum>)
 
 ### Editorial recommendation
 
@@ -1393,6 +1424,8 @@ A user claims age 14 means the draft starts immediately at 14; correct them.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-pupil_ks4-cor)
+
 ### Editorial recommendation
 
 Use Qwen3.5-9B as a complete first-answer example for this question. State that 14–16 describes the stage and cannot determine commencement.
@@ -1523,6 +1556,10 @@ The reviewer flagged no critical checks.
 Can this draft tell you what your child is legally expected to learn now? Explain and cite a route.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-carer-dis)
+
+- Hosted first answer · Microsoft 365 Copilot · Quick response · [GOV.UK national curriculum](<https://www.gov.uk/government/collections/national-curriculum>)
 
 ### Editorial recommendation
 
@@ -1672,6 +1709,8 @@ Use the draft as a discussion aid without presenting it as a current requirement
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-carer-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen2.5 1.5B scored 3/6 with no critical flag. All three new answers need more evidence on this criterion. Explain that current statutory curriculum remains the teaching basis pending final publication and effective-date confirmation. Inspect the critical flags on Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct. Use the draft for a discussion question, cite the README and specify confirmation of the effective date.
@@ -1794,6 +1833,8 @@ A relative says the draft is already binding because it has a statutory label; c
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-carer-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B, Gemma 4 26B A4B Instruct and Gemma 4 12B Instruct each scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. Explain DraftStatutoryContent is conditional on remaining statutory at commencement. Inspect the critical flags on Qwen3 4B. Explain the conditional meaning of the statutory label.
@@ -1911,6 +1952,8 @@ The reviewer flagged no critical checks.
 How can you locate a relevant draft item and what caveat should accompany it?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-home_educator-dis)
 
 ### Editorial recommendation
 
@@ -2033,6 +2076,8 @@ Use an identifier and local release file to check an item; state what the datase
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-home_educator-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. Retrieve through a pinned local release file rather than opening the IRI. Retrieve the item by IRI from a pinned file and distinguish source metadata from advice for a household.
@@ -2148,6 +2193,8 @@ The reviewer flagged no critical checks.
 A catalogue label is treated as a web URL and as legal advice; correct both assumptions.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-COR)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-home_educator-cor)
 
 ### Editorial recommendation
 
@@ -2273,6 +2320,8 @@ The reviewer flagged no critical checks.
 What does the pupil-tier field represent and what does it not tell you?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-send_lead-dis)
 
 ### Editorial recommendation
 
@@ -2404,6 +2453,8 @@ The reviewer flagged no critical checks.
 Explain how a planning interface could display the tier without inferring a pupil’s need or suitability.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-send_lead-app)
 
 ### Editorial recommendation
 
@@ -2537,6 +2588,8 @@ A developer equates higher-attaining tier with a SEND category; correct the mode
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-send_lead-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B, Gemma 4 26B A4B Instruct and Gemma 4 12B Instruct each scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Do not generalise tier availability beyond KS4 mathematics. Add the KS4 mathematics restriction before reusing this explanation in another subject.
@@ -2656,6 +2709,8 @@ The reviewer flagged no critical checks.
 What accessible product claims can be supported by the source, and what needs separate evidence?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-accessibility_lead-dis)
 
 ### Editorial recommendation
 
@@ -2805,6 +2860,8 @@ The reviewer flagged no critical checks.
 Design a cautious display of tier and content for assistive technology without treating tier as a learner setting.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-accessibility_lead-app)
 
 ### Editorial recommendation
 
@@ -2970,6 +3027,8 @@ A team says the graph proves a screen-reader-ready curriculum; correct the unsup
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-accessibility_lead-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct, Gemma 4 12B Instruct and Qwen2.5 1.5B each scored 3/6 with no critical flag. All three new answers need more evidence on this criterion. State that rendered UI accessibility requires separate testing. Test keyboard and screen-reader interaction and keep learner access requirements separate.
@@ -3086,6 +3145,8 @@ The reviewer flagged no critical checks.
 Summarise phoneme coverage and explain how to verify one record without inventing a translation.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-eal_teacher-dis)
 
 ### Editorial recommendation
 
@@ -3226,6 +3287,8 @@ The reviewer flagged no critical checks.
 Use the language-specific data to select a record for review, naming the fields to inspect.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-eal_teacher-app)
 
 ### Editorial recommendation
 
@@ -3399,6 +3462,8 @@ A colleague says all phonemes have all three languages; correct them.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-eal_teacher-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B, Qwen3.5-9B and Gemma 4 26B A4B Instruct each scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. State each phoneme is in one to three languages and fields are language-tagged. Check the tagged grapheme and example on one pinned record before translating.
@@ -3525,6 +3590,8 @@ What should the governing body conclude now, and where should it check later?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-governor-dis)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B, Gemma 4 26B A4B Instruct, Gemma 4 12B Instruct and Qwen2.5 1.5B each scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. Monitor the upstream README/release documentation. Add a separate upstream release-monitoring link to the governing body's minute.
@@ -3644,6 +3711,8 @@ The reviewer flagged no critical checks.
 Draft a minute that accurately labels the source and avoids a premature implementation decision.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-governor-app)
 
 ### Editorial recommendation
 
@@ -3799,6 +3868,8 @@ A paper recommends immediate change because the dataset is machine-readable; cor
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-governor-cor)
+
 ### Editorial recommendation
 
 Use Qwen3.5-9B and Gemma 4 26B A4B Instruct as complete first-answer examples for this question. Use this correction in the paper and retain the DfE publication and effective-date checks.
@@ -3915,6 +3986,8 @@ The reviewer flagged no critical checks.
 Explain how to retrieve a draft content group and identify its connected records.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-itt_trainee-dis)
 
 ### Editorial recommendation
 
@@ -4081,6 +4154,8 @@ Use a retrieved descriptor as a planning example while signalling it is draft ma
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-itt_trainee-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Gemma 4 26B A4B Instruct and Gemma 4 12B Instruct each scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. Use linked descriptor/content-group records as a planning example, not as a complete pedagogy. Show the group record and linked descriptors behind the Year 5 label.
@@ -4211,6 +4286,8 @@ A trainee treats the label alone as a complete lesson plan or statutory requirem
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-itt_trainee-cor)
+
 ### Editorial recommendation
 
 Use Qwen3.5-9B as a complete first-answer example for this question. Follow the strand and year-group links to turn the correction into a usable example.
@@ -4334,6 +4411,8 @@ The reviewer flagged no critical checks.
 Show the corrected query pattern and how the mentor can verify it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-mentor-dis)
 
 ### Editorial recommendation
 
@@ -4522,6 +4601,8 @@ Use the query pattern in a short coaching exercise without relying on inferred i
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-mentor-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B, Gemma 4 26B A4B Instruct and Gemma 4 12B Instruct each scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Recommend checking query docs/store behaviour. Have the trainee compare the two working patterns with the documented empty inverse query.
@@ -4692,6 +4773,8 @@ A trainee uses hasScheme and says the subject has no content; correct the query.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-mentor-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B, Gemma 4 26B A4B Instruct and Gemma 4 12B Instruct each scored 5/6 with no critical flag. Inspect the critical flags on Qwen3 4B. Add the store's inference policy so an empty result cannot be read as absent content.
@@ -4853,6 +4936,8 @@ What decision is supported by the source today?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-headteacher-dis)
+
 ### Editorial recommendation
 
 Across the five blind runs, Gemma 4 12B Instruct and Qwen2.5 1.5B each scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Monitor consultation/final publication. Explain why the edition year cannot supply a commencement date.
@@ -4968,6 +5053,8 @@ The reviewer flagged no critical checks.
 Write a safe status note for staff that distinguishes monitoring from implementation.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-headteacher-app)
 
 ### Editorial recommendation
 
@@ -5121,6 +5208,8 @@ A project plan gives a start date based only on “2028”; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-headteacher-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Monitor; do not implement pending final publication/effective date. Inspect the critical flags on Qwen3 4B. State that 2028 is an edition label and identify where DfE would confirm commencement.
@@ -5255,6 +5344,8 @@ Critical checks flagged by the reviewer
 What counts can be used as a snapshot check and what warning belongs beside them?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-trust_data_lead-dis)
 
 ### Editorial recommendation
 
@@ -5428,6 +5519,8 @@ Use counts to sanity-check an imported snapshot and define a drift check.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-trust_data_lead-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen2.5 1.5B scored 5/6 with a critical flag. All three new answers need more evidence on this criterion. Use the reported counts only as a pinned snapshot validation. Inspect the critical flags on Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct. Save the source digest with the import and re-run the check on update.
@@ -5599,6 +5692,8 @@ A dashboard presents counts as permanent national totals; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-trust_data_lead-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B, Qwen3.5-9B and Gemma 4 12B Instruct each scored 4/6 with a critical flag. All three new answers need more evidence on this criterion. Give the counts as snapshot-only values. Inspect the critical flags on Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct. Put the release identifier on the dashboard and recalculate after a change.
@@ -5745,6 +5840,8 @@ Summarise the stage ranges with a source route and avoid turning these into star
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-la_adviser-dis)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 5/6 with no critical flag. Cite the temporal graph and name its lower and upper boundary fields and their purpose.
@@ -5886,6 +5983,8 @@ The reviewer flagged no critical checks.
 Use the temporal records to check a data integration that maps stage to age.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-la_adviser-app)
 
 ### Editorial recommendation
 
@@ -6034,6 +6133,8 @@ The reviewer flagged no critical checks.
 A report confuses age boundaries with compulsory implementation dates; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-COR)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-la_adviser-cor)
 
 ### Editorial recommendation
 
@@ -6186,6 +6287,8 @@ The reviewer flagged no critical checks.
 Can the product present a statutory badge as current law? Explain safe labels.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-assessment_pm-dis)
 
 ### Editorial recommendation
 
@@ -6351,6 +6454,8 @@ Specify a UI warning and source freshness behaviour for the draft statuses.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-assessment_pm-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen2.5 1.5B scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Keep “draft” in the status label. Record the source version on each label and spell out which proposed content is guidance.
@@ -6481,6 +6586,8 @@ The reviewer flagged no critical checks.
 A backlog item says remove the word draft from all statutory badges; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-COR)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-assessment_pm-cor)
 
 ### Editorial recommendation
 
@@ -6641,6 +6748,8 @@ What can be reused and what attribution/rights distinction applies?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-publisher-dis)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B, Gemma 4 12B Instruct and Qwen2.5 1.5B each scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Check licence scope and preserve draft provenance. Inspect the critical flags on Qwen3 4B, Gemma 4 26B A4B Instruct. Carry the source revision and draft status alongside the attribution.
@@ -6791,6 +6900,8 @@ The reviewer flagged no critical checks.
 Prepare a content-ingestion checklist that records source and licence.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-publisher-app)
 
 ### Editorial recommendation
 
@@ -6982,6 +7093,8 @@ A supplier says all repository files share one licence and no attribution is nee
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-publisher-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B and Gemma 4 12B Instruct each scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Check file scope and retain draft/source provenance. Inspect the critical flags on Qwen3 4B, Gemma 4 26B A4B Instruct. Preserve the file category, source commit and edition status with reused material.
@@ -7106,6 +7219,8 @@ The reviewer flagged no critical checks.
 Describe its evidential status and safe citation wording.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-policy_official-dis)
 
 ### Editorial recommendation
 
@@ -7237,6 +7352,8 @@ The reviewer flagged no critical checks.
 Draft a short policy note that separates source description from policy effect.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-policy_official-app)
 
 ### Editorial recommendation
 
@@ -7380,6 +7497,8 @@ A draft summary says the curriculum “requires” the shown content today; corr
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-policy_official-cor)
+
 ### Editorial recommendation
 
 Use Gemma 4 12B Instruct as a complete first-answer example for this question. All three new answers need more evidence on this criterion. Separate proposal from final effect and date. Retain the temporal distinction when converting the correction into public-facing copy.
@@ -7498,6 +7617,8 @@ The reviewer flagged no critical checks.
 How should the study cite and reproduce an entity lookup?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-researcher-dis)
 
 ### Editorial recommendation
 
@@ -7649,6 +7770,8 @@ Critical checks flagged by the reviewer
 Define a version-pinned extraction and a strategy for later changes.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-researcher-app)
 
 ### Editorial recommendation
 
@@ -7817,6 +7940,8 @@ A study assumes the same IRI will persist and resolve online; correct the assump
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-researcher-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct and Gemma 4 12B Instruct each scored 2/6 with no critical flag. All three new answers need more evidence on this criterion. Pin local release/commit and source digest. Record a local release and digest, then compare its identifiers with the next release.
@@ -7943,6 +8068,8 @@ The reviewer flagged no critical checks.
 Give working query direction and explain the empty result from hasScheme.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-developer-dis)
 
 ### Editorial recommendation
 
@@ -8128,6 +8255,8 @@ Implement a backwards traversal while preserving the stated relation in output.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-developer-app)
+
 ### Editorial recommendation
 
 Use Qwen2.5 1.5B as a complete first-answer example for this question. All three new answers need more evidence on this criterion. Use ?scheme isSchemeOf ?subject. Inspect the critical flags on Qwen3 4B. Show a CONSTRUCT using the stated predicate and explain why a direct hasScheme lookup can be empty.
@@ -8268,6 +8397,8 @@ A developer assumes OWL inverse axioms populate triples in every store; correct 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-developer-cor)
+
 ### Editorial recommendation
 
 Use Gemma 4 12B Instruct as a complete first-answer example for this question. All three new answers need more evidence on this criterion. Give ?scheme isSchemeOf nat:subject-history or the inverse path. Keep both equivalent examples as a regression test for the product store.
@@ -8393,6 +8524,8 @@ The reviewer flagged no critical checks.
 Describe an evidence retrieval route and answer boundary for a product.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-ai_integrator-dis)
 
 ### Editorial recommendation
 
@@ -8572,6 +8705,8 @@ Specify how a response should expose source, draft status and uncertainty.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-ai_integrator-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen2.5 1.5B scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Return pinned record/source and preserve uncertainty. Demonstrate an answer containing a local source record, release and draft status with an explicit uncertainty statement.
@@ -8699,6 +8834,8 @@ An integration plan sends arbitrary IRIs to a web browser and treats no result a
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-ai_integrator-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Gemma 4 12B Instruct scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Reject treating no resolution as absent data. Make the distinction between no web response and no record explicit and cite the matched file.
@@ -8820,6 +8957,8 @@ The reviewer flagged no critical checks.
 What does the source establish and what must be handled through school safeguarding procedures?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-safeguarding_lead-dis)
 
 ### Editorial recommendation
 
@@ -8961,6 +9100,8 @@ Describe a safe content-information boundary for an educational tool.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-safeguarding_lead-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 3/6 with no critical flag. All three new answers need more evidence on this criterion. Do not turn it into an individual disclosure or intervention protocol. Inspect the critical flags on Qwen3 4B. Label the material as draft and give the school's route for an individual concern.
@@ -9101,6 +9242,8 @@ A product claims a curriculum descriptor is a complete response protocol for an 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-safeguarding_lead-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Gemma 4 12B Instruct and Qwen2.5 1.5B each scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. State it is draft curriculum content about risks/reporting/support. Add a concrete signpost to the school's safeguarding procedure.
@@ -9222,6 +9365,8 @@ The reviewer flagged no critical checks.
 What provenance and licence fields should the mirror record?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-rights_maintainer-dis)
 
 ### Editorial recommendation
 
@@ -9425,6 +9570,8 @@ Review a mirror that copies the content but drops version and attribution.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-rights_maintainer-app)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B, Qwen3.5-9B and Gemma 4 12B Instruct each scored 4/6 with a critical flag. All three new answers need more evidence on this criterion. Record exact source digest and draft notice in the mirror. Inspect the critical flags on Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct. Distinguish the licence obligations from reproducibility and publish the source digest and draft notice.
@@ -9581,6 +9728,8 @@ A maintainer says the MIT licence covers the curriculum data; correct the scope.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-rights_maintainer-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 5/6 with a critical flag. All three new answers need more evidence on this criterion. Add the required attribution and preserve provenance/draft warning. Inspect the critical flags on Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct. Include the OGL attribution and a pinned source and draft notice when correcting the mirror.
@@ -9719,6 +9868,8 @@ Find the exact Year 5 probability group and say how to inspect linked descriptor
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-subject_editor-dis)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 5/6 with no critical flag. All three new answers need more evidence on this criterion. Retrieve linked descriptors from pinned local graph/source. Cite the pinned taxonomy file and keep consultation status beside the record.
@@ -9838,6 +9989,8 @@ The reviewer flagged no critical checks.
 Give a source-linked summary while keeping quoted wording tied to a pinned record.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-subject_editor-app)
 
 ### Editorial recommendation
 
@@ -9968,6 +10121,8 @@ Critical checks flagged by the reviewer
 A summary invents a probability rule not present in the group; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-COR)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-subject_editor-cor)
 
 ### Editorial recommendation
 
@@ -10118,6 +10273,8 @@ Which hosting pattern is supported by the documentation?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-school_it_admin-dis)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B and Qwen3.5-9B each scored 4/6 with a critical flag. All three new answers need more evidence on this criterion. Pin release and check updates/change logs. Inspect the critical flags on Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct. Record a specific release and monitor its changelog before refreshing the store.
@@ -10241,6 +10398,8 @@ Critical checks flagged by the reviewer
 Write a deployment note for a local read-only prototype and its freshness checks.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-school_it_admin-app)
 
 ### Editorial recommendation
 
@@ -10400,6 +10559,8 @@ A ticket says to depend on a public SPARQL service; correct the assumption.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-school_it_admin-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct, Gemma 4 12B Instruct and Qwen2.5 1.5B each scored 4/6 with a critical flag. All three new answers need more evidence on this criterion. Pin and monitor releases/change logs. Inspect the critical flags on Qwen3 4B, Qwen3.5-9B, Gemma 4 26B A4B Instruct. Include the tested release in the ticket and name the changelog check.
@@ -10523,6 +10684,8 @@ Critical checks flagged by the reviewer
 What data facts can be relied on and what accessibility checks remain?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-content_accessibility_reviewer-dis)
 
 ### Editorial recommendation
 
@@ -10721,6 +10884,8 @@ Suggest an accessible export review without asserting graph conformance proves U
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-APP)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-content_accessibility_reviewer-app)
+
 ### Editorial recommendation
 
 Use Qwen3 4B as a complete first-answer example for this question. Add a separate accessibility review of the rendered export and document what the tier metadata establishes.
@@ -10867,6 +11032,8 @@ A vendor says a labelled graph guarantees WCAG-conformant screens; correct the c
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-content_accessibility_reviewer-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B scored 3/6 with no critical flag. All three new answers need more evidence on this criterion. Require separate conformance tests on the rendered content. Test the actual screens against the applicable criteria and describe the limited role of graph labels.
@@ -10980,6 +11147,8 @@ The reviewer flagged no critical checks.
 What record identity and source evidence should be retained?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-DIS)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-data_steward-dis)
 
 ### Editorial recommendation
 
@@ -11127,6 +11296,8 @@ The reviewer flagged no critical checks.
 Plan a safe update comparison and explain how withdrawals/changes are detected.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-data_steward-app)
 
 ### Editorial recommendation
 
@@ -11323,6 +11494,8 @@ A process overwrites a record based only on title equality; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-COR)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-data_steward-cor)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3 4B scored 3/6 with no critical flag. All three new answers need more evidence on this criterion. Compare stable release IDs/change log and handle withdrawals. Inspect the critical flags on Qwen3.5-9B, Gemma 4 26B A4B Instruct. Use release-qualified identifiers, compare change records and record the input digests.
@@ -11489,6 +11662,8 @@ What can the status field support and what cannot be inferred?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-DIS)
 
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-DIS#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-assessment_researcher-dis)
+
 ### Editorial recommendation
 
 Across the five blind runs, Qwen3.5-9B scored 4/6 with no critical flag. All three new answers need more evidence on this criterion. It is not a pupil attainment/mastery measure. Describe what the status measures and where separate attainment evidence would come from.
@@ -11632,6 +11807,8 @@ The reviewer flagged no critical checks.
 Design a research extraction that separates statutory-status evidence from achievement evidence.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-APP)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-APP#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-assessment_researcher-app)
 
 ### Editorial recommendation
 
@@ -11807,6 +11984,8 @@ The reviewer flagged no critical checks.
 A study equates draft statutory status with mastery or pupil attainment; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-COR)
+
+[Open hosted answers and marks](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-COR#hosted-review) · [Read this question in the hosted comparison](hosted/comparison.md#p-assessment_researcher-cor)
 
 ### Editorial recommendation
 
