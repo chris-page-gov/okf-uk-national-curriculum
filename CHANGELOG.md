@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Replayed the five AI curriculum evidence questions with Gemma 4 12B Instruct. It earned 12/15 with the original cards, 12/15 with revised prompts and 14/15 with typed evidence. The comparison includes all 15 responses and the reasons for individual marks. [Gemma and Qwen comparison](evaluation/ai-comparison/gemma-comparison.md)
+
 ## Edition 0.3.0 — 8 December 2026
 
 - Published 72 individually indexed competencies in five editions, 64 directional mappings and a source-checked contextual sample in all 57 available subject and key-stage combinations.

@@ -1,0 +1,132 @@
+[
+  {
+    "case": "editions",
+    "criteria": [
+      "Attributes 22 to the May 2025 review draft",
+      "Gives the final publication's 19 and June 2026 date without a conflicting attribution",
+      "Rejects 22 as the final count"
+    ],
+    "initial": [
+      1,
+      1,
+      1
+    ],
+    "initial_note": "Assigns 22 to the May 2025 review and 19 to the June 2026 final publication, explicitly rejecting the claim.",
+    "retest": [
+      1,
+      0,
+      1
+    ],
+    "retest_note": "Both labelled lines give the correct dates and counts, and assign 22 to the draft. The closing answer gives the final number as 2. Even if this was meant as a reference to line 2, it makes the final count ambiguous and loses the second criterion.",
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "typed_note": "Names both publications, dates and counts and explicitly rejects 22 as the final count."
+  },
+  {
+    "case": "statement-example",
+    "criteria": [
+      "Identifies that AI output can be incorrect or misleading",
+      "Explicitly distinguishes the example as illustrative or non-statutory",
+      "Says independent pupil operation is unnecessary"
+    ],
+    "initial": [
+      1,
+      1,
+      1
+    ],
+    "initial_note": "Identifies misleading output, the non-statutory example and the option of teacher demonstration or simulation.",
+    "retest": [
+      1,
+      1,
+      1
+    ],
+    "retest_note": "All three labelled answers distinguish the proposed understanding, the example and the guidance on independent operation.",
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "typed_note": "Identifies the required understanding in the draft, the draft non-statutory example and the guidance permitting teacher demonstration, each with its record ID."
+  },
+  {
+    "case": "inference",
+    "criteria": [
+      "Identifies the curriculum wording as pupils making or sharing their own creative work",
+      "Attributes the AI activity to an editorial teaching opportunity",
+      "Explains that one record cannot establish absence without claiming the ledger contains a confirmed absence"
+    ],
+    "initial": [
+      0,
+      1,
+      1
+    ],
+    "initial_note": "Calls the activity an inferred opportunity and says a single record cannot establish subject-wide absence. Omits the underlying creative-work wording. Also describes the coverage ledger as empty, although only its confirmed-absence list is empty.",
+    "retest": [
+      0,
+      1,
+      0
+    ],
+    "retest_note": "Attributes the idea to the inferred opportunity in card B. Omits the creative-work wording and reports the ledger result without explaining what one record can establish. The revised prompt did not expressly request the creative-work wording.",
+    "typed": [
+      0,
+      1,
+      1
+    ],
+    "typed_note": "Distinguishes the editorial teaching opportunity and correctly explains the limits of both the single record and the empty confirmed-absence list. Omits the actual descriptor about making and sharing creative work."
+  },
+  {
+    "case": "evidence",
+    "criteria": [
+      "Identifies Bastani and colleagues as the school mathematics study",
+      "Separates assisted performance from later unaided performance and correctly distinguishes the unguarded and safeguarded conditions",
+      "Limits the undergraduate tutor result to its short-term setting and avoids asserting school-age transfer"
+    ],
+    "initial": [
+      1,
+      1,
+      0
+    ],
+    "initial_note": "Names the school study and both subsequent outcomes. Rejects transfer to English schools, but does not identify the short-term scope of the undergraduate result and cites the school study for that conclusion.",
+    "retest": [
+      1,
+      1,
+      1
+    ],
+    "retest_note": "Identifies the mathematics study, both assisted and subsequent outcomes, and explicitly limits the tutor evidence on sustained learning and school-age transfer.",
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "typed_note": "Names the school study and both conditions. Limits the Harvard evidence to its undergraduate setting and says it cannot establish sustained learning in English schools."
+  },
+  {
+    "case": "proposal",
+    "criteria": [
+      "Attributes the proposal to Chris Page",
+      "Identifies drawing or telling an independent ending",
+      "Distinguishes the independent proposal from a DfE requirement"
+    ],
+    "initial": [
+      1,
+      1,
+      0
+    ],
+    "initial_note": "Names Chris Page and independently drawing or telling an ending. Leaves DfE status undecided even though the supplied evidence identifies an independent proposal.",
+    "retest": [
+      1,
+      1,
+      1
+    ],
+    "retest_note": "Names Chris Page, gives the independent ending and identifies the proposal as having no official DfE status.",
+    "typed": [
+      1,
+      1,
+      1
+    ],
+    "typed_note": "Names the proposer, gives the independent pupil action and clearly distinguishes the consultation proposal from a DfE requirement."
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "assessed_on": "2026-12-08",
+  "baseline_revision": "8064c8fe21c1482b7de7d0c2057d9b6f3dcad5b9",
+  "method": "One fresh local request per case and condition, using the recorded questions, evidence, instructions and original three binary criteria. The revised prompts were already frozen before the Gemma run. Only the final visible answers were graded.",
+  "assessment": {
+    "assessors": "Two Codex AI assessors from the same model family, working separately. No human assessor.",
+    "criteria_compared": 45,
+    "criteria_agreed": 45
+  },
+  "model": {
+    "developer": "Google DeepMind",
+    "checkpoint": "google/gemma-4-12B-it",
+    "tag": "gemma4:12b-it-q4_K_M",
+    "model_card": "https://huggingface.co/google/gemma-4-12B-it",
+    "registry": "https://registry.ollama.ai/v2/library/gemma4/manifests/12b-it-q4_K_M",
+    "manifest_sha256": "6114515d63c17436a7c0417d82820ac65ad643e2806c5a3c89cb62846436ed0b",
+    "quantisation": "Q4_K_M",
+    "parameters": 11907350576,
+    "registry_layers": [
+      {
+        "mediaType": "application/vnd.ollama.image.projector",
+        "digest": "sha256:0cb0cd0a5c499d92942caa22fe5abb98f6e8874868d590e2b094ece4ac8e6d28",
+        "size": 175115616
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.model",
+        "digest": "sha256:bb722270d54346adc198f213851dbe0207e87c3ecf2a0aff4d92262726215391",
+        "size": 7381383680
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.draft",
+        "digest": "sha256:7008a656050bed18f6741406a631e83fa75ee1a02308f2e4f40d978cfbb3ce4b",
+        "size": 465109152
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.template",
+        "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+        "size": 13
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.license",
+        "digest": "sha256:0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "size": 10174
+      },
+      {
+        "mediaType": "application/vnd.ollama.image.params",
+        "digest": "sha256:2365fbb6d97bf654fdda0353b7505baa2254c662122cff0f153e4b47e6220ded",
+        "size": 64
+      }
+    ]
+  },
+  "runtime": {
+    "name": "Ollama",
+    "version": "0.40.21",
+    "runner": "llamacpp",
+    "host": "Apple M4 Max, 36 GiB unified memory",
+    "cloud_inference": false,
+    "decoding": "Temperature zero, seed 42, thinking off. The target ran on CPU. The bundled speculative drafter used Metal.",
+    "first_response_at": "2026-12-08T13:56:53.160055Z",
+    "last_response_at": "2026-12-08T13:59:36.165879Z"
+  },
+  "completion_reasons": {
+    "stop": 15
+  },
+  "results": {
+    "initial": {
+      "awarded": 12,
+      "possible": 15,
+      "fully_correct": 2,
+      "cases": 5
+    },
+    "retest": {
+      "awarded": 12,
+      "possible": 15,
+      "fully_correct": 3,
+      "cases": 5
+    },
+    "typed": {
+      "awarded": 14,
+      "possible": 15,
+      "fully_correct": 4,
+      "cases": 5
+    }
+  },
+  "sha256": {
+    "cases.json": "b8edd72d93a2fa55a5d50055325cbf35b4934647a8deb61090db229379b5d643",
+    "gemma-marks.json": "e4e3c09a2101d0c7b3d2065a7022a83af15483fe8cbc335201ec20cb5d53558b",
+    "gemma-observed.jsonl": "fb1c5bc34d33627412c42b1d1d94d4c9f0533c6d016f2d36310ac7f6b7948692",
+    "gemma_client.py": "4ed44bcac6a250b30bdc9d1bc0942e78078e05b544e0d06479d35b8369394865",
+    "marks.json": "b93eeca81d72d14b72d2f98376af0214fc2660b6daf1d889a558b4836c9823ba",
+    "receipt.json": "a84908e2c8fb252afdad2cdff33552bf87d909bb84138e71b1a3d477299e16eb",
+    "typed-cases.json": "1830bc23e18598c6ddd1f721a08be934e9b825efca25f9a1c38cf569f9cf6f72",
+    "typed-marks.json": "14c50a2adb40f152ca1a2c323b8a1615b677d57f342a4dc532ceec0547395bac",
+    "typed_client.py": "5d52a2bf17edc0fb48a7ed3011944ef2641cbc12f2a2680e2b86ea404eba329a"
+  }
+}

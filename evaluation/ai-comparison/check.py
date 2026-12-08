@@ -3,6 +3,7 @@
 import hashlib
 import json
 
+from gemma_check import check_gemma
 from typed_client import HERE, MODEL, body, cards
 
 
@@ -65,6 +66,8 @@ def main():
                   "fully_correct": sum(all(s) for s in scores), "cases": len(scores)}
         require(counts == receipt["results"][attempt], "Incorrect arithmetic for " + attempt)
         print(f"{attempt}: {counts['awarded']}/{counts['possible']}, {counts['fully_correct']}/{len(scores)} complete")
+
+    check_gemma(HERE, ids, original_marks)
 
 
 if __name__ == "__main__":
