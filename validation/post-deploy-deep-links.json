@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "release_candidate_commit": "93b99fcc43d8ece3258b7c70364771de4a13c769",
+  "public_bytes": {
+    "status": "passed",
+    "repository": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+    "visibility": "public",
+    "default_branch": "main",
+    "commit": "93b99fcc43d8ece3258b7c70364771de4a13c769",
+    "deployment_id": 8366235500,
+    "deployed_at": "2026-12-08T01:53:25Z",
+    "site": "https://chris-page-gov.github.io/okf-uk-national-curriculum/",
+    "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+    "counts": {
+      "datasets": 7932,
+      "publishers": 1,
+      "records": 7932,
+      "relationships": 38918,
+      "resources": 0
+    },
+    "files": {
+      "index.html": {
+        "bytes": 2550,
+        "sha256": "e135673c40456eb3dbfb8778bddb04ad63e1f876ed6f1a6686050d6e3c6d8386"
+      },
+      "walkthrough.html": {
+        "bytes": 6105,
+        "sha256": "edca867bc91733e332bdee4bc70fa419349dd6f24db979bd701d20ece3c7c809"
+      },
+      "evaluation.html": {
+        "bytes": 2009,
+        "sha256": "2084218b1af7a5389fed1727511fa30f550cb40d5b4202c29eed868a0f1f9dd2"
+      },
+      "web/atlas.js": {
+        "bytes": 10631,
+        "sha256": "f14cdb26dbec4ad5953348c31182918e6ca4a23edc1518b01b8359c8185e8824"
+      },
+      "web/evaluate.js": {
+        "bytes": 4708,
+        "sha256": "9ca16ba53422e1e6afe4a92080e209ac0fd57a6c209e4d5f0623b2b4e16aa30e"
+      },
+      "okf-explorer.json": {
+        "bytes": 2102,
+        "sha256": "9f033ffc880df970b9d00ec099ea776a97d2b7a2c38cc54b8f597678cbf04465"
+      },
+      "okf-bundle.json": {
+        "bytes": 117187,
+        "sha256": "1e1128b3d3e1c7883babff302c68754a2ae8123e6fcc11b2548aefcead4a0629"
+      },
+      "data/manifest.json": {
+        "bytes": 1165460,
+        "sha256": "93fb2d4e53ef3fe541a3695b89e51ceeb3055d780734af3f4654b9e5584fdb04"
+      },
+      "data/explorer/runtime.json": {
+        "bytes": 35627,
+        "sha256": "516264b34580014125f90fc35d33fe32d6213386f6ad72223ba737568581197f"
+      },
+      "data/linked/00.yamlld": {
+        "bytes": 369134,
+        "sha256": "584afc519127f2920d84c8a81a311144fd73733b6e7b2d276a4a17c9c12bf0f1"
+      },
+      "data/linked/00.jsonld.gz": {
+        "bytes": 20648,
+        "sha256": "3fd3c7003c1076ec24e33a6837f4b26c22d37135afbcf05703bdf6ce567c8523"
+      },
+      "examples/personas.yamlld": {
+        "bytes": 250215,
+        "sha256": "64d904bc77234aacff21c216d1dcb09e4790402403d1fde2797f8793fbf2943d"
+      },
+      "docs/media/curriculum-atlas.en-GB.vtt": {
+        "bytes": 703,
+        "sha256": "19d56f263d9be35280362edc51e6297385f90c78106f47f12ed04997759645a1"
+      },
+      "validation/graph.json": {
+        "bytes": 575,
+        "sha256": "79382e8023162affb9f68b87f198afe2d6ebaa26a5c962ce443513e544115832"
+      }
+    }
+  },
+  "live_browser": {
+    "status": "passed",
+    "browser": "158.0.8127.108",
+    "scope": "public Pages and public Explorer",
+    "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+    "overview_records": 7932,
+    "overview_relationships": 38918,
+    "record": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+    "example": "example-e464b43d",
+    "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+    "checks": [
+      "Atlas subject, stage and text search",
+      "Published source line",
+      "Per-edge qualified assertion, native predicate, hash and source",
+      "Outgoing example and separate status",
+      "Unknown record",
+      "Worked activity",
+      "Browser observation and weighted export using a synthetic response",
+      "Large Explorer overview and deep link",
+      "Small Explorer fixture",
+      "Filter URL restoration, no-match and reset",
+      "Large graph neighbourhood with named metadata endpoints",
+      "Modified search data rejected in fresh browser"
+    ],
+    "console_errors": []
+  },
+  "ci": "https://github.com/chris-page-gov/okf-uk-national-curriculum/actions/runs/47965936623",
+  "pages_workflow": "https://github.com/chris-page-gov/okf-uk-national-curriculum/actions/runs/47966249301"
+}

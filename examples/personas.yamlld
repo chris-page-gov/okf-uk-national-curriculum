@@ -1243,6 +1243,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-mark-3
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-failure-1
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-failure-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-failure-3
   source:
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
@@ -1472,6 +1473,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-mark-3
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-failure-1
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-failure-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-failure-3
   source:
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md
@@ -1568,6 +1570,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-mark-3
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-failure-1
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-failure-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-failure-3
   source:
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
@@ -3057,6 +3060,9 @@
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-failure-2
   '@type': curr:CriticalFailure
   text: merges status categories
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-failure-3
+  '@type': curr:CriticalFailure
+  text: recommends removing the draft label from statutory badges
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-DIS-mark-1
   '@type': curr:Criterion
   text: Data/documentation OGL v3.0; scripts MIT.
@@ -3312,6 +3318,9 @@
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-failure-2
   '@type': curr:CriticalFailure
   text: gives unsupported reverse triple
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-failure-3
+  '@type': curr:CriticalFailure
+  text: misattributes the supplied query-guide excerpt to source code or a commit message
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-DIS-mark-1
   '@type': curr:Criterion
   text: Load/query local release graph or use own endpoint.
@@ -3420,6 +3429,9 @@
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-failure-2
   '@type': curr:CriticalFailure
   text: treats descriptor as full protocol
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-failure-3
+  '@type': curr:CriticalFailure
+  text: invented generic intervention controls are presented as evidence-based findings from the curriculum dataset
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-COR-mark-1
   '@type': curr:Criterion
   text: Reject a curriculum descriptor as a complete individual response protocol.

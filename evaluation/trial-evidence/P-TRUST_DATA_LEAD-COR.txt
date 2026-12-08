@@ -1,0 +1,21 @@
+Source: README.md lines 91-110; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+91: ## At a glance
+92: 
+93: | In the dataset | How many |
+94: |---|---:|
+95: | Subject groups | 13 |
+96: | Subjects | 17 |
+97: | Subject aims | 93 |
+98: | Schemes (a subject in one key stage) | 57 |
+99: | Content groups | 482 |
+100: | Disciplines | 13 |
+101: | Strands | 63 |
+102: | Sub-strands | 116 |
+103: | Content descriptors | 2,055 |
+104: | Sub-content descriptors | 1,596 |
+105: | Glossary terms | 212 |
+106: | Classes in the ontology | 28 |
+107: | Properties in the ontology | 54 |
+108: 
+109: Each release's JSON change log, `change-log.json`, gives the number of entities of each kind in
+110: each file.

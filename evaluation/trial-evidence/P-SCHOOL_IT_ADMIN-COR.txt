@@ -1,0 +1,4 @@
+Source: README.md lines 139-141; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+139: The source Turtle files are in [`data/natcurric-2028/`](data/natcurric-2028/), and the
+140: ontology and shapes in [`ontology/`](ontology/). There is no public SPARQL endpoint: load a
+141: release file into a SPARQL store of your own, or query it directly.

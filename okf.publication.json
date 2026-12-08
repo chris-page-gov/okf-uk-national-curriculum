@@ -672,6 +672,14 @@
         "public_base_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/",
         "exact_commit_required": true,
         "promote_without_rebuild": true
+      },
+      {
+        "id": "versioned-release",
+        "kind": "github-release",
+        "workflow_path": "docs/verification.md",
+        "public_base_url": "https://github.com/chris-page-gov/okf-uk-national-curriculum/releases",
+        "exact_commit_required": true,
+        "promote_without_rebuild": true
       }
     ]
   },

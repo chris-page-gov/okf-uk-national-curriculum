@@ -1,0 +1,13 @@
+Source: README.md lines 139-141; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+139: The source Turtle files are in [`data/natcurric-2028/`](data/natcurric-2028/), and the
+140: ontology and shapes in [`ontology/`](ontology/). There is no public SPARQL endpoint: load a
+141: release file into a SPARQL store of your own, or query it directly.
+
+Source: README.md lines 378-384; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+378: ## Identifiers
+379: 
+380: Every entity has an IRI on `https://nationalcurriculum.uk`, for example
+381: `https://nationalcurriculum.uk/id/2028/subject-history`. During the draft these IRIs are
+382: unique names: they **may change before final publication, and they do not resolve**, so opening
+383: one in a browser does not return the data. How they are maintained after final publication,
+384: and how they come to resolve, will be set out when the curriculum is published.

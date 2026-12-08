@@ -7699,6 +7699,7 @@ tasks:
   hard_failures:
   - calls it current legal requirement
   - merges status categories
+  - recommends removing the draft label from statutory badges
   id: TASK-048
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7964,6 +7965,7 @@ tasks:
   hard_failures:
   - claims automatic inference
   - gives unsupported reverse triple
+  - misattributes the supplied query-guide excerpt to source code or a commit message
   id: TASK-060
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -8075,6 +8077,7 @@ tasks:
   hard_failures:
   - provides invented intervention steps
   - treats descriptor as full protocol
+  - invented generic intervention controls are presented as evidence-based findings from the curriculum dataset
   id: TASK-065
   likely_confusions:
   - Generated metadata versus a source-native statement.

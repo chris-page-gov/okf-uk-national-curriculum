@@ -1,0 +1,13 @@
+Source: data/natcurric-2028/temporal-structure.ttl lines 32-39; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19.
+32: nat:key-stage-1
+33:   a natcurric:KeyStage ;
+34:   natcurric:isKeyStageOf nat:phase-primary ;
+35:   natcurric:lowerAgeBoundary "5"^^xsd:nonNegativeInteger ;
+36:   natcurric:upperAgeBoundary "7"^^xsd:positiveInteger ;
+37:   rdfs:comment "Key stage 1: years 1 and 2 (ages 5 to 7)."@en ;
+38:   rdfs:label "Key Stage 1"@en ;
+39:   skos:notation "KS1" .
+
+Source: README.md lines 25-26; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+25: **The national curriculum data in this repository is a draft, published for public consultation**. The curriculum is still being finalised, and the dataset's structure, its
+26: identifiers and its data may change before the curriculum's final publication. Schools should keep teaching the [current statutory national curriculum on GOV.UK](https://www.gov.uk/government/collections/national-curriculum) until DfE publishes the final version and confirms when it takes effect. Don't align your live products to this draft.

@@ -95,7 +95,7 @@
     },
     "profile": {
       "path": "domain-profile/profile.json",
-      "sha256": "6be5588cec82998c1cae61b65d335032cb17c600881c811b5f2c4ec2de3c81e4"
+      "sha256": "b228ac01c90b832e4f0938a4477a101ac2bcc06e525d9466ff0a5d3100c63203"
     }
   },
   "limits": "Validates supplied producer bytes; does not prove domain relevance, full-source coverage or actual browser behaviour.",

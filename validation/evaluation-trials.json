@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+  "questions": 90,
+  "task_stories_verified": {
+    "discovery": 28,
+    "application": 28,
+    "correction": 28
+  },
+  "observed_model_trials_in_these_batches": 84,
+  "author_side_reviews": 21,
+  "sum_of_reviewed_unweighted_marks": 56,
+  "possible_reviewed_marks": 126,
+  "flagged_reviewed_responses": 9,
+  "human_observations": 0
+}

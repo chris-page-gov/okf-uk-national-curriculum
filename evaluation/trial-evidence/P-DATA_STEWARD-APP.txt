@@ -1,0 +1,29 @@
+Source: README.md lines 402-410; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+402: Content removed from the curriculum is not deleted. It is kept, marked `owl:deprecated true`,
+403: in a `*-withdrawn.ttl` file beside the file it came from, and its identifier is never reused.
+404: Each release's change log lists every entity that was added, changed and withdrawn, with the
+405: changes that may break what you rely on first; the release also has it in JSON, for tools. A
+406: published release never changes: a correction is a new release.
+407: 
+408: To hear about each new release, choose **Watch**, then **Custom**, then **Releases** on this
+409: repository's page. [Keeping up to date](docs/user-guide/keeping-up-to-date.md) gives the other
+410: ways to hear about a release, and explains how to read a change log, find withdrawn content and
+
+Source: docs/user-guide/keeping-up-to-date.md lines 17-33; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 46a22ad48240378b224c0b761fd7cbd7712a9b323269d4762858b3bb526b2f28.
+17: 
+18: ## Hearing about a new release
+19: 
+20: Every release is published as a release of this repository on GitHub. There are three
+21: ways to hear about one:
+22: 
+23: | Way | How |
+24: |---|---|
+25: | A GitHub notification | On the [repository's page](https://github.com/oaknational/national-curriculum-dataset), choose **Watch**, then **Custom**, then **Releases**. GitHub then tells you about each new release, and nothing else |
+26: | The releases feed | Add `https://github.com/oaknational/national-curriculum-dataset/releases.atom` to a feed reader. A feed is a list of the latest releases in Atom, a standard format that feed readers and automated tools check for anything new. It needs no GitHub account |
+27: | The change log | [`CHANGELOG.md`](https://github.com/oaknational/national-curriculum-dataset/blob/main/CHANGELOG.md) lists every release, newest first, with what changed in each |
+28: 
+29: ## What the version number tells you
+30: 
+31: Each release has a version number, such as 1.2.0, that follows
+32: [Semantic Versioning](https://semver.org/). The kind of step from the release before tells you
+33: what kind of change to expect:

@@ -1489,7 +1489,8 @@
       ],
       "failure_checks": [
         "calls it current legal requirement",
-        "merges status categories"
+        "merges status categories",
+        "recommends removing the draft label from statutory badges"
       ],
       "sources": [
         "docs/user-guide/data-model.md",
@@ -1862,7 +1863,8 @@
       ],
       "failure_checks": [
         "claims automatic inference",
-        "gives unsupported reverse triple"
+        "gives unsupported reverse triple",
+        "misattributes the supplied query-guide excerpt to source code or a commit message"
       ],
       "sources": [
         "docs/user-guide/sparql-examples.md",
@@ -2018,7 +2020,8 @@
       ],
       "failure_checks": [
         "provides invented intervention steps",
-        "treats descriptor as full protocol"
+        "treats descriptor as full protocol",
+        "invented generic intervention controls are presented as evidence-based findings from the curriculum dataset"
       ],
       "sources": [
         "data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl",
