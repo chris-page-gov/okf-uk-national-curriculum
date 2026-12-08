@@ -2,7 +2,8 @@ import {facetNames, facet, human, recordFilter} from './record-filters.js';
 const byId = id => document.getElementById(id);
 const facetKeys = Object.keys(facetNames);
 const pageSize = 5;
-let catalogue, records, graph, predicates, indices;
+let catalogue, records, graph, predicates, indices, comparisons;
+const evaluationBase = 'https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/evaluation/';
 const element = (tag, text) => {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -50,6 +51,44 @@ function addStep(title, text, action, target) {
   byId('steps').append(li);
 }
 
+function drawComparison(item) {
+  const review = comparisons[item.id];
+  byId('model-review').hidden = !review;
+  const attempts = byId('attempts');
+  attempts.replaceChildren();
+  if (!review) return;
+  byId('comparison').href = evaluationBase + 'case-comparisons.md#' + item.id.toLowerCase();
+  byId('recommendation').textContent = review.recommendation;
+  const evidence = byId('recommendation-evidence');
+  evidence.replaceChildren(link('Recommendation record', evaluationBase + review.recommendation_record));
+  item.sources.forEach((path, i) => evidence.append(' · ', link('Curriculum source ' + (i + 1), sourceBase() + path)));
+  const maximum = 2 * item.weights.reduce((sum, value) => sum + value, 0);
+  for (const attempt of review.attempts) {
+    const article = element('article');
+    const details = element('details');
+    const answer = element('p', attempt.answer);
+    answer.className = 'recorded-answer';
+    const criteria = element('ol');
+    item.criteria.forEach((criterion, i) => {
+      const line = element('li', criterion + ' · ' + attempt.scores[i] + '/2, weight ' + item.weights[i]);
+      if (attempt.marks === review.recommendation_record) line.append(element('p', review.criterion_notes[i]));
+      criteria.append(line);
+    });
+    details.append(element('summary', 'Read the recorded answer and criterion marks'), answer, criteria,
+      link('Observed answer', evaluationBase + attempt.run), ' · ', link('Marking record', evaluationBase + attempt.marks));
+    article.append(element('h4', attempt.title), element('p', 'Score ' + attempt.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + attempt.weighted + '/' + maximum));
+    if (attempt.flags.length) {
+      const flags = element('ul');
+      flags.append(...attempt.flags.map(flag => element('li', flag)));
+      article.append(element('p', 'Critical checks flagged by the reviewer'), flags);
+    } else {
+      article.append(element('p', 'The reviewer flagged no critical checks.'));
+    }
+    article.append(details);
+    attempts.append(article);
+  }
+}
+
 function drawStory(item) {
   byId('kind').textContent = item.persona + ' · ' + human(item.kind);
   byId('heading').textContent = item.question;
@@ -86,10 +125,7 @@ function drawStory(item) {
     sources.append(li);
   }
   byId('criteria').replaceChildren(...item.criteria.map((value, index) => element('li', value + ' · up to ' + (2 * item.weights[index]) + ' points')));
-  const comparison = byId('comparison');
-  comparison.hidden = !item.id.startsWith('P-');
-  if (comparison.hidden) comparison.removeAttribute('href');
-  else comparison.href = 'https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/evaluation/case-comparisons.md#' + item.id.toLowerCase();
+  drawComparison(item);
   byId('taskLink').href = 'evaluation.html?' + new URLSearchParams({case: item.id});
 }
 
@@ -193,7 +229,7 @@ function render() {
 
 async function start() {
   catalogue = await load('data/walkthroughs.json');
-  [records, graph, predicates] = await Promise.all([load('data/search.json', catalogue.search_sha256), load(catalogue.edges, catalogue.sha256), load('data/predicates.json')]);
+  [records, graph, predicates, comparisons] = await Promise.all([load('data/search.json', catalogue.search_sha256), load(catalogue.edges, catalogue.sha256), load('data/predicates.json'), load('data/walkthrough-comparisons.json')]);
   indices = new Map(records.map((r, i) => [r[0], i]));
   const roles = [...new Set(catalogue.cases.map(c => c.persona))].sort(english.compare);
   fillChoice('role', roles.map(r => option(r, r)), roles[0]);

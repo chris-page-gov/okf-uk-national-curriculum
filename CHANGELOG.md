@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Published blind Gemma 4 12B Instruct answers to all 84 persona questions beside both Qwen trials. Each walkthrough now shows criterion marks, critical flags and a source-linked recommendation. The comparison includes independent AI marks, adjudication and options for the next local trial. [Persona results](evaluation/gemma-personas.md#results)
+
 - Replayed the five AI curriculum evidence questions with Gemma 4 12B Instruct. It earned 12/15 with the original cards, 12/15 with revised prompts and 14/15 with typed evidence. The comparison includes all 15 responses and the reasons for individual marks. [Gemma and Qwen comparison](evaluation/ai-comparison/gemma-comparison.md)
 
 ## Edition 0.3.0 — 8 December 2026

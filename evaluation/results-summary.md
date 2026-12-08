@@ -1,10 +1,11 @@
 # Trial results
 
-Two local models answered the same 84 constituent questions across 28 roles. Each role has a discovery, application and correction question. Codex marked the observed answers against the individual case rubrics. Human participants and independent graders have yet to assess the collection. [Evidence and replay checks](../validation/evaluation-trials.json) · [Marked answers by question](case-comparisons.md)
+Three local models answered the 84 constituent questions across 28 roles. Qwen2.5 and Gemma saw matching blind prompts. Qwen3 revised earlier answers. Codex marked the historical Qwen responses. Two separate AI reviewers marked Gemma and a third adjudicated disagreements. Human participant testing remains open. [Gemma comparison and recommendations](gemma-personas.md) · [Qwen replay checks](../validation/evaluation-trials.json) · [Marked answers by question](case-comparisons.md)
 
 | Trial | Answers | Unweighted points | Answers with a critical flag | Answers meeting all three criteria and clearing the flags |
 | --- | ---: | ---: | ---: | ---: |
 | Qwen2.5 1.5B | 84 | 234/504 | 28 | 5 |
+| Gemma 4 12B Instruct | 84 | 287/504 | 16 | 3 |
 | Qwen3 4B | 84 | 336/504 | 11 | 13 |
 | Qwen3 with the 22 follow-up answers substituted | 84 | 343/504 | 15 | 15 |
 

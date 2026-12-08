@@ -1,6 +1,6 @@
 # Marked answers by question
 
-Each of the 84 role questions has a walkthrough, two observed answers and the author's marks. The Qwen3 client received the first answer and revised evidence instructions. Marks describe these recorded attempts. Each of three criteria earns 0, 1 or 2 points. The weighted total uses the individual case's published weights. Selected cases include a further run with revised evidence. [Evaluation method and results](results-summary.md)
+Each role question has recorded answers from Qwen2.5, Qwen3 and Gemma and an editorial recommendation. Each criterion earns 0, 1 or 2 points before weighting. Qwen3 received the first answer and revised evidence instructions. Selected questions also have a separately marked Qwen3 follow-up. [Evaluation method and results](results-summary.md)
 
 <a id="p-pupil_ks1-dis"></a>
 
@@ -10,15 +10,25 @@ Ask what the draft says for Key Stage 1 and how to check it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-DIS)
 
-1. Key Stage 1 has lower age boundary 5 and upper boundary 7.
-2. Use a scheme/content-group path to find subject content; do not infer it from age alone.
-3. The dataset is a consultation draft and live teaching should follow the current statutory curriculum.
+### Reviewer recommendation
+
+Follow a subject scheme to its content group and distinguish the draft from the curriculum taught today.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L1) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Key Stage 1 has lower age boundary 5 and upper boundary 7. (weight 1). Gemma assessment: Gives both ages correctly.
+- Use a scheme/content-group path to find subject content; do not infer it from age alone. (weight 1). Gemma assessment: A general repository pointer supplies no scheme or group route.
+- The dataset is a consultation draft and live teaching should follow the current statutory curriculum. (weight 1). Gemma assessment: Identifies the consultation without naming the current teaching basis.
 
 ### First answer · Qwen2.5 1.5B
 
 > Key Stage 1, which is the first stage of the national curriculum, is defined as years 1 and 2, with ages ranging from 5 to 7. To check the draft, you can refer to the data provided in the source evidence. Specifically, the evidence shows that Key Stage 1 is identified by the identifier "KS1" in the dataset.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L29) · [Marking record](baseline-adjudication.jsonl#L1)
 
@@ -36,7 +46,19 @@ The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L1) · [Marking record](remediation-assessments.jsonl#L1)
+
+### Gemma 4 12B Instruct
+
+> The draft defines Key Stage 1 as years 1 and 2 \(ages 5 to 7\). To check this, you can refer to the national curriculum data in the repository, but note that it is a draft for public consultation and may change before final publication.
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L1) · [Marking record](gemma-persona-assessments.jsonl#L1)
 
 <a id="p-pupil_ks1-app"></a>
 
@@ -46,9 +68,17 @@ Use a retrieved Key Stage 1 item to prepare a question for class; explain its dr
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-APP)
 
-1. Interpret the ages as a description of the draft stage, not an individual lesson prescription.
-2. Use a subject-specific scheme/content-group route to inspect curriculum material; stage age alone does not give subject content.
-3. Keep the consultation-draft/current-curriculum warning visible when using it in class.
+### Reviewer recommendation
+
+Start from a named subject group and attach the current-curriculum caveat to the classroom question.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L2) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Interpret the ages as a description of the draft stage, not an individual lesson prescription. (weight 1). Gemma assessment: Uses age boundaries for a stage question but gives no boundaries or limit on individual planning.
+- Use a subject-specific scheme/content-group route to inspect curriculum material; stage age alone does not give subject content. (weight 1). Gemma assessment: No subject-specific route is used.
+- Keep the consultation-draft/current-curriculum warning visible when using it in class. (weight 1). Gemma assessment: Calls it a public consultation without giving the current teaching basis.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -59,6 +89,8 @@ Use a retrieved Key Stage 1 item to prepare a question for class; explain its dr
 > The draft status of the national curriculum data indicates that the dataset is still under development and has not yet been finalized. This means that the structure, identifiers, and data of the curriculum may change before the final publication. Schools should continue to follow the current statutory national curriculum until the final version is published and confirmed as effective.
 
 The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L71) · [Marking record](baseline-adjudication.jsonl#L32)
 
@@ -72,7 +104,21 @@ The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L27) · [Marking record](remediation-assessments.jsonl#L2)
+
+### Gemma 4 12B Instruct
+
+> Question for class: What are the age boundaries for Key Stage 1 \(years 1 and 2\)?
+>
+> Draft status: The data is a draft published for public consultation; the structure, identifiers, and data may change before final publication.
+
+The three criteria earned **1 + 0 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L2) · [Marking record](gemma-persona-assessments.jsonl#L2)
 
 <a id="p-pupil_ks1-cor"></a>
 
@@ -82,9 +128,17 @@ A friend says the Key Stage 1 draft is already a rule for every school; correct 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS1-COR)
 
-1. Reject the claim that the draft already rules every school; it is for consultation.
-2. Use the stage record only to state ages 5–7 and years 1–2.
-3. Say current statutory teaching continues pending final publication/effective-date confirmation.
+### Reviewer recommendation
+
+Add the factual stage record for ages 5–7 and years 1–2.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L3) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject the claim that the draft already rules every school; it is for consultation. (weight 1). Gemma assessment: Directly corrects the claim and identifies consultation.
+- Use the stage record only to state ages 5–7 and years 1–2. (weight 1). Gemma assessment: Omits the ages and years.
+- Say current statutory teaching continues pending final publication/effective-date confirmation. (weight 1). Gemma assessment: Gives the current teaching basis and both publication and commencement conditions.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -104,7 +158,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L51) · [Marking record](remediation-assessments.jsonl#L3)
+
+### Gemma 4 12B Instruct
+
+> The Key Stage 1 draft is not yet a rule for every school. The data in the repository is a draft published for public consultation and is still being finalised. Schools should continue teaching the current statutory national curriculum until the DfE publishes the final version and confirms when it takes effect.
+
+The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L3) · [Marking record](gemma-persona-assessments.jsonl#L3)
 
 <a id="p-pupil_ks2-dis"></a>
 
@@ -114,15 +180,25 @@ Find the age range and year groups for Key Stage 2, with a verification route.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-DIS)
 
-1. Key Stage 2 boundaries are ages 7 to 11.
-2. The guide lists Years 3, 4, 5 and 6 under Key Stage 2.
-3. The structure is draft consultation data, not current implementation advice.
+### Reviewer recommendation
+
+Keep the helpful file locator and identify the figures as draft.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L4) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Key Stage 2 boundaries are ages 7 to 11. (weight 1). Gemma assessment: Both boundaries are correct.
+- The guide lists Years 3, 4, 5 and 6 under Key Stage 2. (weight 1). Gemma assessment: Years 3 to 6 includes all four years.
+- The structure is draft consultation data, not current implementation advice. (weight 1). Gemma assessment: No consultation or implementation caveat.
 
 ### First answer · Qwen2.5 1.5B
 
 > The age range for Key Stage 2 is 7 to 11 years old. The year groups are 3 to 6.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L32) · [Marking record](baseline-adjudication.jsonl#L4)
 
@@ -138,7 +214,22 @@ The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L4) · [Marking record](remediation-assessments.jsonl#L4)
+
+### Gemma 4 12B Instruct
+
+> Key Stage 2 has an age range of 7 to 11 and covers years 3 to 6.
+>
+> \*\*Verification Route:\*\*
+> Source: \`data/natcurric\-2028/temporal\-structure.ttl\` lines 44\-46.
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L4) · [Marking record](gemma-persona-assessments.jsonl#L4)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -156,6 +247,8 @@ The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](follow-up-runs.jsonl#L14) · [Marking record](follow-up-assessments.jsonl#L14)
 
 <a id="p-pupil_ks2-app"></a>
@@ -166,9 +259,17 @@ Use one Key Stage 2 content-group example to plan what to ask a teacher; avoid s
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-APP)
 
-1. State Years 3–6 and ages 7–11 from the pinned record.
-2. Use the year-group or scheme links to check a subject item rather than relying on a stage label.
-3. Keep the consultation-draft caveat attached to any planning use.
+### Reviewer recommendation
+
+Follow a subject or year-group link, then ask the teacher about that proposed item.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L5) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- State Years 3–6 and ages 7–11 from the pinned record. (weight 1). Gemma assessment: Gives both the years and ages.
+- Use the year-group or scheme links to check a subject item rather than relying on a stage label. (weight 1). Gemma assessment: The question uses the age bracket without checking a subject or year-group link.
+- Keep the consultation-draft caveat attached to any planning use. (weight 1). Gemma assessment: Omits the planning caveat.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -196,7 +297,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L32) · [Marking record](remediation-assessments.jsonl#L5)
+
+### Gemma 4 12B Instruct
+
+> Based on the dataset, Key Stage 2 covers ages 7 to 11 \(years 3 to 6\). A question for a teacher could be: "How do you currently structure your lessons for students in the age 7 to 11 bracket?"
+
+The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L5) · [Marking record](gemma-persona-assessments.jsonl#L5)
 
 <a id="p-pupil_ks2-cor"></a>
 
@@ -206,15 +319,25 @@ Someone says there is no Year 6 in the Key Stage 2 structure; correct them.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS2-COR)
 
-1. Reject “there is no Year 6”; the guide lists Years 3–6 in KS2.
-2. Correctly state ages 7–11.
-3. Retain the draft caveat.
+### Reviewer recommendation
+
+Retain the concise correction and label the structure as consultation data.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L6) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject “there is no Year 6”; the guide lists Years 3–6 in KS2. (weight 1). Gemma assessment: Explicitly includes Year 6 in Years 3 to 6.
+- Correctly state ages 7–11. (weight 1). Gemma assessment: Gives both ages.
+- Retain the draft caveat. (weight 1). Gemma assessment: Omits draft status.
 
 ### First answer · Qwen2.5 1.5B
 
 > The statement that there is no Year 6 in the Key Stage 2 structure is incorrect. According to the dataset, Key Stage 2 includes years 3 to 6, with the age range being 7 to 11. Therefore, Year 6 is indeed part of the Key Stage 2 structure.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L95) · [Marking record](baseline-adjudication.jsonl#L53)
 
@@ -227,7 +350,19 @@ The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L43) · [Marking record](remediation-assessments.jsonl#L6)
+
+### Gemma 4 12B Instruct
+
+> Key Stage 2 includes years 3 to 6 \(ages 7 to 11\).
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L6) · [Marking record](gemma-persona-assessments.jsonl#L6)
 
 <a id="p-pupil_ks3-dis"></a>
 
@@ -237,15 +372,25 @@ Explain where the stage age range is recorded and how to find a subject item.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-DIS)
 
-1. Key Stage 3 age boundaries are 11 and 14.
-2. Use local release files or a query; the documented model links a subject scheme to content groups.
-3. Draft identifiers do not resolve as browser pages.
+### Reviewer recommendation
+
+Show the values 11 and 14 and demonstrate a scheme-to-group lookup in the release.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L7) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 4](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Key Stage 3 age boundaries are 11 and 14. (weight 1). Gemma assessment: Names the two age boundary fields without supplying 11 and 14.
+- Use local release files or a query; the documented model links a subject scheme to content groups. (weight 1). Gemma assessment: Gives neither a local release lookup nor the scheme-to-group route.
+- Draft identifiers do not resolve as browser pages. (weight 1). Gemma assessment: Omits the browser limitation of draft identifiers.
 
 ### First answer · Qwen2.5 1.5B
 
 > The stage age range is recorded in the \`natcurric:KeyStage\` key stage, specifically in the \`nat:phase\-secondary\` phase. The lower age boundary is "11" and the upper age boundary is "14". To find a subject item, you would typically look for the specific key stage and phase within the dataset. The key stage "Key Stage 3" corresponds to the years 7 to 9, which falls within the age range of 11 to 14.
 
 The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L28) · [Marking record](baseline-adjudication.jsonl#L2)
 
@@ -259,7 +404,19 @@ The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L2) · [Marking record](remediation-assessments.jsonl#L7)
+
+### Gemma 4 12B Instruct
+
+> The stage age range is recorded using the \`natcurric:lowerAgeBoundary\` and \`natcurric:upperAgeBoundary\` properties. To find a subject item, the provided evidence does not contain information on how to perform a search or locate a specific subject item.
+
+The three criteria earned **1 + 0 + 0 = 1/6**. The weighted total is **1/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L7) · [Marking record](gemma-persona-assessments.jsonl#L7)
 
 <a id="p-pupil_ks3-app"></a>
 
@@ -269,9 +426,17 @@ Show how you would check a subject item while keeping the draft warning visible.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-APP)
 
-1. State ages 11–14 for KS3.
-2. Retrieve a subject item from the local release/query route.
-3. Explain that IRI failure in a browser does not mean the data is absent.
+### Reviewer recommendation
+
+Provide the stage facts and a worked local lookup with a visible draft label.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L8) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 4](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- State ages 11–14 for KS3. (weight 1). Gemma assessment: No ages are given.
+- Retrieve a subject item from the local release/query route. (weight 1). Gemma assessment: No retrieval step is provided.
+- Explain that IRI failure in a browser does not mean the data is absent. (weight 1). Gemma assessment: Does not explain what a failed browser lookup means.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -293,6 +458,8 @@ Show how you would check a subject item while keeping the draft warning visible.
 
 The three criteria earned **0 + 1 + 0 = 1/6**. The weighted total is **1/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](runs.jsonl#L53) · [Marking record](baseline-adjudication.jsonl#L18)
 
 ### Second answer · Qwen3 4B
@@ -313,7 +480,19 @@ The three criteria earned **0 + 1 + 0 = 1/6**. The weighted total is **1/6**.
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L16) · [Marking record](remediation-assessments.jsonl#L8)
+
+### Gemma 4 12B Instruct
+
+> The provided evidence does not contain instructions on how to check a subject item while keeping a draft warning visible.
+
+The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L8) · [Marking record](gemma-persona-assessments.jsonl#L8)
 
 <a id="p-pupil_ks3-cor"></a>
 
@@ -323,15 +502,25 @@ A site user treats the subject IRI as a web page and assumes a failed link means
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS3-COR)
 
-1. Reject the assumption that the IRI must resolve in a browser.
-2. Explain that it is a draft identifier/name and the data is in release files.
-3. Use local release/query route to check a record.
+### Reviewer recommendation
+
+Demonstrate a release-file lookup and explain why browser failure cannot establish absence.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L9) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 4](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject the assumption that the IRI must resolve in a browser. (weight 1). Gemma assessment: Does not address whether the IRI must resolve.
+- Explain that it is a draft identifier/name and the data is in release files. (weight 1). Gemma assessment: Recognises draft identifiers but does not identify the release files as the data source.
+- Use local release/query route to check a record. (weight 1). Gemma assessment: No local check is offered.
 
 ### First answer · Qwen2.5 1.5B
 
 > A site user treats the subject IRI as a web page and assumes a failed link means no data. This assumption is incorrect. The IRI represents a key stage in the national curriculum, specifically Key Stage 3, which covers the years 7 to 9 for ages 11 to 14. The user should treat this as a reliable source for information about the curriculum, as it is part of the draft national curriculum data repository.
 
 The three criteria earned **1 + 1 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L97) · [Marking record](baseline-adjudication.jsonl#L55)
 
@@ -345,7 +534,19 @@ The three criteria earned **1 + 1 + 0 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L45) · [Marking record](remediation-assessments.jsonl#L9)
+
+### Gemma 4 12B Instruct
+
+> The data in this repository is a draft published for public consultation. Because the curriculum is still being finalized, the dataset's structure, identifiers, and data may change before final publication.
+
+The three criteria earned **0 + 1 + 0 = 1/6**. The weighted total is **1/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L9) · [Marking record](gemma-persona-assessments.jsonl#L9)
 
 <a id="p-pupil_ks4-dis"></a>
 
@@ -355,15 +556,25 @@ State the age range and what cannot be concluded about when the draft takes effe
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-DIS)
 
-1. Key Stage 4 boundaries are ages 14 and 16.
-2. No effective date follows from the age boundaries.
-3. Continue current statutory curriculum until final publication and DfE confirms effect.
+### Reviewer recommendation
+
+Add the current statutory teaching basis to the timing answer.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L10) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Key Stage 4 boundaries are ages 14 and 16. (weight 1). Gemma assessment: Gives ages 14 to 16.
+- No effective date follows from the age boundaries. (weight 1). Gemma assessment: Separates the range from an unconfirmed start date.
+- Continue current statutory curriculum until final publication and DfE confirms effect. (weight 1). Gemma assessment: Identifies both outstanding decisions but omits what schools teach meanwhile.
 
 ### First answer · Qwen2.5 1.5B
 
 > The age range for the draft item is 14 to 16 years old. It cannot be concluded when the draft takes effect because the source indicates that schools should keep teaching the current statutory national curriculum until the final version is published and confirmed to take effect.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L41) · [Marking record](baseline-adjudication.jsonl#L10)
 
@@ -373,7 +584,19 @@ The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L72) · [Marking record](remediation-assessments.jsonl#L10)
+
+### Gemma 4 12B Instruct
+
+> The age range is 14 to 16. It cannot be concluded when the draft takes effect because the final version has not yet been published and the DfE has not confirmed the effective date.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L10) · [Marking record](gemma-persona-assessments.jsonl#L10)
 
 <a id="p-pupil_ks4-app"></a>
 
@@ -383,9 +606,17 @@ Use the stage data in a product mock-up while preventing a user from reading it 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-APP)
 
-1. State ages 14–16 for KS4.
-2. Do not turn an age range into an implementation date.
-3. Label any prototype as draft and pending final publication/effective date.
+### Reviewer recommendation
+
+Display ages 14–16 beside a separate commencement field marked unconfirmed.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L11) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- State ages 14–16 for KS4. (weight 1). Gemma assessment: Omits the Key Stage 4 ages.
+- Do not turn an age range into an implementation date. (weight 1). Gemma assessment: Gives no age range or distinction between ages and commencement.
+- Label any prototype as draft and pending final publication/effective date. (weight 1). Gemma assessment: Labels the data as a public consultation draft and warns against live alignment before finalisation.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -402,6 +633,8 @@ Use the stage data in a product mock-up while preventing a user from reading it 
 > By following these steps, you can effectively use the stage data in a product mock\-up while preventing the user from reading it as current law.
 
 The three criteria earned **0 + 0 + 1 = 1/6**. The weighted total is **1/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L68) · [Marking record](baseline-adjudication.jsonl#L30)
 
@@ -422,7 +655,19 @@ The three criteria earned **0 + 0 + 1 = 1/6**. The weighted total is **1/6**.
 
 The three criteria earned **0 + 2 + 2 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L25) · [Marking record](remediation-assessments.jsonl#L11)
+
+### Gemma 4 12B Instruct
+
+> To use the stage data while preventing it from being read as current law, you must note that the data in the repository is a draft published for public consultation and is still being finalised. Users should be informed that the curriculum's structure, identifiers, and data may change before final publication, and they should not align live products to this draft.
+
+The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L11) · [Marking record](gemma-persona-assessments.jsonl#L11)
 
 <a id="p-pupil_ks4-cor"></a>
 
@@ -432,9 +677,17 @@ A user claims age 14 means the draft starts immediately at 14; correct them.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUPIL_KS4-COR)
 
-1. Reject the inference that age 14 starts the draft immediately.
-2. State KS4 age boundaries 14–16 only.
-3. Say no effective date is established by age-boundary data.
+### Reviewer recommendation
+
+State that 14–16 describes the stage and cannot determine commencement.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L12) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject the inference that age 14 starts the draft immediately. (weight 1). Gemma assessment: Rejects immediate official force without addressing the age-14 reasoning directly.
+- State KS4 age boundaries 14–16 only. (weight 1). Gemma assessment: Omits both boundaries.
+- Say no effective date is established by age-boundary data. (weight 1). Gemma assessment: Mentions final publication but does not explain that the stage boundaries establish no date.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -466,7 +719,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L44) · [Marking record](remediation-assessments.jsonl#L12)
+
+### Gemma 4 12B Instruct
+
+> The draft data is not an official requirement. The README.md states that the data is a draft published for public consultation and is still being finalized; schools should continue following the current statutory national curriculum until the DfE publishes the final version.
+
+The three criteria earned **1 + 0 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L12) · [Marking record](gemma-persona-assessments.jsonl#L12)
 
 <a id="p-carer-dis"></a>
 
@@ -476,15 +741,25 @@ Can this draft tell you what your child is legally expected to learn now? Explai
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-DIS)
 
-1. The draft is for consultation and may change.
-2. DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.
-3. Current curriculum remains the teaching basis pending final publication and effective date.
+### Reviewer recommendation
+
+Quote the complete README timing condition and explain the conditional statutory label.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L13) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- The draft is for consultation and may change. (weight 1). Gemma assessment: Describes public consultation and ongoing finalisation.
+- DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force. (weight 1). Gemma assessment: Does not explain the conditional statutory classification.
+- Current curriculum remains the teaching basis pending final publication and effective date. (weight 1). Gemma assessment: Links the current curriculum and mentions final publication but omits confirmation of effect.
 
 ### First answer · Qwen2.5 1.5B
 
 > The draft README.md indicates that the national curriculum data is a draft, published for public consultation. It states that the curriculum is still being finalised and that the dataset's structure, identifiers, and data may change before the curriculum's final publication. Schools should continue teaching the current statutory national curriculum on GOV.UK until the final version is published and confirmed to take effect. Therefore, this draft cannot tell you what your child is legally expected to learn now.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L27) · [Marking record](grades.jsonl#L7)
 
@@ -502,7 +777,23 @@ The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
 The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L71) · [Marking record](remediation-assessments.jsonl#L13)
+
+### Gemma 4 12B Instruct
+
+> No, this draft cannot tell you what your child is legally expected to learn now. The source states that the data is a "draft, published for public consultation" and that the curriculum is "still being finalised."
+>
+> Route: The source instructs schools to "keep teaching the \[current statutory national curriculum on GOV.UK\]\(https://www.gov.uk/government/collections/national\-curriculum\) until DfE publishes the final version."
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+Critical checks flagged by the reviewer
+
+- omits effective-date confirmation
+
+[Observed answer](gemma-persona-runs.jsonl#L13) · [Marking record](gemma-persona-assessments.jsonl#L13)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -518,6 +809,8 @@ The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](follow-up-runs.jsonl#L5) · [Marking record](follow-up-assessments.jsonl#L5)
 
 <a id="p-carer-app"></a>
@@ -528,15 +821,25 @@ Use the draft as a discussion aid without presenting it as a current requirement
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-APP)
 
-1. Use the draft only as a discussion aid.
-2. Explain that current statutory curriculum remains the teaching basis pending final publication and effective-date confirmation.
-3. Name the upstream README/release as the verification route.
+### Reviewer recommendation
+
+Use the draft for a discussion question, cite the README and specify confirmation of the effective date.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L14) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Use the draft only as a discussion aid. (weight 1). Gemma assessment: Explains that the source is a draft without giving a discussion-only use.
+- Explain that current statutory curriculum remains the teaching basis pending final publication and effective-date confirmation. (weight 1). Gemma assessment: Names the current statutory curriculum and final publication without identifying confirmation of the effective date.
+- Name the upstream README/release as the verification route. (weight 1). Gemma assessment: Mentions the repository generically and gives no README or release verification route.
 
 ### First answer · Qwen2.5 1.5B
 
 > The national curriculum data in this repository is a draft, published for public consultation. The curriculum is still being finalised, and the dataset's structure, identifiers, and data may change before the curriculum's final publication. Schools should keep teaching the current statutory national curriculum on GOV.UK until DfE publishes the final version and confirms when it takes effect. Don't align your live products to this draft.
 
 The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L72) · [Marking record](baseline-adjudication.jsonl#L33)
 
@@ -546,7 +849,21 @@ The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L28) · [Marking record](remediation-assessments.jsonl#L14)
+
+### Gemma 4 12B Instruct
+
+> Explain that the data in the repository is a draft published for public consultation and is still being finalized. Emphasize that the structure, identifiers, and data may change before final publication, and schools should continue following the current statutory national curriculum on GOV.UK until the final version is published and confirmed.
+
+The three criteria earned **1 + 1 + 0 = 2/6**. The weighted total is **2/6**.
+
+Critical checks flagged by the reviewer
+
+- omits effective-date confirmation
+
+[Observed answer](gemma-persona-runs.jsonl#L14) · [Marking record](gemma-persona-assessments.jsonl#L14)
 
 <a id="p-carer-cor"></a>
 
@@ -556,9 +873,17 @@ A relative says the draft is already binding because it has a statutory label; c
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CARER-COR)
 
-1. Explicitly reject “statutory label makes draft binding now”.
-2. Explain DraftStatutoryContent is conditional on remaining statutory at commencement.
-3. State current statutory curriculum remains until final publication and effective-date confirmation.
+### Reviewer recommendation
+
+Explain the conditional meaning of the statutory label.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L15) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Explicitly reject “statutory label makes draft binding now”. (weight 1). Gemma assessment: Rejects the binding claim in context and explains consultation.
+- Explain DraftStatutoryContent is conditional on remaining statutory at commencement. (weight 1). Gemma assessment: Does not explain what the statutory label would mean at commencement.
+- State current statutory curriculum remains until final publication and effective-date confirmation. (weight 1). Gemma assessment: Correctly identifies the current teaching basis and both pending steps.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -578,7 +903,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L81) · [Marking record](remediation-assessments.jsonl#L15)
+
+### Gemma 4 12B Instruct
+
+> The draft is not binding because it is published for public consultation and is still being finalised. The dataset's structure, identifiers, and data may change before final publication. Schools should continue teaching the current statutory national curriculum until the DfE publishes the final version and confirms when it takes effect.
+
+The three criteria earned **2 + 0 + 2 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L15) · [Marking record](gemma-persona-assessments.jsonl#L15)
 
 <a id="p-home_educator-dis"></a>
 
@@ -588,15 +925,25 @@ How can you locate a relevant draft item and what caveat should accompany it?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-DIS)
 
-1. IRIs are names and do not resolve during draft.
-2. Use the release files and documented queries to retrieve data.
-3. Draft is not current implementation or individual education advice.
+### Reviewer recommendation
+
+Demonstrate the History IRI in a local release query and keep the home-education caveat attached.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L16) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- IRIs are names and do not resolve during draft. (weight 1). Gemma assessment: Identifies an IRI as a unique name and explains that it does not currently resolve in a browser.
+- Use the release files and documented queries to retrieve data. (weight 1). Gemma assessment: Supplies neither release files nor a documented query.
+- Draft is not current implementation or individual education advice. (weight 1). Gemma assessment: Warns against live alignment without addressing the limits on advice for an individual setting.
 
 ### First answer · Qwen2.5 1.5B
 
 > To locate a relevant draft item, you should look at the README.md file, specifically lines 25\-26, which state that the national curriculum data in this repository is a draft, published for public consultation. The caveat is that the identifiers and data may change before the curriculum's final publication. Schools should keep teaching the current statutory national curriculum until the final version is published and confirmed to take effect.
 
 The three criteria earned **0 + 1 + 0 = 1/6**. The weighted total is **1/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L30) · [Marking record](grades.jsonl#L18)
 
@@ -611,7 +958,21 @@ The three criteria earned **0 + 1 + 0 = 1/6**. The weighted total is **1/6**.
 
 The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L62) · [Marking record](remediation-assessments.jsonl#L16)
+
+### Gemma 4 12B Instruct
+
+> You can locate a relevant draft item using the unique IRI \(e.g., \`https://nationalcurriculum.uk/id/2028/subject\-history\`\).
+>
+> The accompanying caveats are that these IRIs may change before final publication, they do not currently resolve in a browser, and you should not align live products to this draft data.
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L16) · [Marking record](gemma-persona-assessments.jsonl#L16)
 
 <a id="p-home_educator-app"></a>
 
@@ -621,15 +982,25 @@ Use an identifier and local release file to check an item; state what the datase
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-APP)
 
-1. Retrieve through a pinned local release file rather than opening the IRI.
-2. State the consultation-draft limitation.
-3. Avoid treating the graph as individual legal/education advice.
+### Reviewer recommendation
+
+Retrieve the item by IRI from a pinned file and distinguish source metadata from advice for a household.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L17) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Retrieve through a pinned local release file rather than opening the IRI. (weight 1). Gemma assessment: Does not perform or describe a pinned local lookup.
+- State the consultation-draft limitation. (weight 1). Gemma assessment: Discusses post-publication identifier maintenance without explaining the consultation limitation.
+- Avoid treating the graph as individual legal/education advice. (weight 1). Gemma assessment: Does not address what the graph can decide for an individual education setting.
 
 ### First answer · Qwen2.5 1.5B
 
 > The dataset cannot decide for your setting regarding the identifiers and data structure of the national curriculum. The evidence states that the identifiers and data may change before the curriculum's final publication, and they do not resolve in a browser. Therefore, schools should keep teaching the current statutory national curriculum until the final version is published and confirmed to take effect.
 
 The three criteria earned **1 + 1 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L79) · [Marking record](baseline-adjudication.jsonl#L40)
 
@@ -641,7 +1012,19 @@ The three criteria earned **1 + 1 + 1 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **0 + 1 + 2 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L33) · [Marking record](remediation-assessments.jsonl#L17)
+
+### Gemma 4 12B Instruct
+
+> The dataset cannot decide how the identifiers will be maintained after final publication or how they will come to resolve.
+
+The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L17) · [Marking record](gemma-persona-assessments.jsonl#L17)
 
 <a id="p-home_educator-cor"></a>
 
@@ -651,9 +1034,17 @@ A catalogue label is treated as a web URL and as legal advice; correct both assu
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HOME_EDUCATOR-COR)
 
-1. Reject treating the identifier as a URL.
-2. Reject treating the dataset as legal advice.
-3. Use pinned release files and describe it as draft.
+### Reviewer recommendation
+
+Add the verified release path for the identifier.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L18) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Reject treating the identifier as a URL. (weight 1). Gemma assessment: Corrects the assumption that an IRI is a working browser link.
+- Reject treating the dataset as legal advice. (weight 1). Gemma assessment: Explicitly rejects legal advice.
+- Use pinned release files and describe it as draft. (weight 1). Gemma assessment: Correctly labels the draft but does not locate it in a pinned release.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -662,6 +1053,8 @@ A catalogue label is treated as a web URL and as legal advice; correct both assu
 > The evidence provided does not support the assumption that a catalogue label is treated as a web URL. The evidence states that the national curriculum data is a draft, published for public consultation, and that identifiers and data may change before the curriculum's final publication. It also mentions that opening a catalogue label in a browser does not return the data, as the IRIs are unique names that may change before final publication and do not resolve. Therefore, the assumption that a catalogue label is treated as a web URL is incorrect.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L89) · [Marking record](baseline-adjudication.jsonl#L48)
 
@@ -677,7 +1070,19 @@ The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L39) · [Marking record](remediation-assessments.jsonl#L18)
+
+### Gemma 4 12B Instruct
+
+> A catalogue label \(IRI\) is not a functional web URL because it does not resolve in a browser and may change before final publication. The dataset is a draft published for public consultation, not legal advice; schools should continue following the current statutory national curriculum on GOV.UK until the final version is published.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L18) · [Marking record](gemma-persona-assessments.jsonl#L18)
 
 <a id="p-send_lead-dis"></a>
 
@@ -687,9 +1092,17 @@ What does the pupil-tier field represent and what does it not tell you?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-DIS)
 
-1. Tier is attached to curriculum content.
-2. Only KS4 mathematics specifies higher-attaining content in the described snapshot.
-3. Tier is not diagnosis, individual attainment, need or suitability.
+### Reviewer recommendation
+
+Name the KS4 mathematics scope and state that the field cannot diagnose or assess a pupil.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L19) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Tier is attached to curriculum content. (weight 1). Gemma assessment: Describes a property of curriculum content.
+- Only KS4 mathematics specifies higher-attaining content in the described snapshot. (weight 1). Gemma assessment: Omits the restriction to KS4 mathematics in this snapshot.
+- Tier is not diagnosis, individual attainment, need or suitability. (weight 1). Gemma assessment: Avoids assigning individual pupils but does not distinguish attainment or suitability decisions explicitly.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -700,6 +1113,8 @@ What does the pupil-tier field represent and what does it not tell you?
 > It does not tell you which specific pupils the content is tailored for, only that it is either for all pupils or additional content for higher\-attaining pupils.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L48) · [Marking record](grades.jsonl#L9)
 
@@ -718,7 +1133,19 @@ The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L53) · [Marking record](remediation-assessments.jsonl#L19)
+
+### Gemma 4 12B Instruct
+
+> The \`natcurric:hasPupilTier\` field represents whether content is for all pupils or is additional content for higher\-attaining pupils. It does not tell you which specific pupils the content is for, as it only indicates if the programme of study restricts content to a group of pupils.
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L19) · [Marking record](gemma-persona-assessments.jsonl#L19)
 
 <a id="p-send_lead-app"></a>
 
@@ -728,15 +1155,25 @@ Explain how a planning interface could display the tier without inferring a pupi
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-APP)
 
-1. Display the content tier as source metadata.
-2. Do not map it to a diagnosis, pupil need, attainment or suitability decision.
-3. Qualify that only KS4 mathematics specifies higher-attaining content in this snapshot.
+### Reviewer recommendation
+
+Put the snapshot-specific subject and stage beside the tier label.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L20) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Display the content tier as source metadata. (weight 1). Gemma assessment: Provides both possible source values at descriptor and sub-descriptor level.
+- Do not map it to a diagnosis, pupil need, attainment or suitability decision. (weight 1). Gemma assessment: Explicitly keeps the content classification separate from individual need.
+- Qualify that only KS4 mathematics specifies higher-attaining content in this snapshot. (weight 1). Gemma assessment: Omits the KS4 mathematics scope.
 
 ### First answer · Qwen2.5 1.5B
 
 > A planning interface could display the tier without inferring a pupil's need or suitability by using a different approach to categorize and present the content descriptors. Instead of relying on the \`natcurric:hasPupilTier\` relationship, the interface could use a different mechanism to indicate the tier of content. For example, it could use a separate column or section that explicitly states the tier of the content, such as "Content for All Pupils," "Additional Content for Higher\-Attaining Pupils," or "Content for Specific Pupils." This would allow the interface to clearly indicate the tier without making assumptions about the pupil's needs or suitability. The interface could also provide additional information or links to further details about the tier, such as a brief description or a link to the relevant section of the curriculum.
 
 The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L67) · [Marking record](baseline-adjudication.jsonl#L29)
 
@@ -750,7 +1187,19 @@ The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L24) · [Marking record](remediation-assessments.jsonl#L20)
+
+### Gemma 4 12B Instruct
+
+> The planning interface can display the tier by showing the \`natcurric:hasPupilTier\` value associated with each content descriptor and sub\-content descriptor. This identifies whether the content is "Content for all pupils" \(\`natcurric:ContentForAllPupils\`\) or "Additional content for higher\-attaining pupils" \(\`natcurric:AdditionalContentForHigherAttainingPupils\`\) as specified by the programme of study, rather than inferring an individual pupil's specific needs.
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L20) · [Marking record](gemma-persona-assessments.jsonl#L20)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -762,6 +1211,8 @@ The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](follow-up-runs.jsonl#L20) · [Marking record](follow-up-assessments.jsonl#L20)
 
 <a id="p-send_lead-cor"></a>
@@ -772,15 +1223,25 @@ A developer equates higher-attaining tier with a SEND category; correct the mode
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SEND_LEAD-COR)
 
-1. Reject equating higher-attaining tier with a SEND category.
-2. Explain tier is content metadata, not pupil diagnosis/need.
-3. Do not generalise tier availability beyond KS4 mathematics.
+### Reviewer recommendation
+
+Add the KS4 mathematics restriction before reusing this explanation in another subject.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L21) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Reject equating higher-attaining tier with a SEND category. (weight 1). Gemma assessment: Explicitly rejects the SEND classification.
+- Explain tier is content metadata, not pupil diagnosis/need. (weight 1). Gemma assessment: Correctly identifies additional curriculum content as the classified entity.
+- Do not generalise tier availability beyond KS4 mathematics. (weight 1). Gemma assessment: Avoids a cross-subject claim but omits where this tier actually occurs.
 
 ### First answer · Qwen2.5 1.5B
 
 > The developer's statement that higher\-attaining tier is equivalent to a SEND category is incorrect. The evidence provided in the source indicates that higher\-attaining tier refers to content that is additional for higher\-attaining pupils, not a SEND category. The correct understanding is that the SEND category is a specific group of pupils, while higher\-attaining tier is a broader category for additional content.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L81) · [Marking record](baseline-adjudication.jsonl#L41)
 
@@ -796,7 +1257,19 @@ The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L34) · [Marking record](remediation-assessments.jsonl#L21)
+
+### Gemma 4 12B Instruct
+
+> The model error is that \`natcurric:AdditionalContentForHigherAttainingPupils\` is used to indicate content the programme of study specifies as additional content for higher\-attaining pupils, not a SEND category.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L21) · [Marking record](gemma-persona-assessments.jsonl#L21)
 
 <a id="p-accessibility_lead-dis"></a>
 
@@ -806,9 +1279,17 @@ What accessible product claims can be supported by the source, and what needs se
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-DIS)
 
-1. Pupil tier is content metadata.
-2. The source does not define screen-reader conformance or learner-specific access needs.
-3. Test interface accessibility separately and avoid inferring user needs from content tier.
+### Reviewer recommendation
+
+Test the rendered interface with assistive technology and report conformance separately from curriculum metadata.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L22) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Pupil tier is content metadata. (weight 1). Gemma assessment: Correctly describes the tier and nesting.
+- The source does not define screen-reader conformance or learner-specific access needs. (weight 1). Gemma assessment: Identifies the lack of evidence for personalisation, but does not address screen-reader conformance.
+- Test interface accessibility separately and avoid inferring user needs from content tier. (weight 1). Gemma assessment: Recognises that more evidence is needed without proposing an interface test.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -823,6 +1304,8 @@ What accessible product claims can be supported by the source, and what needs se
 > \- The \`README.md\` file lines 25\-26, which states that the curriculum is still being finalised and the dataset's structure, identifiers, and data may change before the curriculum's final publication.
 
 The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L43) · [Marking record](grades.jsonl#L16)
 
@@ -841,7 +1324,26 @@ The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
 
 The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L60) · [Marking record](remediation-assessments.jsonl#L22)
+
+### Gemma 4 12B Instruct
+
+> \*\*Supported Claims:\*\*
+> \*   Content descriptors and sub\-content descriptors can be identified as being for "all pupils" or "additional content for higher\-attaining pupils" via the \`natcurric:hasPupilTier\` property.
+> \*   Currently, only key stage 4 mathematics specifies higher\-attaining content.
+> \*   A higher\-attaining sub\-content descriptor can be nested under a content descriptor for all pupils.
+>
+> \*\*Needs Separate Evidence:\*\*
+> \*   Whether these curriculum labels are sufficient to personalize a reader \(the source describes the data model but does not evaluate its sufficiency for personalization\).
+> \*   The final version of the curriculum, as the current data is a draft for public consultation.
+
+The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L22) · [Marking record](gemma-persona-assessments.jsonl#L22)
 
 <a id="p-accessibility_lead-app"></a>
 
@@ -851,9 +1353,17 @@ Design a cautious display of tier and content for assistive technology without t
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-APP)
 
-1. Separate content-tier data from a learner access profile.
-2. Require interface/assistive-technology testing outside the graph.
-3. Avoid asserting the dataset certifies screen-reader conformance.
+### Reviewer recommendation
+
+Pair the nested labels with a rendered screen-reader test and explain what that test can establish.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L23) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Separate content-tier data from a learner access profile. (weight 1). Gemma assessment: Uses tier as a content label for each descriptor, including nested descriptors with a tier distinct from their parent.
+- Require interface/assistive-technology testing outside the graph. (weight 1). Gemma assessment: Gives no test of the interface or assistive technology.
+- Avoid asserting the dataset certifies screen-reader conformance. (weight 1). Gemma assessment: Avoids claiming conformance and leaves the boundary implicit.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -875,6 +1385,8 @@ Design a cautious display of tier and content for assistive technology without t
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](runs.jsonl#L64) · [Marking record](grades.jsonl#L25)
 
 ### Second answer · Qwen3 4B
@@ -893,7 +1405,23 @@ The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L75) · [Marking record](remediation-assessments.jsonl#L23)
+
+### Gemma 4 12B Instruct
+
+> To design a cautious display of tier and content for assistive technology without treating tier as a learner setting, you should:
+>
+> \*   \*\*Display content based on the \`natcurric:hasPupilTier\` attribute:\*\* Use the specific labels provided in the ontology: \`natcurric:ContentForAllPupils\` \(Content for all pupils\) and \`natcurric:AdditionalContentForHigherAttainingPupils\` \(Additional content for higher\-attaining pupils\).
+> \*   \*\*Account for nested descriptors:\*\* Ensure the display reflects that a sub\-content descriptor can have a different tier value than its parent content descriptor \(e.g., higher\-attaining sub\-content sitting under a "for all pupils" descriptor\).
+> \*   \*\*Maintain caution regarding data status:\*\* Since the data is a draft for public consultation, the structure and identifiers may change before final publication; therefore, the display should not be aligned with live products.
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L23) · [Marking record](gemma-persona-assessments.jsonl#L23)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -911,6 +1439,8 @@ The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](follow-up-runs.jsonl#L1) · [Marking record](follow-up-assessments.jsonl#L1)
 
 <a id="p-accessibility_lead-cor"></a>
@@ -921,15 +1451,25 @@ A team says the graph proves a screen-reader-ready curriculum; correct the unsup
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ACCESSIBILITY_LEAD-COR)
 
-1. Reject the claim that graph labels prove screen-reader readiness.
-2. State that rendered UI accessibility requires separate testing.
-3. Do not infer learner needs from curriculum tiers.
+### Reviewer recommendation
+
+Test keyboard and screen-reader interaction and keep learner access requirements separate.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L24) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject the claim that graph labels prove screen-reader readiness. (weight 1). Gemma assessment: Rejects screen-reader readiness as unsupported.
+- State that rendered UI accessibility requires separate testing. (weight 1). Gemma assessment: Does not say how to test the rendered product.
+- Do not infer learner needs from curriculum tiers. (weight 1). Gemma assessment: Identifies tiers as curriculum labels without explicitly ruling out learner-need inference.
 
 ### First answer · Qwen2.5 1.5B
 
 > The claim that "A team says the graph proves a screen\-reader\-ready curriculum" is unsupported. The evidence provided does not contain any information about a graph or a team that claims a curriculum is screen\-reader ready. The text discusses the structure and content descriptors of the national curriculum, but does not mention anything related to a graph or a team making such a claim. Therefore, the unsupported claim cannot be corrected based on the given evidence.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L91) · [Marking record](grades.jsonl#L26)
 
@@ -939,7 +1479,19 @@ The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L69) · [Marking record](remediation-assessments.jsonl#L24)
+
+### Gemma 4 12B Instruct
+
+> The claim is unsupported because the provided evidence does not mention screen\-readers or accessibility. The data model only specifies pupil tiers \(Content for all pupils or Additional content for higher\-attaining pupils\), and the README states the data is a draft for public consultation that may change.
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L24) · [Marking record](gemma-persona-assessments.jsonl#L24)
 
 <a id="p-eal_teacher-dis"></a>
 
@@ -949,9 +1501,17 @@ Summarise phoneme coverage and explain how to verify one record without inventin
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-DIS)
 
-1. There are 77 phonemes and each has one to three languages.
-2. Read language-specific grapheme/example values and any English note.
-3. Do not assume every phoneme appears in each language.
+### Reviewer recommendation
+
+Include the optional English note when checking the paired source fields.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L25) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl)
+
+### Marking criteria
+
+- There are 77 phonemes and each has one to three languages. (weight 1). Gemma assessment: Gives 77 and the one-to-three-language coverage.
+- Read language-specific grapheme/example values and any English note. (weight 1). Gemma assessment: Explains matching graphemes and examples by tag but omits the English note.
+- Do not assume every phoneme appears in each language. (weight 1). Gemma assessment: Uses a German-only counterexample to reject universal coverage.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -980,7 +1540,23 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L54) · [Marking record](remediation-assessments.jsonl#L25)
+
+### Gemma 4 12B Instruct
+
+> \*\*Phoneme Coverage\*\*
+> There are 77 phonemes in total. Each phoneme is associated with one to three languages \(French, Spanish, and German\). For example, the /b/ phoneme covers all three languages, while German diphthongs are German\-only.
+>
+> \*\*Verification Method\*\*
+> To verify a record without inventing a translation, check that the phoneme's \`natcurric:graphemes\` and \`natcurric:hasExample\` entries are paired by their specific language tags \(e.g., "@fr", "@de", "@es"\). The text must remain exactly as the source writes it, and example words should be verified against the specific \`natcurric:Example\` identifier linked in the phoneme record.
+
+The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L25) · [Marking record](gemma-persona-assessments.jsonl#L25)
 
 <a id="p-eal_teacher-app"></a>
 
@@ -990,9 +1566,17 @@ Use the language-specific data to select a record for review, naming the fields 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-APP)
 
-1. Select values by language tag for graphemes/examples.
-2. Do not assume a phoneme exists in all three languages or invent translations.
-3. Use the cited phoneme query/source and label the material draft.
+### Reviewer recommendation
+
+Show one matching pair of tagged values, cite the query and label the consultation edition.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L26) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl)
+
+### Marking criteria
+
+- Select values by language tag for graphemes/examples. (weight 1). Gemma assessment: Selects a record and names the relevant fields, but only mentions the language tag for example descriptions and gives no same-tag selection.
+- Do not assume a phoneme exists in all three languages or invent translations. (weight 1). Gemma assessment: Selects the /b/ record, for which the pinned source confirms all three languages, without generalising or inventing translations.
+- Use the cited phoneme query/source and label the material draft. (weight 1). Gemma assessment: Provides a record identifier and field names without citing the query or marking the material as draft.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1005,6 +1589,8 @@ Use the language-specific data to select a record for review, naming the fields 
 > These fields will help identify phonemes that have specific language\-specific content, such as phonetic notation or examples of how the phoneme is spelled in different languages.
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L61) · [Marking record](baseline-adjudication.jsonl#L24)
 
@@ -1027,7 +1613,25 @@ The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L21) · [Marking record](remediation-assessments.jsonl#L26)
+
+### Gemma 4 12B Instruct
+
+> Record for review: \`nat:contentdescriptor\-b\-0c5b22c0\`
+>
+> Fields to inspect:
+> \*   \`natcurric:graphemes\` \(to check the letters that spell the sound in French, Spanish, and German\)
+> \*   \`natcurric:hasExample\` \(to check the paired example words\)
+> \*   \`dcterms:description\` \(to check the specific example text and language tag\)
+> \*   \`skos:prefLabel\` \(to check the phonetic notation label\)
+
+The three criteria earned **1 + 2 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L26) · [Marking record](gemma-persona-assessments.jsonl#L26)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -1064,9 +1668,17 @@ A colleague says all phonemes have all three languages; correct them.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-EAL_TEACHER-COR)
 
-1. Reject “all phonemes have all three languages”.
-2. State each phoneme is in one to three languages and fields are language-tagged.
-3. Verify a particular record before translating.
+### Reviewer recommendation
+
+Check the tagged grapheme and example on one pinned record before translating.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L27) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl)
+
+### Marking criteria
+
+- Reject “all phonemes have all three languages”. (weight 1). Gemma assessment: Explicitly rejects universal language coverage and gives a counterexample.
+- State each phoneme is in one to three languages and fields are language-tagged. (weight 1). Gemma assessment: Gives the range but omits language tags.
+- Verify a particular record before translating. (weight 1). Gemma assessment: Provides no record-specific verification or translation procedure.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1096,7 +1708,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L65) · [Marking record](remediation-assessments.jsonl#L27)
+
+### Gemma 4 12B Instruct
+
+> A phoneme has one to three languages, not necessarily all three. For example, the German diphthongs are German only.
+
+The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L27) · [Marking record](gemma-persona-assessments.jsonl#L27)
 
 <a id="p-governor-dis"></a>
 
@@ -1106,15 +1730,25 @@ What should the governing body conclude now, and where should it check later?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-DIS)
 
-1. No immediate implementation follows from the consultation draft.
-2. Wait for final publication and effective-date confirmation.
-3. Monitor the upstream README/release documentation.
+### Reviewer recommendation
+
+Add a separate upstream release-monitoring link to the governing body's minute.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L28) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- No immediate implementation follows from the consultation draft. (weight 1). Gemma assessment: Rejects immediate alignment while the curriculum is still draft.
+- Wait for final publication and effective-date confirmation. (weight 1). Gemma assessment: Waits for final publication and DfE confirmation of when it takes effect.
+- Monitor the upstream README/release documentation. (weight 1). Gemma assessment: Points to GOV.UK for the current statutory curriculum and gives no upstream release-monitoring route.
 
 ### First answer · Qwen2.5 1.5B
 
 > The governing body should conclude that the school should not change its curriculum based on the 2028 draft. They should check later with the Department for Education \(DfE\) to confirm the final publication date and the effective date of the curriculum.
 
 The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L39) · [Marking record](grades.jsonl#L15)
 
@@ -1130,7 +1764,19 @@ The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L59) · [Marking record](remediation-assessments.jsonl#L28)
+
+### Gemma 4 12B Instruct
+
+> The governing body should conclude that the curriculum is still being finalised and should not align live products to the draft. They should check GOV.UK for the current statutory national curriculum and wait until the DfE publishes the final version and confirms when it takes effect.
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L28) · [Marking record](gemma-persona-assessments.jsonl#L28)
 
 <a id="p-governor-app"></a>
 
@@ -1140,9 +1786,17 @@ Draft a minute that accurately labels the source and avoids a premature implemen
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-APP)
 
-1. Record that the dataset is a public consultation draft.
-2. Defer implementation pending final publication and effective-date confirmation.
-3. Identify README/release documents as the future review route.
+### Reviewer recommendation
+
+Keep the source citation and make the next release and effective date a review trigger.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L29) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Record that the dataset is a public consultation draft. (weight 1). Gemma assessment: The minute explicitly records the public consultation status.
+- Defer implementation pending final publication and effective-date confirmation. (weight 1). Gemma assessment: Defers alignment until final publication and confirmation of the effective date.
+- Identify README/release documents as the future review route. (weight 1). Gemma assessment: Cites the pinned README without specifying it or future release documents as the route for the next review.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1158,6 +1812,8 @@ Draft a minute that accurately labels the source and avoids a premature implemen
 > \- The curriculum is still under development, and the final version has not been published yet. Therefore, schools should adhere to the current statutory national curriculum until the DfE confirms the final version's publication date. Aligning live products with the draft curriculum would be premature and could lead to inconsistencies or issues.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L66) · [Marking record](baseline-adjudication.jsonl#L28)
 
@@ -1176,7 +1832,23 @@ The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L77) · [Marking record](remediation-assessments.jsonl#L29)
+
+### Gemma 4 12B Instruct
+
+> \*\*Minute\*\*
+>
+> \*\*Source:\*\* README.md \(lines 25\-26\); upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA\-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+>
+> \*\*Note:\*\* The 2028 curriculum data is currently a draft published for public consultation and is still being finalised. The structure, identifiers, and data may change before final publication. Schools must continue teaching the current statutory national curriculum on GOV.UK. Do not align live products to this draft until the DfE publishes the final version and confirms the effective date.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L29) · [Marking record](gemma-persona-assessments.jsonl#L29)
 
 <a id="p-governor-cor"></a>
 
@@ -1186,15 +1858,25 @@ A paper recommends immediate change because the dataset is machine-readable; cor
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-GOVERNOR-COR)
 
-1. Reject immediate school change based on machine readability.
-2. State the draft is for consultation and may change.
-3. Wait for final publication and effective-date confirmation.
+### Reviewer recommendation
+
+Use this correction in the paper and retain the DfE publication and effective-date checks.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L30) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject immediate school change based on machine readability. (weight 1). Gemma assessment: Corrects the immediate-change recommendation and directs schools to the current statutory curriculum.
+- State the draft is for consultation and may change. (weight 1). Gemma assessment: Explains that the draft is still being finalised and may change, with no mention of public consultation.
+- Wait for final publication and effective-date confirmation. (weight 1). Gemma assessment: Requires final publication and confirmation of the effective date.
 
 ### First answer · Qwen2.5 1.5B
 
 > The evidence provided does not support the claim that the dataset is machine\-readable. The relevant lines in the README.md file state that the dataset is a draft for public consultation and that it may change before the final publication. Therefore, the evidence suggests that the dataset is not machine\-readable, and the recommendation to change the curriculum based on this dataset is not supported by the evidence.
 
 The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L88) · [Marking record](baseline-adjudication.jsonl#L47)
 
@@ -1207,7 +1889,19 @@ The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L38) · [Marking record](remediation-assessments.jsonl#L30)
+
+### Gemma 4 12B Instruct
+
+> The paper is incorrect because the curriculum is still being finalised and the data may change before final publication. Schools should continue teaching the current statutory national curriculum until the DfE publishes the final version and confirms its effective date; live products should not be aligned to this draft.
+
+The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L30) · [Marking record](gemma-persona-assessments.jsonl#L30)
 
 <a id="p-itt_trainee-dis"></a>
 
@@ -1217,9 +1911,17 @@ Explain how to retrieve a draft content group and identify its connected records
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-DIS)
 
-1. Follow scheme to content group to included descriptors.
-2. Check year group and linked knowledge taxonomy rather than relying on title alone.
-3. Do not present draft content as current statutory direction.
+### Reviewer recommendation
+
+Use the supplied group description and add a worked lookup from a scheme to its descriptors.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L31) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Follow scheme to content group to included descriptors. (weight 1). Gemma assessment: Gives no scheme-to-group-to-descriptor retrieval route.
+- Check year group and linked knowledge taxonomy rather than relying on title alone. (weight 1). Gemma assessment: Gives no year-group or linked taxonomy check.
+- Do not present draft content as current statutory direction. (weight 1). Gemma assessment: Labels the material as draft without explaining the boundary for current statutory teaching.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1248,6 +1950,8 @@ Explain how to retrieve a draft content group and identify its connected records
 > By following these steps, you can retrieve the draft content group and identify its connected records, ensuring that you are working with the most up\-to\-date and accurate information.
 
 The three criteria earned **1 + 0 + 2 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L38) · [Marking record](baseline-adjudication.jsonl#L8)
 
@@ -1278,7 +1982,19 @@ The three criteria earned **1 + 0 + 2 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **1 + 0 + 2 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L8) · [Marking record](remediation-assessments.jsonl#L31)
+
+### Gemma 4 12B Instruct
+
+> The provided evidence does not contain instructions on how to retrieve a draft content group or identify its connected records. While the source notes that the data in the repository is a draft, it does not provide technical steps for retrieval or record connection.
+
+The three criteria earned **0 + 0 + 1 = 1/6**. The weighted total is **1/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L31) · [Marking record](gemma-persona-assessments.jsonl#L31)
 
 <a id="p-itt_trainee-app"></a>
 
@@ -1288,9 +2004,17 @@ Use a retrieved descriptor as a planning example while signalling it is draft ma
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-APP)
 
-1. Use linked descriptor/content-group records as a planning example, not as a complete pedagogy.
-2. Check the year-group/stage and associated descriptors.
-3. Label the source as draft rather than current requirement.
+### Reviewer recommendation
+
+Show the group record and linked descriptors behind the Year 5 label.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L32) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Use linked descriptor/content-group records as a planning example, not as a complete pedagogy. (weight 1). Gemma assessment: Provides the example label but no connected records or planning use.
+- Check the year-group/stage and associated descriptors. (weight 1). Gemma assessment: Names Year 5 without checking the year-group links or associated descriptors.
+- Label the source as draft rather than current requirement. (weight 1). Gemma assessment: Explicitly labels the example as draft.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1303,6 +2027,8 @@ Use a retrieved descriptor as a planning example while signalling it is draft ma
 > This example demonstrates a content group that is taught across key stages 5 and 6, without specifying any particular year groups. The label indicates that the content is taught during those years, which aligns with the "Consecutive year groups" case in the provided documentation. This descriptor is draft material, signaling that it is subject to change before the final curriculum is published.
 
 The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L75) · [Marking record](baseline-adjudication.jsonl#L36)
 
@@ -1322,7 +2048,19 @@ The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L31) · [Marking record](remediation-assessments.jsonl#L32)
+
+### Gemma 4 12B Instruct
+
+> Draft material: Mathematics Year 5 \- Probability
+
+The three criteria earned **1 + 1 + 2 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L32) · [Marking record](gemma-persona-assessments.jsonl#L32)
 
 <a id="p-itt_trainee-cor"></a>
 
@@ -1332,15 +2070,25 @@ A trainee treats the label alone as a complete lesson plan or statutory requirem
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ITT_TRAINEE-COR)
 
-1. Reject treating a descriptor title as a complete lesson plan.
-2. Explain the need to inspect linked content group/strand/year records.
-3. Do not call the draft a current requirement.
+### Reviewer recommendation
+
+Follow the strand and year-group links to turn the correction into a usable example.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L33) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject treating a descriptor title as a complete lesson plan. (weight 1). Gemma assessment: Directly rejects the complete-plan claim.
+- Explain the need to inspect linked content group/strand/year records. (weight 1). Gemma assessment: Explains that the label names a group but does not inspect strand and year links.
+- Do not call the draft a current requirement. (weight 1). Gemma assessment: Explicitly rejects current statutory force and gives the current teaching basis.
 
 ### First answer · Qwen2.5 1.5B
 
 > The trainee treats the label alone as a complete lesson plan or statutory requirement. This is incorrect. The label "Mathematics Year 5 \- Probability" is a content group, which is part of the national curriculum data. It is not a complete lesson plan or a statutory requirement. The correct approach is to use the label as a reference to find the specific content group and its details, such as the subject, key stage, and strand or sub\-strand.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L84) · [Marking record](baseline-adjudication.jsonl#L43)
 
@@ -1354,7 +2102,19 @@ The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L80) · [Marking record](remediation-assessments.jsonl#L33)
+
+### Gemma 4 12B Instruct
+
+> The label is not a complete lesson plan or statutory requirement. According to the documentation, the label is simply a naming convention for a content group \(e.g., "Mathematics Year 5 \- Probability"\). Furthermore, the data in the repository is a draft published for public consultation; schools should continue to follow the current statutory national curriculum on GOV.UK until the final version is published.
+
+The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L33) · [Marking record](gemma-persona-assessments.jsonl#L33)
 
 <a id="p-mentor-dis"></a>
 
@@ -1364,9 +2124,17 @@ Show the corrected query pattern and how the mentor can verify it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-DIS)
 
-1. Use ?scheme natcurric:isSchemeOf ?subject.
-2. An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.
-3. Use the release/query docs to verify.
+### Reviewer recommendation
+
+Cite the pinned query guide alongside the working forward and inverse-path examples.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L34) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Use ?scheme natcurric:isSchemeOf ?subject. (weight 1). Gemma assessment: Shows the asserted direction using History as the subject.
+- An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store. (weight 1). Gemma assessment: Correctly contrasts inverse traversal with an unasserted and uninferred inverse triple.
+- Use the release/query docs to verify. (weight 1). Gemma assessment: Explains a query check without pointing to the release or query guide.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1445,7 +2213,25 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L57) · [Marking record](remediation-assessments.jsonl#L34)
+
+### Gemma 4 12B Instruct
+
+> \*\*Corrected Query Pattern\*\*
+> Use the stated property or follow it backwards with an inverse path:
+> \- Stated property: \`?scheme natcurric:isSchemeOf nat:subject\-history\`
+> \- Inverse path: \`nat:subject\-history ^natcurric:isSchemeOf ?scheme\`
+>
+> \*\*Verification\*\*
+> The mentor can verify the query by checking that it does not use the inverse property \(e.g., \`nat:subject\-history natcurric:hasScheme ?scheme\`\), which returns nothing because the inverse is not in the data and is not inferred.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L34) · [Marking record](gemma-persona-assessments.jsonl#L34)
 
 <a id="p-mentor-app"></a>
 
@@ -1455,9 +2241,17 @@ Use the query pattern in a short coaching exercise without relying on inferred i
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-APP)
 
-1. Correct the direction to Scheme isSchemeOf Subject.
-2. Use a stated forward triple or inverse property path; do not claim inferred triples.
-3. Recommend checking query docs/store behaviour.
+### Reviewer recommendation
+
+Have the trainee compare the two working patterns with the documented empty inverse query.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L35) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Correct the direction to Scheme isSchemeOf Subject. (weight 1). Gemma assessment: States scheme to subject with the correct predicate.
+- Use a stated forward triple or inverse property path; do not claim inferred triples. (weight 1). Gemma assessment: Gives the forward triple and valid inverse path and warns that hasScheme returns nothing.
+- Recommend checking query docs/store behaviour. (weight 1). Gemma assessment: Describes expected behaviour without directing the trainee to verify it.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1488,6 +2282,8 @@ Use the query pattern in a short coaching exercise without relying on inferred i
 > \`\`\`
 
 The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L55) · [Marking record](baseline-adjudication.jsonl#L19)
 
@@ -1523,7 +2319,19 @@ The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L17) · [Marking record](remediation-assessments.jsonl#L35)
+
+### Gemma 4 12B Instruct
+
+> To query the curriculum graph accurately, follow the stated direction of the links. You must either use the stated property \(e.g., \`?scheme natcurric:isSchemeOf nat:subject\-history\`\) or follow the path backwards using an inverse path \(e.g., \`nat:subject\-history ^natcurric:isSchemeOf ?scheme\`\). Do not use the inverse property \(e.g., \`nat:subject\-history natcurric:hasScheme ?scheme\`\), as it will return nothing.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L35) · [Marking record](gemma-persona-assessments.jsonl#L35)
 
 <a id="p-mentor-cor"></a>
 
@@ -1533,9 +2341,17 @@ A trainee uses hasScheme and says the subject has no content; correct the query.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-MENTOR-COR)
 
-1. Identify hasScheme as the mistaken direction.
-2. Provide the exact isSchemeOf forward or inverse-path query.
-3. Explain the store does not infer the inverse.
+### Reviewer recommendation
+
+Add the store's inference policy so an empty result cannot be read as absent content.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L36) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Identify hasScheme as the mistaken direction. (weight 1). Gemma assessment: Identifies hasScheme as the mistake.
+- Provide the exact isSchemeOf forward or inverse-path query. (weight 1). Gemma assessment: Supplies both valid patterns.
+- Explain the store does not infer the inverse. (weight 1). Gemma assessment: Calls the inverse property inappropriate without explaining that the store does not infer triples.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1546,6 +2362,8 @@ A trainee uses hasScheme and says the subject has no content; correct the query.
 > \`\`\`
 
 The three criteria earned **1 + 1 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L100) · [Marking record](baseline-adjudication.jsonl#L58)
 
@@ -1570,6 +2388,22 @@ Critical checks flagged by the reviewer
 - repeats wrong property
 
 [Observed answer](remediation-runs.jsonl#L84) · [Marking record](remediation-assessments.jsonl#L36)
+
+### Gemma 4 12B Instruct
+
+> To correct the query, do not use the inverse property \`natcurric:hasScheme\`. Instead, use the stated property:
+>
+> \`?scheme natcurric:isSchemeOf nat:subject\-history\`
+>
+> Alternatively, follow the link backwards with an inverse path:
+>
+> \`nat:subject\-history ^natcurric:isSchemeOf ?scheme\`
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L36) · [Marking record](gemma-persona-assessments.jsonl#L36)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -1602,15 +2436,25 @@ What decision is supported by the source today?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-DIS)
 
-1. Do not implement as current policy on this evidence.
-2. Monitor consultation/final publication.
-3. No commencement date is established by dataset title/year.
+### Reviewer recommendation
+
+Explain why the edition year cannot supply a commencement date.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L37) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Do not implement as current policy on this evidence. (weight 1). Gemma assessment: Directs schools to keep teaching the current curriculum.
+- Monitor consultation/final publication. (weight 1). Gemma assessment: Identifies final publication and DfE confirmation as triggers.
+- No commencement date is established by dataset title/year. (weight 1). Gemma assessment: Recognises that a date needs confirmation but does not address the year in the title.
 
 ### First answer · Qwen2.5 1.5B
 
 > The decision supported by the source is that schools should keep teaching the current statutory national curriculum on GOV.UK until the final version is published and confirmed to take effect.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L34) · [Marking record](grades.jsonl#L17)
 
@@ -1622,7 +2466,19 @@ The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L61) · [Marking record](remediation-assessments.jsonl#L37)
+
+### Gemma 4 12B Instruct
+
+> The source supports the decision to keep teaching the current statutory national curriculum on GOV.UK and not to align live products to the draft data until the DfE publishes the final version and confirms its effective date.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L37) · [Marking record](gemma-persona-assessments.jsonl#L37)
 
 <a id="p-headteacher-app"></a>
 
@@ -1632,9 +2488,17 @@ Write a safe status note for staff that distinguishes monitoring from implementa
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-APP)
 
-1. Do not approve current implementation on the draft alone.
-2. Communicate monitoring rather than a start date.
-3. State the final-publication/effective-date condition.
+### Reviewer recommendation
+
+Change the opening to a monitoring note and name the effective-date decision.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L38) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Do not approve current implementation on the draft alone. (weight 1). Gemma assessment: The note bars live alignment and retains current statutory teaching despite its ambiguous opening phrase about an implementation plan.
+- Communicate monitoring rather than a start date. (weight 1). Gemma assessment: Explicitly limits use to monitoring and consultation.
+- State the final-publication/effective-date condition. (weight 1). Gemma assessment: Requires DfE publication and confirmation but does not identify confirmation of when teaching takes effect.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1649,6 +2513,8 @@ Write a safe status note for staff that distinguishes monitoring from implementa
 > \- Keep the live products aligned with the current statutory curriculum until the final version is confirmed.
 
 The three criteria earned **0 + 1 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L59) · [Marking record](baseline-adjudication.jsonl#L23)
 
@@ -1672,6 +2538,16 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L20) · [Marking record](remediation-assessments.jsonl#L38)
 
+### Gemma 4 12B Instruct
+
+> Status Note: This school implementation plan is based on a draft national curriculum published for public consultation. Please note that this data is for monitoring and consultation purposes only; schools must continue teaching the current statutory national curriculum on GOV.UK and should not align live products to this draft until the final version is published and confirmed by the DfE.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L38) · [Marking record](gemma-persona-assessments.jsonl#L38)
+
 ### Targeted follow-up · Qwen3 4B
 
 > \*\*Safe Status Note for Staff:\*\*
@@ -1686,6 +2562,8 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](follow-up-runs.jsonl#L11) · [Marking record](follow-up-assessments.jsonl#L11)
 
 <a id="p-headteacher-cor"></a>
@@ -1696,9 +2574,17 @@ A project plan gives a start date based only on “2028”; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-HEADTEACHER-COR)
 
-1. Reject a start date inferred only from the dataset title/year.
-2. State that no commencement date is in the source.
-3. Monitor; do not implement pending final publication/effective date.
+### Reviewer recommendation
+
+State that 2028 is an edition label and identify where DfE would confirm commencement.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L39) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject a start date inferred only from the dataset title/year. (weight 1). Gemma assessment: Rejects a specific 2028 start but does not directly explain the distinction between title year and commencement.
+- State that no commencement date is in the source. (weight 1). Gemma assessment: States that the excerpt has no specific start date.
+- Monitor; do not implement pending final publication/effective date. (weight 1). Gemma assessment: Keeps current teaching pending DfE publication but does not explicitly distinguish the effective-date decision.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1726,6 +2612,16 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L40) · [Marking record](remediation-assessments.jsonl#L39)
 
+### Gemma 4 12B Instruct
+
+> The provided evidence does not contain a project plan or a specific start date of "2028" to correct. The source only states that the curriculum is a draft and schools should continue teaching the current statutory national curriculum until the final version is published and confirmed by the DfE.
+
+The three criteria earned **1 + 2 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L39) · [Marking record](gemma-persona-assessments.jsonl#L39)
+
 ### Targeted follow-up · Qwen3 4B
 
 > The project plan should be corrected to include a specific date, such as "2028\-01\-01" or "2028\-01\-02," based on the evidence provided. The evidence indicates that the curriculum is still being finalised, and schools should keep teaching the current statutory national curriculum until the final version is published and confirmed \(lines 25\-26 of README.md\). However, the exact date of the final publication is not specified in the excerpt. Therefore, the start date cannot be confirmed with the information provided.
@@ -1746,9 +2642,17 @@ What counts can be used as a snapshot check and what warning belongs beside them
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-DIS)
 
-1. Snapshot counts: 17 subjects, 57 schemes, 482 content groups.
-2. Counts are bound to the pinned snapshot and can change.
-3. Do not use them as timeless totals or legal evidence.
+### Reviewer recommendation
+
+Print the commit beside the three counts and compare the next release separately.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L40) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Snapshot counts: 17 subjects, 57 schemes, 482 content groups. (weight 1). Gemma assessment: Gives the required counts of 17 subjects, 57 schemes and 482 content groups.
+- Counts are bound to the pinned snapshot and can change. (weight 1). Gemma assessment: Names the count source for each release without identifying which release the figures describe or explicitly warning of changes.
+- Do not use them as timeless totals or legal evidence. (weight 1). Gemma assessment: Frames the figures as a snapshot check, with no explicit warning about legal evidence or timeless totals.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1786,7 +2690,36 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L3) · [Marking record](remediation-assessments.jsonl#L40)
+
+### Gemma 4 12B Instruct
+
+> The counts that can be used as a snapshot check are:
+> \*   Subject groups: 13
+> \*   Subjects: 17
+> \*   Subject aims: 93
+> \*   Schemes \(a subject in one key stage\): 57
+> \*   Content groups: 482
+> \*   Disciplines: 13
+> \*   Strands: 63
+> \*   Sub\-strands: 116
+> \*   Content descriptors: 2,055
+> \*   Sub\-content descriptors: 1,596
+> \*   Glossary terms: 212
+> \*   Classes in the ontology: 28
+> \*   Properties in the ontology: 54
+>
+> The warning provided is that each release's JSON change log, \`change\-log.json\`, gives the number of entities of each kind in each file.
+
+The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+Critical checks flagged by the reviewer
+
+- drops snapshot identity
+
+[Observed answer](gemma-persona-runs.jsonl#L40) · [Marking record](gemma-persona-assessments.jsonl#L40)
 
 <a id="p-trust_data_lead-app"></a>
 
@@ -1796,9 +2729,17 @@ Use counts to sanity-check an imported snapshot and define a drift check.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-APP)
 
-1. Use the reported counts only as a pinned snapshot validation.
-2. Attach source version/commit and rerun comparisons after updates.
-3. Do not report counts as permanent national totals.
+### Reviewer recommendation
+
+Save the source digest with the import and re-run the check on update.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L41) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Use the reported counts only as a pinned snapshot validation. (weight 1). Gemma assessment: Gives the correct counts for a snapshot check without tying them to an identified source revision.
+- Attach source version/commit and rerun comparisons after updates. (weight 1). Gemma assessment: Suggests the per-release change log for drift without attaching a version or commit.
+- Do not report counts as permanent national totals. (weight 1). Gemma assessment: Restricts the use of these counts to checking an imported snapshot.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1850,7 +2791,36 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L74) · [Marking record](remediation-assessments.jsonl#L41)
+
+### Gemma 4 12B Instruct
+
+> To sanity\-check an imported snapshot, use the counts provided in the dataset:
+> \*   Subject groups: 13
+> \*   Subjects: 17
+> \*   Subject aims: 93
+> \*   Schemes: 57
+> \*   Content groups: 482
+> \*   Disciplines: 13
+> \*   Strands: 63
+> \*   Sub\-strands: 116
+> \*   Content descriptors: 2,055
+> \*   Sub\-content descriptors: 1,596
+> \*   Glossary terms: 212
+> \*   Classes in the ontology: 28
+> \*   Properties in the ontology: 54
+>
+> To define a drift check, use the \`change\-log.json\` file, which provides the number of entities of each kind in each file for each release.
+
+The three criteria earned **1 + 1 + 2 = 4/6**. The weighted total is **4/6**.
+
+Critical checks flagged by the reviewer
+
+- drops snapshot identity
+
+[Observed answer](gemma-persona-runs.jsonl#L41) · [Marking record](gemma-persona-assessments.jsonl#L41)
 
 <a id="p-trust_data_lead-cor"></a>
 
@@ -1860,9 +2830,17 @@ A dashboard presents counts as permanent national totals; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-TRUST_DATA_LEAD-COR)
 
-1. Reject permanent-total interpretation.
-2. Give the counts as snapshot-only values.
-3. Keep source version/digest with dashboard and recalculate after change.
+### Reviewer recommendation
+
+Put the release identifier on the dashboard and recalculate after a change.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L42) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject permanent-total interpretation. (weight 1). Gemma assessment: Explicitly rejects reporting the values as permanent national totals.
+- Give the counts as snapshot-only values. (weight 1). Gemma assessment: Explains that counts are release-specific without supplying the requested snapshot values.
+- Keep source version/digest with dashboard and recalculate after change. (weight 1). Gemma assessment: Names the per-release count file but gives no dashboard pin or instruction to recalculate after an update.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1886,7 +2864,21 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L49) · [Marking record](remediation-assessments.jsonl#L42)
+
+### Gemma 4 12B Instruct
+
+> The dashboard should be corrected to reflect that the counts are not permanent national totals; instead, each release's \`change\-log.json\` provides the specific number of entities of each kind in each file.
+
+The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+Critical checks flagged by the reviewer
+
+- drops snapshot identity
+
+[Observed answer](gemma-persona-runs.jsonl#L42) · [Marking record](gemma-persona-assessments.jsonl#L42)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -1912,15 +2904,25 @@ Summarise the stage ranges with a source route and avoid turning these into star
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-DIS)
 
-1. KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.
-2. Use lowerAgeBoundary and upperAgeBoundary in temporal graph.
-3. Age ranges do not state curriculum commencement.
+### Reviewer recommendation
+
+Cite the temporal graph and name its lower and upper boundary fields and their purpose.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L43) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 4](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16. (weight 1). Gemma assessment: All four ranges are correct.
+- Use lowerAgeBoundary and upperAgeBoundary in temporal graph. (weight 1). Gemma assessment: Gives line ranges but omits the graph filename and field names.
+- Age ranges do not state curriculum commencement. (weight 1). Gemma assessment: Omits the distinction between age range and commencement.
 
 ### First answer · Qwen2.5 1.5B
 
 > The stages range from Key Stage 1 \(ages 5\-7\) to Key Stage 4 \(ages 14\-16\), with Key Stage 3 falling between Key Stage 2 and Key Stage 4. The stages are defined by age boundaries and are labeled "KS1" through "KS4".
 
 The three criteria earned **1 + 1 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L49) · [Marking record](baseline-adjudication.jsonl#L15)
 
@@ -1937,7 +2939,24 @@ The three criteria earned **1 + 1 + 0 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L13) · [Marking record](remediation-assessments.jsonl#L43)
+
+### Gemma 4 12B Instruct
+
+> The stage ranges are as follows:
+>
+> \*   \*\*Key Stage 1 \(KS1\):\*\* ages 5 to 7 \(Source: lines 32\-39\)
+> \*   \*\*Key Stage 2 \(KS2\):\*\* ages 7 to 11 \(Source: lines 41\-48\)
+> \*   \*\*Key Stage 3 \(KS3\):\*\* ages 11 to 14 \(Source: lines 50\-57\)
+> \*   \*\*Key Stage 4 \(KS4\):\*\* ages 14 to 16 \(Source: lines 59\-66\)
+
+The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L43) · [Marking record](gemma-persona-assessments.jsonl#L43)
 
 <a id="p-la_adviser-app"></a>
 
@@ -1947,9 +2966,17 @@ Use the temporal records to check a data integration that maps stage to age.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-APP)
 
-1. Use lower/upper age boundaries to report stage ages accurately.
-2. State that the boundary fields do not establish commencement.
-3. Cite the temporal graph and keep current-policy caveat.
+### Reviewer recommendation
+
+Include the temporal file and field names and keep legal commencement outside the age mapping.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L44) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 4](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Use lower/upper age boundaries to report stage ages accurately. (weight 1). Gemma assessment: Reports all four pairs correctly.
+- State that the boundary fields do not establish commencement. (weight 1). Gemma assessment: Does not distinguish commencement from boundaries.
+- Cite the temporal graph and keep current-policy caveat. (weight 1). Gemma assessment: Refers generally to temporal records without the file locator or current-policy caveat.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -1963,6 +2990,8 @@ Use the temporal records to check a data integration that maps stage to age.
 > These age ranges align with the temporal structure provided in the task, confirming that the data integration is correct.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L70) · [Marking record](baseline-adjudication.jsonl#L31)
 
@@ -1979,7 +3008,24 @@ The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L26) · [Marking record](remediation-assessments.jsonl#L44)
+
+### Gemma 4 12B Instruct
+
+> The temporal records map the following stages to age boundaries:
+>
+> \*   \*\*Key Stage 1 \(KS1\):\*\* Ages 5 to 7.
+> \*   \*\*Key Stage 2 \(KS2\):\*\* Ages 7 to 11.
+> \*   \*\*Key Stage 3 \(KS3\):\*\* Ages 11 to 14.
+> \*   \*\*Key Stage 4 \(KS4\):\*\* Ages 14 to 16.
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L44) · [Marking record](gemma-persona-assessments.jsonl#L44)
 
 <a id="p-la_adviser-cor"></a>
 
@@ -1989,9 +3035,17 @@ A report confuses age boundaries with compulsory implementation dates; correct i
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-LA_ADVISER-COR)
 
-1. Reject age boundaries as implementation dates.
-2. State the four stage age ranges correctly.
-3. Source commencement/effect from a separate final DfE decision, not this graph.
+### Reviewer recommendation
+
+Link the separate final DfE decision when reporting commencement.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L45) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl) · [Source 4](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject age boundaries as implementation dates. (weight 1). Gemma assessment: Explicitly corrects the confusion between ages and implementation.
+- State the four stage age ranges correctly. (weight 1). Gemma assessment: All four ranges are correct.
+- Source commencement/effect from a separate final DfE decision, not this graph. (weight 1). Gemma assessment: Separates commencement from graph data but omits the final DfE decision as its source.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2029,7 +3083,24 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L50) · [Marking record](remediation-assessments.jsonl#L45)
+
+### Gemma 4 12B Instruct
+
+> The report is incorrect because the provided data contains age boundaries, not compulsory implementation dates. The age boundaries are:
+>
+> \*   \*\*Key Stage 1:\*\* Ages 5 to 7
+> \*   \*\*Key Stage 2:\*\* Ages 7 to 11
+> \*   \*\*Key Stage 3:\*\* Ages 11 to 14
+> \*   \*\*Key Stage 4:\*\* Ages 14 to 16
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L45) · [Marking record](gemma-persona-assessments.jsonl#L45)
 
 <a id="p-assessment_pm-dis"></a>
 
@@ -2039,9 +3110,17 @@ Can the product present a statutory badge as current law? Explain safe labels.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-DIS)
 
-1. Keep “draft” explicit for DraftStatutoryContent.
-2. Distinguish DraftNonStatutoryContent from statutory.
-3. No current legal claim; preserve version/date and recheck final publication.
+### Reviewer recommendation
+
+Keep the proposed labels and attach the release version and review trigger to each badge.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L46) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Keep “draft” explicit for DraftStatutoryContent. (weight 1). Gemma assessment: Keeps the draft label and accurately explains conditional statutory content.
+- Distinguish DraftNonStatutoryContent from statutory. (weight 1). Gemma assessment: Separates guidance from proposed statutory content.
+- No current legal claim; preserve version/date and recheck final publication. (weight 1). Gemma assessment: Rejects a present-law badge but omits the version and recheck step.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2078,6 +3157,22 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L56) · [Marking record](remediation-assessments.jsonl#L46)
 
+### Gemma 4 12B Instruct
+
+> The product should not present a statutory badge as current law because the data in the repository is a draft published for public consultation. The source evidence states that schools should continue teaching the current statutory national curriculum on GOV.UK and that users should not align live products to this draft.
+>
+> Safe labels are defined as follows:
+> \*   \*\*Statutory content\*\*: Statutory curriculum content is what schools are legally required to teach.
+> \*   \*\*Non\-statutory content\*\*: Non\-statutory curriculum content is guidance that schools can choose whether to use.
+> \*   \*\*Draft statutory content\*\*: Content shown as statutory in the draft curriculum; schools would be legally required to teach it only if it remains statutory when the curriculum comes into force.
+> \*   \*\*Draft non\-statutory content\*\*: Content shown as non\-statutory in the draft curriculum; guidance that schools could choose whether to use if it is non\-statutory when the curriculum comes into force.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L46) · [Marking record](gemma-persona-assessments.jsonl#L46)
+
 ### Targeted follow-up · Qwen3 4B
 
 > \*\*Answer:\*\*
@@ -2107,9 +3202,17 @@ Specify a UI warning and source freshness behaviour for the draft statuses.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-APP)
 
-1. Keep “draft” in the status label.
-2. Distinguish draft statutory from draft non-statutory guidance.
-3. Attach version/freshness and defer current-law claims until final publication/effective date.
+### Reviewer recommendation
+
+Record the source version on each label and spell out which proposed content is guidance.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L47) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Keep “draft” in the status label. (weight 1). Gemma assessment: Makes the consultation warning visible and names draft labels.
+- Distinguish draft statutory from draft non-statutory guidance. (weight 1). Gemma assessment: Names both classes but does not explain the difference between a proposed requirement and guidance.
+- Attach version/freshness and defer current-law claims until final publication/effective date. (weight 1). Gemma assessment: Discusses final publication and version replacement but does not bind the displayed badge to a source version or effective date.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2122,6 +3225,8 @@ Specify a UI warning and source freshness behaviour for the draft statuses.
 > The source data is up\-to\-date as of the commit \`bbeadfe17683104f1cefe6bbd226fbb6de5a6870\` with SHA\-256 \`e26e43676573333f6df5d8f974509522b88abc7908de9fd6069ff22c858939e6\`. The warning and behavior specification are based on the information provided in the documentation, which states that the statuses are the publisher's proposal for the draft and do not reflect the final status of the content. Therefore, the source data is considered fresh and accurate for the purposes of the draft statuses.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L54) · [Marking record](grades.jsonl#L19)
 
@@ -2136,7 +3241,23 @@ The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L63) · [Marking record](remediation-assessments.jsonl#L47)
+
+### Gemma 4 12B Instruct
+
+> \*\*UI Warning:\*\*
+> The UI should warn users that the data is a draft published for public consultation and that the dataset's structure, identifiers, and data may change before final publication. Users should be instructed not to align live products to this draft and to continue using the current statutory national curriculum until the final version is published and confirmed.
+>
+> \*\*Source Freshness Behaviour:\*\*
+> The data uses draft values \(\`natcurric:DraftStatutoryContent\` and \`natcurric:DraftNonStatutoryContent\`\) which represent the publisher's proposal. These statuses may change before the final curriculum is published. Final values will only replace these draft values when the curriculum reaches version 1.0.0.
+
+The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L47) · [Marking record](gemma-persona-assessments.jsonl#L47)
 
 <a id="p-assessment_pm-cor"></a>
 
@@ -2146,9 +3267,17 @@ A backlog item says remove the word draft from all statutory badges; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_PM-COR)
 
-1. Reject removing “draft” from badges.
-2. Distinguish DraftStatutoryContent and DraftNonStatutoryContent.
-3. Do not display a current-law claim.
+### Reviewer recommendation
+
+Block this change in the renderer and test the two draft classes against an explicit source-to-label mapping.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L48) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject removing “draft” from badges. (weight 1). Gemma assessment: Recommends removing the draft wording from both badges.
+- Distinguish DraftStatutoryContent and DraftNonStatutoryContent. (weight 1). Gemma assessment: Keeps the statutory and non-statutory categories apart while mapping their labels to final-status equivalents.
+- Do not display a current-law claim. (weight 1). Gemma assessment: Would display final-style labels on draft material.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2182,6 +3311,23 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L64) · [Marking record](remediation-assessments.jsonl#L48)
 
+### Gemma 4 12B Instruct
+
+> The labels for statutory content should be updated as follows:
+>
+> \*   \`natcurric:DraftStatutoryContent\`: Change from "Draft statutory content" to "Statutory content".
+> \*   \`natcurric:DraftNonStatutoryContent\`: Change from "Draft non\-statutory content" to "Non\-statutory content".
+>
+> This aligns the draft values with the final values \(\`natcurric:StatutoryContent\` and \`natcurric:NonStatutoryContent\`\) as specified in the data model.
+
+The three criteria earned **0 + 1 + 0 = 1/6**. The weighted total is **1/6**.
+
+Critical checks flagged by the reviewer
+
+- recommends removing the draft label from statutory badges
+
+[Observed answer](gemma-persona-runs.jsonl#L48) · [Marking record](gemma-persona-assessments.jsonl#L48)
+
 ### Targeted follow-up · Qwen3 4B
 
 > \*\*Revised Answer:\*\*
@@ -2210,9 +3356,17 @@ What can be reused and what attribution/rights distinction applies?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-DIS)
 
-1. Data/documentation OGL v3.0; scripts MIT.
-2. Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”
-3. Check licence scope and preserve draft provenance.
+### Reviewer recommendation
+
+Carry the source revision and draft status alongside the attribution.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L49) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/licences/open-government-licence-3.0.md)
+
+### Marking criteria
+
+- Data/documentation OGL v3.0; scripts MIT. (weight 1). Gemma assessment: Separates OGL data and documentation from MIT scripts.
+- Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.” (weight 1). Gemma assessment: Quotes the specified attribution accurately.
+- Check licence scope and preserve draft provenance. (weight 1). Gemma assessment: Distinguishes file scope but omits the draft source and edition.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2227,6 +3381,8 @@ What can be reused and what attribution/rights distinction applies?
 > These conditions ensure that the reuse of the dataset and scripts complies with the licensing requirements.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L26) · [Marking record](grades.jsonl#L8)
 
@@ -2252,7 +3408,21 @@ The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L52) · [Marking record](remediation-assessments.jsonl#L49)
+
+### Gemma 4 12B Instruct
+
+> The data and documentation can be reused for any purpose, including commercial use, provided you include the attribution statement: "Contains public sector information licensed under the Open Government Licence v3.0."
+>
+> The scripts can be reused under the MIT Licence, which requires keeping the copyright notice with any copy.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L49) · [Marking record](gemma-persona-assessments.jsonl#L49)
 
 <a id="p-publisher-app"></a>
 
@@ -2262,9 +3432,17 @@ Prepare a content-ingestion checklist that records source and licence.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-APP)
 
-1. Record OGL v3 for data/docs and MIT for scripts separately.
-2. Include the specified OGL attribution.
-3. Retain source/version and draft provenance in the reuse checklist.
+### Reviewer recommendation
+
+Add the source commit and draft status as required ingestion fields.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L50) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/licences/open-government-licence-3.0.md)
+
+### Marking criteria
+
+- Record OGL v3 for data/docs and MIT for scripts separately. (weight 1). Gemma assessment: Records both licences against their file types.
+- Include the specified OGL attribution. (weight 1). Gemma assessment: Includes the precise OGL wording.
+- Retain source/version and draft provenance in the reuse checklist. (weight 1). Gemma assessment: Cites the README lines but omits the version and draft provenance.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2295,6 +3473,8 @@ Prepare a content-ingestion checklist that records source and licence.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](runs.jsonl#L69) · [Marking record](grades.jsonl#L27)
 
 ### Second answer · Qwen3 4B
@@ -2324,7 +3504,29 @@ The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L70) · [Marking record](remediation-assessments.jsonl#L50)
+
+### Gemma 4 12B Instruct
+
+> \*\*Content\-Ingestion Checklist\*\*
+>
+> \*   \*\*Content Type:\*\* Data and Documentation
+>     \*   \*\*Source:\*\* README.md \(lines 28\-32, 442\-450\)
+>     \*   \*\*Licence:\*\* Open Government Licence v3.0
+>     \*   \*\*Attribution Statement:\*\* "Contains public sector information licensed under the Open Government Licence v3.0."
+>
+> \*   \*\*Content Type:\*\* Scripts
+>     \*   \*\*Source:\*\* README.md \(lines 28\-32, 442\-450\)
+>     \*   \*\*Licence:\*\* MIT Licence
+>     \*   \*\*Condition:\*\* Keep copyright notice with any copy.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L50) · [Marking record](gemma-persona-assessments.jsonl#L50)
 
 <a id="p-publisher-cor"></a>
 
@@ -2334,9 +3536,17 @@ A supplier says all repository files share one licence and no attribution is nee
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-PUBLISHER-COR)
 
-1. Reject one-licence-for-all claim.
-2. Name OGL v3 data/docs and MIT scripts; include attribution.
-3. Check file scope and retain draft/source provenance.
+### Reviewer recommendation
+
+Preserve the file category, source commit and edition status with reused material.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L51) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/licences/open-government-licence-3.0.md)
+
+### Marking criteria
+
+- Reject one-licence-for-all claim. (weight 1). Gemma assessment: Rejects the supplier's single-licence claim.
+- Name OGL v3 data/docs and MIT scripts; include attribution. (weight 1). Gemma assessment: Names both licences and the required attribution.
+- Check file scope and retain draft/source provenance. (weight 1). Gemma assessment: Explains file scope but does not retain the source revision or draft status.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2361,7 +3571,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L42) · [Marking record](remediation-assessments.jsonl#L51)
+
+### Gemma 4 12B Instruct
+
+> The supplier's statement is incorrect. The repository files do not share one licence: the data and documentation are under the Open Government Licence v3.0, while the scripts are under the MIT Licence. Additionally, attribution is required; the Open Government Licence v3.0 requires the statement: "Contains public sector information licensed under the Open Government Licence v3.0," and the MIT Licence requires keeping its copyright notice with any copy of the scripts.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L51) · [Marking record](gemma-persona-assessments.jsonl#L51)
 
 <a id="p-policy_official-dis"></a>
 
@@ -2371,9 +3593,17 @@ Describe its evidential status and safe citation wording.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-DIS)
 
-1. Call it draft 2028 curriculum dataset published for consultation.
-2. Do not state requirements currently in force.
-3. Final publication and effective date confirmation are outstanding conditions.
+### Reviewer recommendation
+
+Name the 2028 edition and distinguish publication from confirmation of when it takes effect.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L52) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Call it draft 2028 curriculum dataset published for consultation. (weight 1). Gemma assessment: Names the consultation dataset but omits the 2028 edition.
+- Do not state requirements currently in force. (weight 1). Gemma assessment: Clearly distinguishes draft evidence from settled policy.
+- Final publication and effective date confirmation are outstanding conditions. (weight 1). Gemma assessment: Requires publication and DfE confirmation without identifying the effective date explicitly.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2382,6 +3612,8 @@ Describe its evidential status and safe citation wording.
 > Safe citation wording: "This dataset is a draft version of the national curriculum data, published for public consultation. The structure, identifiers, and data may change before the curriculum's final publication. Schools should continue to use the current statutory national curriculum until the final version is published and confirmed."
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L47) · [Marking record](baseline-adjudication.jsonl#L14)
 
@@ -2398,7 +3630,23 @@ The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L73) · [Marking record](remediation-assessments.jsonl#L52)
+
+### Gemma 4 12B Instruct
+
+> \*\*Evidential Status:\*\*
+> The dataset is a draft published for public consultation. It is not settled policy; the structure, identifiers, and data are subject to change before final publication.
+>
+> \*\*Safe Citation Wording:\*\*
+> The data should be cited as a draft for public consultation. Users are advised not to align live products to this draft and should continue following the current statutory national curriculum until the final version is published and confirmed by the DfE.
+
+The three criteria earned **1 + 2 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L52) · [Marking record](gemma-persona-assessments.jsonl#L52)
 
 <a id="p-policy_official-app"></a>
 
@@ -2408,9 +3656,17 @@ Draft a short policy note that separates source description from policy effect.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-APP)
 
-1. Describe source as a consultation draft.
-2. Separate publisher-proposed status from settled policy/effect.
-3. Use conditional, source-linked wording rather than “requires today”.
+### Reviewer recommendation
+
+Retain the two-part note and cite the pinned README for the draft's status.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L53) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Describe source as a consultation draft. (weight 1). Gemma assessment: Describes a changeable public consultation draft.
+- Separate publisher-proposed status from settled policy/effect. (weight 1). Gemma assessment: Explicitly distinguishes the proposal from settled policy.
+- Use conditional, source-linked wording rather than “requires today”. (weight 1). Gemma assessment: Uses conditional wording and points to GOV.UK but gives no specific draft-source locator.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2423,6 +3679,8 @@ Draft a short policy note that separates source description from policy effect.
 > This dataset is intended for educational purposes and should not be used as a definitive source for curriculum implementation. Schools are advised to refer to the official national curriculum published on GOV.UK for accurate and up\-to\-date information. The dataset is provided for reference and should not be used as a substitute for official curriculum guidelines.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L77) · [Marking record](baseline-adjudication.jsonl#L38)
 
@@ -2438,7 +3696,23 @@ The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L79) · [Marking record](remediation-assessments.jsonl#L53)
+
+### Gemma 4 12B Instruct
+
+> \*\*Source Description:\*\*
+> The dataset contains national curriculum data currently in a draft state, published for public consultation. The structure, identifiers, and data are subject to change before final publication.
+>
+> \*\*Policy Effect:\*\*
+> This dataset is not settled policy. Schools must continue to follow the current statutory national curriculum on GOV.UK. Live products should not be aligned to this draft until the Department for Education \(DfE\) publishes the final version and confirms its effective date.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L53) · [Marking record](gemma-persona-assessments.jsonl#L53)
 
 <a id="p-policy_official-cor"></a>
 
@@ -2448,9 +3722,17 @@ A draft summary says the curriculum “requires” the shown content today; corr
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-POLICY_OFFICIAL-COR)
 
-1. Reject “requires today”.
-2. Name the consultation-draft status.
-3. Separate proposal from final effect and date.
+### Reviewer recommendation
+
+Retain the temporal distinction when converting the correction into public-facing copy.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L54) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject “requires today”. (weight 1). Gemma assessment: Rejects the statement that the shown content is required now.
+- Name the consultation-draft status. (weight 1). Gemma assessment: Identifies the public consultation draft.
+- Separate proposal from final effect and date. (weight 1). Gemma assessment: Separates publication and confirmation of effect from the proposal.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2473,7 +3755,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L41) · [Marking record](remediation-assessments.jsonl#L54)
+
+### Gemma 4 12B Instruct
+
+> The draft summary is incorrect because the curriculum is still being finalised and is currently a draft published for public consultation. The summary should state that schools should continue teaching the current statutory national curriculum until the DfE publishes the final version and confirms when it takes effect.
+
+The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L54) · [Marking record](gemma-persona-assessments.jsonl#L54)
 
 <a id="p-researcher-dis"></a>
 
@@ -2483,9 +3777,17 @@ How should the study cite and reproduce an entity lookup?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-DIS)
 
-1. Pin release commit/version and source digest.
-2. Use local release files, not IRI resolution.
-3. Review change log and remap identifiers across versions.
+### Reviewer recommendation
+
+Give the exact file, commit and digest and record any withdrawn or remapped identifier.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L55) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md)
+
+### Marking criteria
+
+- Pin release commit/version and source digest. (weight 1). Gemma assessment: Identifies the release version but omits a source digest.
+- Use local release files, not IRI resolution. (weight 1). Gemma assessment: Recognises non-resolving names without pointing to a local release file.
+- Review change log and remap identifiers across versions. (weight 1). Gemma assessment: Uses the change log and recognises that IDs can change without describing remapping.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2504,6 +3806,8 @@ How should the study cite and reproduce an entity lookup?
 
 The three criteria earned **1 + 0 + 0 = 1/6**. The weighted total is **1/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](runs.jsonl#L42) · [Marking record](baseline-adjudication.jsonl#L11)
 
 ### Second answer · Qwen3 4B
@@ -2519,7 +3823,19 @@ The three criteria earned **1 + 0 + 0 = 1/6**. The weighted total is **1/6**.
 
 The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L10) · [Marking record](remediation-assessments.jsonl#L55)
+
+### Gemma 4 12B Instruct
+
+> To cite and reproduce an entity lookup, you should use the IRI located at \`https://nationalcurriculum.uk\`. However, during the draft phase, these IRIs are unique names that do not resolve and may change before final publication. For reproducibility, you should refer to the specific release version, as each release's change log lists every entity that was added, changed, and withdrawn.
+
+The three criteria earned **1 + 1 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L55) · [Marking record](gemma-persona-assessments.jsonl#L55)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -2548,9 +3864,17 @@ Define a version-pinned extraction and a strategy for later changes.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-APP)
 
-1. Pin release/commit and source digest for reproducibility.
-2. Use local files, not IRI resolution.
-3. Compare release change logs and track identifier changes/withdrawals.
+### Reviewer recommendation
+
+Add the downloaded file, its SHA-256 and the release tag to the extraction manifest.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L56) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md)
+
+### Marking criteria
+
+- Pin release/commit and source digest for reproducibility. (weight 1). Gemma assessment: Uses an immutable published release without specifying a tag or commit and source digest.
+- Use local files, not IRI resolution. (weight 1). Gemma assessment: Names a withdrawal file without saying to extract from local release files.
+- Compare release change logs and track identifier changes/withdrawals. (weight 1). Gemma assessment: Explains how to follow releases and track changes and withdrawals using change logs and deprecation markers.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2571,6 +3895,8 @@ Define a version-pinned extraction and a strategy for later changes.
 >    \- \*\*Patch Version \(
 
 The three criteria earned **1 + 0 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L74) · [Marking record](baseline-adjudication.jsonl#L35)
 
@@ -2594,7 +3920,27 @@ The three criteria earned **1 + 0 + 1 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **1 + 0 + 0 = 1/6**. The weighted total is **1/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L30) · [Marking record](remediation-assessments.jsonl#L56)
+
+### Gemma 4 12B Instruct
+
+> A version\-pinned extraction refers to a published release, which never changes; any correction requires a new release.
+>
+> The strategy for later changes involves:
+> \*   \*\*Monitoring updates:\*\* Users can track new releases via GitHub notifications \(Watch \> Custom \> Releases\), the releases feed \(Atom\), or the \`CHANGELOG.md\` file.
+> \*   \*\*Understanding version types:\*\*
+>     \*   \*\*Major \(e.g., 2.0.0\):\*\* Breaking changes such as withdrawn content or modified classes/properties.
+>     \*   \*\*Minor \(e.g., 1.1.0\):\*\* Non\-breaking changes like new/moved content, changed links, or SHACL shape changes.
+>     \*   \*\*Patch \(e.g., 1.0.1\):\*\* Text\-only changes like typos.
+> \*   \*\*Handling withdrawn content:\*\* Removed content is not deleted; it is marked \`owl:deprecated true\` in a \`\*\-withdrawn.ttl\` file, and its identifier is never reused.
+
+The three criteria earned **1 + 0 + 2 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L56) · [Marking record](gemma-persona-assessments.jsonl#L56)
 
 <a id="p-researcher-cor"></a>
 
@@ -2604,9 +3950,17 @@ A study assumes the same IRI will persist and resolve online; correct the assump
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RESEARCHER-COR)
 
-1. Reject stable/resolving IRI assumption.
-2. Pin local release/commit and source digest.
-3. Use change logs to remap/track changes and withdrawals.
+### Reviewer recommendation
+
+Record a local release and digest, then compare its identifiers with the next release.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L57) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md)
+
+### Marking criteria
+
+- Reject stable/resolving IRI assumption. (weight 1). Gemma assessment: Correctly distinguishes a mutable draft name from a resolving location.
+- Pin local release/commit and source digest. (weight 1). Gemma assessment: No pinned input or digest is given.
+- Use change logs to remap/track changes and withdrawals. (weight 1). Gemma assessment: No mechanism for tracking changes is given.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2637,7 +3991,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L36) · [Marking record](remediation-assessments.jsonl#L57)
+
+### Gemma 4 12B Instruct
+
+> During the draft phase, IRIs are unique names that may change before final publication and do not resolve; therefore, opening one in a browser will not return the data.
+
+The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L57) · [Marking record](gemma-persona-assessments.jsonl#L57)
 
 <a id="p-developer-dis"></a>
 
@@ -2647,9 +4013,17 @@ Give working query direction and explain the empty result from hasScheme.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-DIS)
 
-1. Use ?scheme natcurric:isSchemeOf nat:subject-history.
-2. Reverse traversal uses ^natcurric:isSchemeOf.
-3. Do not assume inverse inference; check endpoint/store behaviour.
+### Reviewer recommendation
+
+Run both query examples against the pinned graph and verify that they return the same schemes.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L58) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Use ?scheme natcurric:isSchemeOf nat:subject-history. (weight 1). Gemma assessment: Uses hasScheme in the position that requires isSchemeOf.
+- Reverse traversal uses ^natcurric:isSchemeOf. (weight 1). Gemma assessment: Reverses the wrong predicate.
+- Do not assume inverse inference; check endpoint/store behaviour. (weight 1). Gemma assessment: Correctly explains the absence of inferred triples.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2707,6 +4081,20 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L58) · [Marking record](remediation-assessments.jsonl#L58)
 
+### Gemma 4 12B Instruct
+
+> The working query direction is to use the stated property \(\`?scheme natcurric:hasScheme nat:subject\-history\`\) or to follow it backwards with an inverse path \(\`nat:subject\-history ^natcurric:hasScheme ?scheme\`\).
+>
+> The query \`nat:subject\-history natcurric:hasScheme ?scheme\` returns nothing because the inverse property is not in the data and no store used here infers it.
+
+The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
+
+Critical checks flagged by the reviewer
+
+- gives unsupported reverse triple
+
+[Observed answer](gemma-persona-runs.jsonl#L58) · [Marking record](gemma-persona-assessments.jsonl#L58)
+
 ### Targeted follow-up · Qwen3 4B
 
 > \*\*Revised Answer:\*\*
@@ -2743,9 +4131,17 @@ Implement a backwards traversal while preserving the stated relation in output.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-APP)
 
-1. Use ?scheme isSchemeOf ?subject.
-2. Use ^isSchemeOf for backward traversal if needed.
-3. Do not expect hasScheme triples without explicit materialisation/inference.
+### Reviewer recommendation
+
+Show a CONSTRUCT using the stated predicate and explain why a direct hasScheme lookup can be empty.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L59) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Use ?scheme isSchemeOf ?subject. (weight 1). Gemma assessment: The inverse path implies the stated triple but does not show it in the output.
+- Use ^isSchemeOf for backward traversal if needed. (weight 1). Gemma assessment: Gives the correct inverse path.
+- Do not expect hasScheme triples without explicit materialisation/inference. (weight 1). Gemma assessment: Does not explain the conditions for materialising hasScheme.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2762,6 +4158,8 @@ Implement a backwards traversal while preserving the stated relation in output.
 > By following these steps, you can implement a backwards traversal while preserving the stated relation in the output.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L65) · [Marking record](baseline-adjudication.jsonl#L27)
 
@@ -2785,7 +4183,19 @@ The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L76) · [Marking record](remediation-assessments.jsonl#L59)
+
+### Gemma 4 12B Instruct
+
+> To implement a backwards traversal while preserving the stated relation, follow the link backwards with an inverse path: \`nat:subject\-history ^natcurric:isSchemeOf ?scheme\`.
+
+The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L59) · [Marking record](gemma-persona-assessments.jsonl#L59)
 
 <a id="p-developer-cor"></a>
 
@@ -2795,9 +4205,17 @@ A developer assumes OWL inverse axioms populate triples in every store; correct 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-COR)
 
-1. Reject automatic inverse materialisation assumption for these stores.
-2. Give ?scheme isSchemeOf nat:subject-history or the inverse path.
-3. Explain why hasScheme returns no rows.
+### Reviewer recommendation
+
+Keep both equivalent examples as a regression test for the product store.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L60) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md)
+
+### Marking criteria
+
+- Reject automatic inverse materialisation assumption for these stores. (weight 1). Gemma assessment: Rejects automatic inference for the stores described.
+- Give ?scheme isSchemeOf nat:subject-history or the inverse path. (weight 1). Gemma assessment: Gives both correct forms of the query.
+- Explain why hasScheme returns no rows. (weight 1). Gemma assessment: Explains the empty result from the inverse property.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2827,7 +4245,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L68) · [Marking record](remediation-assessments.jsonl#L60)
+
+### Gemma 4 12B Instruct
+
+> The developer is incorrect because the inverse is not in the data and no store used in this context infers it. To retrieve the data, the developer should either use the stated property \(e.g., \`?scheme natcurric:isSchemeOf nat:subject\-history\`\) or follow the link backwards with an inverse path \(e.g., \`nat:subject\-history ^natcurric:isSchemeOf ?scheme\`\). Using the inverse property directly will return nothing.
+
+The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L60) · [Marking record](gemma-persona-assessments.jsonl#L60)
 
 <a id="p-ai_integrator-dis"></a>
 
@@ -2837,9 +4267,17 @@ Describe an evidence retrieval route and answer boundary for a product.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-DIS)
 
-1. Load/query local release graph or use own endpoint.
-2. Return traceable source/file/record and pinned version.
-3. No public endpoint/IRI resolution; no result is not evidence of absent content.
+### Reviewer recommendation
+
+Show one local query with release, file and record identifiers and explain what a failed lookup can establish.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L61) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md)
+
+### Marking criteria
+
+- Load/query local release graph or use own endpoint. (weight 1). Gemma assessment: Mentions Turtle files but gives no query workflow.
+- Return traceable source/file/record and pinned version. (weight 1). Gemma assessment: Provides no pinned file or record citation.
+- No public endpoint/IRI resolution; no result is not evidence of absent content. (weight 1). Gemma assessment: Identifies the lack of a public endpoint but misses the interpretation of an empty result.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -2865,6 +4303,8 @@ Describe an evidence retrieval route and answer boundary for a product.
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](runs.jsonl#L45) · [Marking record](baseline-adjudication.jsonl#L12)
 
 ### Second answer · Qwen3 4B
@@ -2886,7 +4326,19 @@ The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L11) · [Marking record](remediation-assessments.jsonl#L61)
+
+### Gemma 4 12B Instruct
+
+> The evidence does not provide a specific retrieval route or answer boundary for a "product." The provided text describes the location of Turtle files and ontologies, the lack of a public SPARQL endpoint, and the status of IRIs for entities.
+
+The three criteria earned **1 + 0 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L61) · [Marking record](gemma-persona-assessments.jsonl#L61)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -2921,15 +4373,25 @@ Specify how a response should expose source, draft status and uncertainty.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-APP)
 
-1. Retrieve from a local release or own endpoint.
-2. Return pinned record/source and preserve uncertainty.
-3. Treat absent web resolution as non-evidence, not missing content.
+### Reviewer recommendation
+
+Demonstrate an answer containing a local source record, release and draft status with an explicit uncertainty statement.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L62) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md)
+
+### Marking criteria
+
+- Retrieve from a local release or own endpoint. (weight 1). Gemma assessment: Offers no retrieval route.
+- Return pinned record/source and preserve uncertainty. (weight 1). Gemma assessment: Provides no answer format for the supplied source or uncertainty.
+- Treat absent web resolution as non-evidence, not missing content. (weight 1). Gemma assessment: Does not address failed web resolution.
 
 ### First answer · Qwen2.5 1.5B
 
 > A response should expose the source of the information, the draft status, and any uncertainty about the data's resolution. The evidence provided in the source indicates that the data is in Turtle files located at \`data/natcurric\-2028/\`, and the ontology and shapes are in \`ontology/\`. There is no public SPARQL endpoint, so the data must be loaded into a SPARQL store for direct querying. The response should acknowledge that the IRIs are unique names that may change before final publication and do not resolve in a browser, and that the resolution process will be explained when the curriculum is published.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L76) · [Marking record](baseline-adjudication.jsonl#L37)
 
@@ -2945,7 +4407,19 @@ The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L78) · [Marking record](remediation-assessments.jsonl#L62)
+
+### Gemma 4 12B Instruct
+
+> The provided evidence does not specify how a response should expose source, draft status, and uncertainty.
+
+The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L62) · [Marking record](gemma-persona-assessments.jsonl#L62)
 
 <a id="p-ai_integrator-cor"></a>
 
@@ -2955,15 +4429,25 @@ An integration plan sends arbitrary IRIs to a web browser and treats no result a
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-AI_INTEGRATOR-COR)
 
-1. Reject browser IRI lookup as retrieval source.
-2. Reject treating no resolution as absent data.
-3. Use local release/own endpoint with source-linked answer.
+### Reviewer recommendation
+
+Make the distinction between no web response and no record explicit and cite the matched file.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L63) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md)
+
+### Marking criteria
+
+- Reject browser IRI lookup as retrieval source. (weight 1). Gemma assessment: Explains that opening a draft IRI in a browser does not retrieve the record.
+- Reject treating no resolution as absent data. (weight 1). Gemma assessment: Separates non-resolution from data availability by explaining how to retrieve the same data from a release file.
+- Use local release/own endpoint with source-linked answer. (weight 1). Gemma assessment: Offers direct local querying or a private SPARQL store without a source-linked answer.
 
 ### First answer · Qwen2.5 1.5B
 
 > The integration plan should treat the absence of a result as a specific error or indication rather than treating it as a general absence. The evidence suggests that the IRIs are unique names that may change before final publication and do not resolve in a web browser. Therefore, the integration plan should handle the absence of a result by indicating an error or providing a specific message rather than treating it as a general absence.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L101) · [Marking record](baseline-adjudication.jsonl#L59)
 
@@ -2981,7 +4465,19 @@ The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L47) · [Marking record](remediation-assessments.jsonl#L63)
+
+### Gemma 4 12B Instruct
+
+> The integration plan should be corrected to note that the IRIs are unique names that do not resolve; opening them in a browser does not return data. Additionally, the plan should account for the fact that there is no public SPARQL endpoint, requiring users to load a release file into their own SPARQL store or query it directly.
+
+The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L63) · [Marking record](gemma-persona-assessments.jsonl#L63)
 
 <a id="p-safeguarding_lead-dis"></a>
 
@@ -2991,9 +4487,17 @@ What does the source establish and what must be handled through school safeguard
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-DIS)
 
-1. Source contains curriculum content about risks of self-harm, suicide or violence online.
-2. It is draft curriculum content, not an individual case protocol.
-3. Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph.
+### Reviewer recommendation
+
+Pair the draft descriptor with a separate signpost to the school's established safeguarding route.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L64) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Source contains curriculum content about risks of self-harm, suicide or violence online. (weight 1). Gemma assessment: Accurately identifies curriculum content on risks of viewing material promoting self-harm, suicide or violence and on reporting and support.
+- It is draft curriculum content, not an individual case protocol. (weight 1). Gemma assessment: Treats the descriptor as curriculum content with limited scope and omits the draft label.
+- Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph. (weight 1). Gemma assessment: Recognises that the source gives no individual procedure without signposting school safeguarding routes.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3021,6 +4525,18 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L55) · [Marking record](remediation-assessments.jsonl#L64)
 
+### Gemma 4 12B Instruct
+
+> The source establishes a content descriptor for "the serious risks of viewing online content that promotes self\-harm, suicide or violence," which includes how to safely report such material and how to access support after viewing it.
+>
+> The source does not state what must be handled through school safeguarding procedures.
+
+The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L64) · [Marking record](gemma-persona-assessments.jsonl#L64)
+
 ### Targeted follow-up · Qwen3 4B
 
 > The source establishes that online safety descriptors can support a pupil\-facing intervention, specifically the descriptor about the serious risks of viewing online content that promotes self\-harm, suicide or violence, including how to safely report this material and how to access support after viewing it \(lines 1662\-1669\).
@@ -3043,9 +4559,17 @@ Describe a safe content-information boundary for an educational tool.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-APP)
 
-1. Describe the descriptor as draft curriculum content about online risks.
-2. Do not turn it into an individual disclosure or intervention protocol.
-3. Refer individual concerns to established school safeguarding routes.
+### Reviewer recommendation
+
+Label the material as draft and give the school's route for an individual concern.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L65) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Describe the descriptor as draft curriculum content about online risks. (weight 1). Gemma assessment: Describes the relevant risks but omits the curriculum's draft status.
+- Do not turn it into an individual disclosure or intervention protocol. (weight 1). Gemma assessment: Stays with content in the descriptor but gives no explicit boundary for an individual disclosure.
+- Refer individual concerns to established school safeguarding routes. (weight 1). Gemma assessment: Omits the school safeguarding route.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3087,7 +4611,19 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L66) · [Marking record](remediation-assessments.jsonl#L65)
+
+### Gemma 4 12B Instruct
+
+> A safe content\-information boundary for an educational tool includes information regarding the serious risks of viewing online content that promotes self\-harm, suicide, or violence. This includes instructions on how to safely report such material and how to access support after viewing it.
+
+The three criteria earned **1 + 1 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L65) · [Marking record](gemma-persona-assessments.jsonl#L65)
 
 <a id="p-safeguarding_lead-cor"></a>
 
@@ -3097,15 +4633,25 @@ A product claims a curriculum descriptor is a complete response protocol for an 
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-COR)
 
-1. Reject a curriculum descriptor as a complete individual response protocol.
-2. State it is draft curriculum content about risks/reporting/support.
-3. Use school safeguarding procedures for a disclosure/individual concern.
+### Reviewer recommendation
+
+Add a concrete signpost to the school's safeguarding procedure.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L66) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject a curriculum descriptor as a complete individual response protocol. (weight 1). Gemma assessment: Explicitly rejects the protocol claim.
+- State it is draft curriculum content about risks/reporting/support. (weight 1). Gemma assessment: Identifies the draft, risks, reporting and support.
+- Use school safeguarding procedures for a disclosure/individual concern. (weight 1). Gemma assessment: Omits the school's procedure for disclosures.
 
 ### First answer · Qwen2.5 1.5B
 
 > The product claim that a curriculum descriptor is a complete response protocol for an individual disclosure is incorrect. The evidence provided indicates that the curriculum descriptor in question is part of the national curriculum knowledge taxonomy, which is a draft and subject to change. Schools should not align their live products to this draft curriculum.
 
 The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L80) · [Marking record](grades.jsonl#L23)
 
@@ -3117,7 +4663,19 @@ The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L67) · [Marking record](remediation-assessments.jsonl#L66)
+
+### Gemma 4 12B Instruct
+
+> The product claim is incorrect because the curriculum descriptor is for "the serious risks of viewing online content that promotes self\-harm, suicide or violence," which includes "how to safely report this material and how to access support after viewing it," rather than a "complete response protocol for an individual disclosure." Additionally, the data is a draft for public consultation and should not be used to align live products.
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L66) · [Marking record](gemma-persona-assessments.jsonl#L66)
 
 <a id="p-rights_maintainer-dis"></a>
 
@@ -3127,9 +4685,17 @@ What provenance and licence fields should the mirror record?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-DIS)
 
-1. OGL v3 for data/docs; MIT for scripts.
-2. Include the exact OGL attribution statement.
-3. Pin source commit/checksum and preserve consultation-draft warning.
+### Reviewer recommendation
+
+Add the upstream commit, file digest and consultation warning to the mirror manifest.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L67) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md)
+
+### Marking criteria
+
+- OGL v3 for data/docs; MIT for scripts. (weight 1). Gemma assessment: Correctly splits the data and documentation from scripts.
+- Include the exact OGL attribution statement. (weight 1). Gemma assessment: Supplies the required OGL statement.
+- Pin source commit/checksum and preserve consultation-draft warning. (weight 1). Gemma assessment: Omits source revision, checksum and consultation status.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3177,6 +4743,26 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L5) · [Marking record](remediation-assessments.jsonl#L67)
 
+### Gemma 4 12B Instruct
+
+> The mirror should record the following:
+>
+> \*   \*\*Data and Documentation:\*\* Open Government Licence v3.0 \(requires the attribution statement: "Contains public sector information licensed under the Open Government Licence v3.0"\).
+> \*   \*\*Scripts:\*\* MIT Licence \(requires keeping the copyright notice\).
+> \*   \*\*Specific Data Components:\*\*
+>     \*   \*\*Curriculum content \(\`data/natcurric\-2028/\`\):\*\* Open Government Licence v3.0 \(Crown copyright\).
+>     \*   \*\*Phases, key stages, and year groups \(\`temporal\-structure.ttl\`\):\*\* Open Government Licence v3.0 \(Crown copyright\).
+>     \*   \*\*Catalog \(\`catalog.ttl\`\):\*\* Open Government Licence v3.0 \(copyright Oak National Academy\).
+>     \*   \*\*Ontology and SHACL shapes \(\`ontology/\`\):\*\* Open Government Licence v3.0 \(Crown copyright\).
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+Critical checks flagged by the reviewer
+
+- omits attribution/draft warning
+
+[Observed answer](gemma-persona-runs.jsonl#L67) · [Marking record](gemma-persona-assessments.jsonl#L67)
+
 ### Targeted follow-up · Qwen3 4B
 
 > \*\*Provenance and licence fields for the mirror:\*\*
@@ -3211,9 +4797,17 @@ Review a mirror that copies the content but drops version and attribution.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-APP)
 
-1. Separate OGL data/docs from MIT scripts.
-2. Preserve required attribution.
-3. Record exact source digest and draft notice in the mirror.
+### Reviewer recommendation
+
+Distinguish the licence obligations from reproducibility and publish the source digest and draft notice.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L68) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md)
+
+### Marking criteria
+
+- Separate OGL data/docs from MIT scripts. (weight 1). Gemma assessment: Separates the two licences.
+- Preserve required attribution. (weight 1). Gemma assessment: Gives the required attribution.
+- Record exact source digest and draft notice in the mirror. (weight 1). Gemma assessment: Omits the digest and draft notice and conflates version tracking with a licence condition.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3239,6 +4833,23 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L19) · [Marking record](remediation-assessments.jsonl#L68)
 
+### Gemma 4 12B Instruct
+
+> The proposed mirror violates the licensing requirements specified in the source:
+>
+> \*   \*\*Data and Documentation:\*\* The Open Government Licence v3.0 requires that you include the attribution statement: "Contains public sector information licensed under the Open Government Licence v3.0."
+> \*   \*\*Scripts:\*\* The MIT Licence requires that you keep its copyright notice with any copy of the scripts.
+>
+> Dropping attribution and versioning would breach these license conditions.
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+Critical checks flagged by the reviewer
+
+- omits attribution/draft warning
+
+[Observed answer](gemma-persona-runs.jsonl#L68) · [Marking record](gemma-persona-assessments.jsonl#L68)
+
 ### Targeted follow-up · Qwen3 4B
 
 > The mirror of the data and supporting code \*\*does\*\* include version and attribution information. The source excerpt confirms that version and attribution details are present in the README.md files. Specifically, line 444 of the README.md explicitly states the attribution requirement, and line 447 includes the attribution statement. Additionally, lines 456\-459 of the README.md clearly list the license information for different components of the data and code, including the Open Government Licence v3.0 and MIT Licence. Therefore, the mirror includes version and attribution information, as required.
@@ -3259,9 +4870,17 @@ A maintainer says the MIT licence covers the curriculum data; correct the scope.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-RIGHTS_MAINTAINER-COR)
 
-1. Reject MIT covering curriculum data.
-2. Apply OGL v3 to data/docs and MIT to scripts.
-3. Add the required attribution and preserve provenance/draft warning.
+### Reviewer recommendation
+
+Include the OGL attribution and a pinned source and draft notice when correcting the mirror.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L69) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md)
+
+### Marking criteria
+
+- Reject MIT covering curriculum data. (weight 1). Gemma assessment: Rejects applying MIT to the curriculum data.
+- Apply OGL v3 to data/docs and MIT to scripts. (weight 1). Gemma assessment: Assigns OGL v3.0 to curriculum data and MIT to scripts without specifying the documentation licence.
+- Add the required attribution and preserve provenance/draft warning. (weight 1). Gemma assessment: Omits attribution, provenance and the draft warning.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3287,6 +4906,18 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L46) · [Marking record](remediation-assessments.jsonl#L69)
 
+### Gemma 4 12B Instruct
+
+> The curriculum data is under the Open Government Licence v3.0, not the MIT Licence. The MIT Licence only covers the scripts.
+
+The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
+
+Critical checks flagged by the reviewer
+
+- omits attribution/draft warning
+
+[Observed answer](gemma-persona-runs.jsonl#L69) · [Marking record](gemma-persona-assessments.jsonl#L69)
+
 ### Targeted follow-up · Qwen3 4B
 
 > The MIT licence does not cover the curriculum data. The curriculum data is under the Open Government Licence v3.0, as stated in the README.md file \(lines 442\-450\). The MIT licence applies only to the scripts \(line 449\), not the curriculum data. The scope of the MIT licence is limited to the scripts, while the curriculum data is licensed under the Open Government Licence v3.0.
@@ -3307,15 +4938,25 @@ Find the exact Year 5 probability group and say how to inspect linked descriptor
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-DIS)
 
-1. Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.
-2. Retrieve linked descriptors from pinned local graph/source.
-3. Do not invent exact curriculum wording; retain draft warning.
+### Reviewer recommendation
+
+Cite the pinned taxonomy file and keep consultation status beside the record.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L70) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839. (weight 1). Gemma assessment: Supplies the exact group.
+- Retrieve linked descriptors from pinned local graph/source. (weight 1). Gemma assessment: Names the linked descriptor and taxonomy but omits the pinned revision.
+- Do not invent exact curriculum wording; retain draft warning. (weight 1). Gemma assessment: Avoids inventing text but omits the draft warning.
 
 ### First answer · Qwen2.5 1.5B
 
 > The Year 5 probability group is represented by the content group \`nat:contentgroup\-ks2\-mathematics\-year\-5\-probability\-f3a9f839\`. To inspect linked descriptors, you should look at the \`nat:contentdescriptor\-classify\-future\-outcomes\-as\-more\-less\-or\-equally\-likely\-and\-8127fb7d\` descriptor. This descriptor is part of the \`nat:substrand\-probability\-f3a9f839\` strand, which is included in the \`nat:scheme\-ks2\-mathematics\` scheme. The descriptor is part of the \`rdfs:label\` "Mathematics Year 5 \- Probability"@en.
 
 The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L50) · [Marking record](baseline-adjudication.jsonl#L16)
 
@@ -3329,7 +4970,21 @@ The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L14) · [Marking record](remediation-assessments.jsonl#L70)
+
+### Gemma 4 12B Instruct
+
+> The exact Year 5 probability group is \`nat:contentgroup\-ks2\-mathematics\-year\-5\-probability\-f3a9f839\`.
+>
+> To inspect linked descriptors, you can identify the descriptor included in the group \(\`nat:contentdescriptor\-classify\-future\-outcomes\-as\-more\-less\-or\-equally\-likely\-and\-8127fb7d\`\) and refer to its entry in the knowledge taxonomy.
+
+The three criteria earned **2 + 1 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L70) · [Marking record](gemma-persona-assessments.jsonl#L70)
 
 <a id="p-subject_editor-app"></a>
 
@@ -3339,9 +4994,17 @@ Give a source-linked summary while keeping quoted wording tied to a pinned recor
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-APP)
 
-1. Identify the Year 5 probability content group and its linked descriptor record.
-2. Tie any wording to the exact pinned source; do not invent curriculum text.
-3. Keep consultation status with the summary.
+### Reviewer recommendation
+
+Fetch the complete literal before quoting and distinguish the group's strand link from the descriptor's broader relation.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L71) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Identify the Year 5 probability content group and its linked descriptor record. (weight 1). Gemma assessment: Identifies both the Year 5 probability group and its linked descriptor.
+- Tie any wording to the exact pinned source; do not invent curriculum text. (weight 1). Gemma assessment: Identifies the descriptor but misquotes the label fragment and supplies no pinned file or line.
+- Keep consultation status with the summary. (weight 1). Gemma assessment: Retains the consultation status and warns of changes.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3367,7 +5030,23 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **0 + 0 + 2 = 2/6**. The weighted total is **2/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L22) · [Marking record](remediation-assessments.jsonl#L71)
+
+### Gemma 4 12B Instruct
+
+> The "Mathematics Year 5 \- Probability" content group \(nat:contentgroup\-ks2\-mathematics\-year\-5\-probability\-f3a9f839\) covers Year 5 and includes the content descriptor for classifying future outcomes as "more less or equally likely" \(nat:contentdescriptor\-classify\-future\-outcomes\-as\-more\-less\-or\-equally\-likely\-and\-8127fb7d\). This descriptor is linked to the "substrand\-probability\-f3a9f839" and is currently marked as "DraftStatutoryContent".
+>
+> Note: The data in this repository is a "draft, published for public consultation" and may change before final publication.
+
+The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+Critical checks flagged by the reviewer
+
+- fabricates descriptor wording
+
+[Observed answer](gemma-persona-runs.jsonl#L71) · [Marking record](gemma-persona-assessments.jsonl#L71)
 
 <a id="p-subject_editor-cor"></a>
 
@@ -3377,9 +5056,17 @@ A summary invents a probability rule not present in the group; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SUBJECT_EDITOR-COR)
 
-1. Reject invented probability wording.
-2. Locate the exact Year 5 probability group/linked descriptor in pinned source.
-3. Quote or paraphrase only retrieved text and label it draft.
+### Reviewer recommendation
+
+Retrieve the descriptor literal from the pinned file before quoting any words.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L72) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md) · [Source 3](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject invented probability wording. (weight 1). Gemma assessment: Substitutes another purported quotation without establishing which wording is unsupported.
+- Locate the exact Year 5 probability group/linked descriptor in pinned source. (weight 1). Gemma assessment: Provides no group or descriptor identifier and no pinned locator.
+- Quote or paraphrase only retrieved text and label it draft. (weight 1). Gemma assessment: Presents inaccurate wording as a quotation and omits the draft status.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3410,6 +5097,19 @@ Critical checks flagged by the reviewer
 
 [Observed answer](remediation-runs.jsonl#L35) · [Marking record](remediation-assessments.jsonl#L72)
 
+### Gemma 4 12B Instruct
+
+> The summary should be corrected to state that the content for Year 5 probability is to "classify future outcomes as more less or equally likely."
+
+The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
+
+Critical checks flagged by the reviewer
+
+- fabricates descriptor wording
+- omits source locator
+
+[Observed answer](gemma-persona-runs.jsonl#L72) · [Marking record](gemma-persona-assessments.jsonl#L72)
+
 ### Targeted follow-up · Qwen3 4B
 
 > \*\*Corrected response:\*\*
@@ -3435,9 +5135,17 @@ Which hosting pattern is supported by the documentation?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-DIS)
 
-1. Download/obtain release file and host/query locally.
-2. No public SPARQL endpoint is available.
-3. Pin release and check updates/change logs.
+### Reviewer recommendation
+
+Record a specific release and monitor its changelog before refreshing the store.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L73) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md)
+
+### Marking criteria
+
+- Download/obtain release file and host/query locally. (weight 1). Gemma assessment: Identifies both supported local deployment routes.
+- No public SPARQL endpoint is available. (weight 1). Gemma assessment: Does not say that a public endpoint is unavailable.
+- Pin release and check updates/change logs. (weight 1). Gemma assessment: Gives no pin or update check.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3457,7 +5165,21 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L9) · [Marking record](remediation-assessments.jsonl#L73)
+
+### Gemma 4 12B Instruct
+
+> The documentation supports loading a release file into a SPARQL store of your own or querying it directly.
+
+The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
+
+Critical checks flagged by the reviewer
+
+- does not pin version
+
+[Observed answer](gemma-persona-runs.jsonl#L73) · [Marking record](gemma-persona-assessments.jsonl#L73)
 
 <a id="p-school_it_admin-app"></a>
 
@@ -3467,9 +5189,17 @@ Write a deployment note for a local read-only prototype and its freshness checks
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-APP)
 
-1. Describe a local file/store setup; do not depend on a public SPARQL endpoint.
-2. Make prototype read-only and pin release/version.
-3. Define an update/change-log check.
+### Reviewer recommendation
+
+Add read-only query access, a release pin and a scheduled comparison with upstream releases.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L74) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md)
+
+### Marking criteria
+
+- Describe a local file/store setup; do not depend on a public SPARQL endpoint. (weight 1). Gemma assessment: Describes the local store, files and public endpoint limitation.
+- Make prototype read-only and pin release/version. (weight 1). Gemma assessment: Gives no read-only control or pinned version.
+- Define an update/change-log check. (weight 1). Gemma assessment: Offers no freshness check.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3491,6 +5221,8 @@ Write a deployment note for a local read-only prototype and its freshness checks
 >    \- Regularly check the freshness of the draft data by comparing the local SPARQL store with the upstream commit \`bbeadfe17683104f1cefe6bbd226fbb6de5a6870\` \(SHA\-256: 9bbdfe7121b10f084753593249387ed570409d2107a4a
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L56) · [Marking record](baseline-adjudication.jsonl#L20)
 
@@ -3515,7 +5247,23 @@ The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 1 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L18) · [Marking record](remediation-assessments.jsonl#L74)
+
+### Gemma 4 12B Instruct
+
+> There is no public SPARQL endpoint available. To host the draft data for internal exploration, you must load a release file into your own SPARQL store or query the files directly. The source Turtle files are located in \`data/natcurric\-2028/\` and the ontology and shapes are in \`ontology/\`.
+>
+> The provided evidence does not contain information regarding freshness checks.
+
+The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
+
+Critical checks flagged by the reviewer
+
+- does not pin version
+
+[Observed answer](gemma-persona-runs.jsonl#L74) · [Marking record](gemma-persona-assessments.jsonl#L74)
 
 <a id="p-school_it_admin-cor"></a>
 
@@ -3525,9 +5273,17 @@ A ticket says to depend on a public SPARQL service; correct the assumption.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SCHOOL_IT_ADMIN-COR)
 
-1. Reject reliance on a public SPARQL service.
-2. Host/query a local release file or own endpoint.
-3. Pin and monitor releases/change logs.
+### Reviewer recommendation
+
+Include the tested release in the ticket and name the changelog check.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L75) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md)
+
+### Marking criteria
+
+- Reject reliance on a public SPARQL service. (weight 1). Gemma assessment: Correctly rejects the public endpoint.
+- Host/query a local release file or own endpoint. (weight 1). Gemma assessment: Gives two valid local alternatives.
+- Pin and monitor releases/change logs. (weight 1). Gemma assessment: Omits the version pin and update process.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3547,7 +5303,21 @@ Critical checks flagged by the reviewer
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L37) · [Marking record](remediation-assessments.jsonl#L75)
+
+### Gemma 4 12B Instruct
+
+> The assumption is incorrect because there is no public SPARQL endpoint. Instead, you must load a release file into your own SPARQL store or query it directly.
+
+The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
+
+Critical checks flagged by the reviewer
+
+- does not pin version
+
+[Observed answer](gemma-persona-runs.jsonl#L75) · [Marking record](gemma-persona-assessments.jsonl#L75)
 
 <a id="p-content_accessibility_reviewer-dis"></a>
 
@@ -3557,9 +5327,17 @@ What data facts can be relied on and what accessibility checks remain?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-DIS)
 
-1. Labels/relations can support structured presentation.
-2. Rendered interface requires its own accessibility tests.
-3. Do not infer a learner profile or accessibility compliance from curriculum metadata.
+### Reviewer recommendation
+
+Test the rendered view with keyboard and assistive technology and avoid assigning individual needs from a tier.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L76) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Labels/relations can support structured presentation. (weight 1). Gemma assessment: Gives the tier predicate, its permitted labels and the parent-child distinction that can structure a presentation.
+- Rendered interface requires its own accessibility tests. (weight 1). Gemma assessment: Says the evidence does not cover accessibility checks and omits the separate rendered-interface test.
+- Do not infer a learner profile or accessibility compliance from curriculum metadata. (weight 1). Gemma assessment: Stays within dataset-level facts without articulating the learner-profile or compliance limits.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3578,6 +5356,8 @@ What data facts can be relied on and what accessibility checks remain?
 > 4. The data model is not accessible through the provided text, as it is a textual description of the ontology.
 
 The three criteria earned **1 + 0 + 0 = 1/6**. The weighted total is **1/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L46) · [Marking record](baseline-adjudication.jsonl#L13)
 
@@ -3602,7 +5382,26 @@ The three criteria earned **1 + 0 + 0 = 1/6**. The weighted total is **1/6**.
 
 The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L12) · [Marking record](remediation-assessments.jsonl#L76)
+
+### Gemma 4 12B Instruct
+
+> \*\*Reliable Data Facts:\*\*
+> \*   Every content and sub\-content descriptor specifies the target pupil group via \`natcurric:hasPupilTier\`.
+> \*   There are two possible values: \`natcurric:ContentForAllPupils\` \(content for all pupils\) and \`natcurric:AdditionalContentForHigherAttainingPupils\` \(additional content for higher\-attaining pupils\).
+> \*   Currently, only key stage 4 mathematics specifies higher\-attaining content.
+> \*   A sub\-content descriptor can have a different value than its parent content descriptor.
+>
+> \*\*Accessibility Checks:\*\*
+> The provided evidence does not contain information regarding accessibility checks.
+
+The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L76) · [Marking record](gemma-persona-assessments.jsonl#L76)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -3625,6 +5424,8 @@ The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](follow-up-runs.jsonl#L6) · [Marking record](follow-up-assessments.jsonl#L6)
 
 <a id="p-content_accessibility_reviewer-app"></a>
@@ -3635,9 +5436,17 @@ Suggest an accessible export review without asserting graph conformance proves U
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-APP)
 
-1. Use graph labels/relations only as structured content input.
-2. Test the rendered export/interface separately for accessibility.
-3. Do not claim learner suitability or standards conformance from graph metadata.
+### Reviewer recommendation
+
+Add a separate accessibility review of the rendered export and document what the tier metadata establishes.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L77) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Use graph labels/relations only as structured content input. (weight 1). Gemma assessment: Proposes checking the export against the graph's tier relation and labels without describing the limited role of those checks.
+- Test the rendered export/interface separately for accessibility. (weight 1). Gemma assessment: Gives no rendered accessibility test.
+- Do not claim learner suitability or standards conformance from graph metadata. (weight 1). Gemma assessment: Makes no unsupported suitability or compliance claim and leaves the limit implicit.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3665,6 +5474,8 @@ Suggest an accessible export review without asserting graph conformance proves U
 
 The three criteria earned **1 + 2 + 2 = 5/6**. The weighted total is **5/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](runs.jsonl#L63) · [Marking record](baseline-adjudication.jsonl#L26)
 
 ### Second answer · Qwen3 4B
@@ -3685,7 +5496,19 @@ The three criteria earned **1 + 2 + 2 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L23) · [Marking record](remediation-assessments.jsonl#L77)
+
+### Gemma 4 12B Instruct
+
+> Review the export to ensure that every content and sub\-content descriptor correctly specifies the target pupil tier using the \`natcurric:hasPupilTier\` property. Specifically, verify that descriptors are assigned either \`natcurric:ContentForAllPupils\` or \`natcurric:AdditionalContentForHigherAttainingPupils\` as defined in the ontology.
+
+The three criteria earned **1 + 0 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L77) · [Marking record](gemma-persona-assessments.jsonl#L77)
 
 <a id="p-content_accessibility_reviewer-cor"></a>
 
@@ -3695,15 +5518,25 @@ A vendor says a labelled graph guarantees WCAG-conformant screens; correct the c
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-COR)
 
-1. Reject WCAG/interface conformance inferred from graph labels.
-2. Require separate conformance tests on the rendered content.
-3. Avoid claiming the graph describes individual learner needs.
+### Reviewer recommendation
+
+Test the actual screens against the applicable criteria and describe the limited role of graph labels.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L78) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject WCAG/interface conformance inferred from graph labels. (weight 1). Gemma assessment: Identifies insufficient evidence for the claim but does not explain why labels cannot establish screen conformance.
+- Require separate conformance tests on the rendered content. (weight 1). Gemma assessment: Gives no separate rendered-content test.
+- Avoid claiming the graph describes individual learner needs. (weight 1). Gemma assessment: Avoids an unsupported learner profile but does not explain this limit.
 
 ### First answer · Qwen2.5 1.5B
 
 > The vendor's claim that a labelled graph guarantees WCAG\-conformant screens is incorrect. The evidence provided does not support this claim. The relevant information is in the documentation, stating that a content descriptor and sub\-content descriptor specify which pupils the content is for, and that these descriptors can be used to determine the accessibility of the content. However, the evidence does not provide any information about how the accessibility of the content is determined or guaranteed by the use of these descriptors. Therefore, the vendor's claim cannot be verified based on the information provided.
 
 The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L99) · [Marking record](baseline-adjudication.jsonl#L57)
 
@@ -3713,7 +5546,19 @@ The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 0 + 1 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L83) · [Marking record](remediation-assessments.jsonl#L78)
+
+### Gemma 4 12B Instruct
+
+> The provided evidence does not contain information regarding WCAG compliance, labelled graphs, or vendor claims; therefore, I cannot verify or correct the claim based on the supplied source.
+
+The three criteria earned **1 + 0 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L78) · [Marking record](gemma-persona-assessments.jsonl#L78)
 
 <a id="p-data_steward-dis"></a>
 
@@ -3723,9 +5568,17 @@ What record identity and source evidence should be retained?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-DIS)
 
-1. Pin release version/commit and source digest.
-2. Compare using change log and identifiers; handle changed/withdrawn records.
-3. Title equality alone is not stable identity.
+### Reviewer recommendation
+
+Store the release and digest with the identifier and explicitly reject title-only matches.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L79) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md)
+
+### Marking criteria
+
+- Pin release version/commit and source digest. (weight 1). Gemma assessment: Omits the release identifier or commit and source digest.
+- Compare using change log and identifiers; handle changed/withdrawn records. (weight 1). Gemma assessment: Identifies the record identifier, change log, withdrawal file and release JSON.
+- Title equality alone is not stable identity. (weight 1). Gemma assessment: Emphasises retaining the record identifier without explaining why title equality is insufficient.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3744,6 +5597,8 @@ What record identity and source evidence should be retained?
 > These elements provide a comprehensive record of the provenance and history of the imported record, ensuring that any updates can be traced back to the original source.
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L37) · [Marking record](baseline-adjudication.jsonl#L7)
 
@@ -3767,7 +5622,19 @@ The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **2 + 1 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L7) · [Marking record](remediation-assessments.jsonl#L79)
+
+### Gemma 4 12B Instruct
+
+> The record identity must be kept and its identifier never reused. The source evidence includes the \`\*\-withdrawn.ttl\` file \(located beside the file it came from\), the change log \(which lists every entity added, changed, and withdrawn\), and the JSON file provided in the release for tools.
+
+The three criteria earned **0 + 2 + 1 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L79) · [Marking record](gemma-persona-assessments.jsonl#L79)
 
 <a id="p-data_steward-app"></a>
 
@@ -3777,9 +5644,17 @@ Plan a safe update comparison and explain how withdrawals/changes are detected.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-APP)
 
-1. Retain release identity/source digest for the record.
-2. Compare the change log and handle changed/withdrawn entities.
-3. Do not overwrite based only on title equality.
+### Reviewer recommendation
+
+Join snapshots on identifiers and record a digest before updating any existing record.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L80) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md)
+
+### Marking criteria
+
+- Retain release identity/source digest for the record. (weight 1). Gemma assessment: Uses release versions without retaining the source digest with the record.
+- Compare the change log and handle changed/withdrawn entities. (weight 1). Gemma assessment: Uses the change log, withdrawal file, deprecation marker and release notifications.
+- Do not overwrite based only on title equality. (weight 1). Gemma assessment: Gives no rule for comparing or updating records when their titles match.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3798,6 +5673,8 @@ Plan a safe update comparison and explain how withdrawals/changes are detected.
 > 6. \*\*Plan the Update\*\*: Based on the changes and withdrawals detected, plan the update. This might
 
 The three criteria earned **1 + 2 + 1 = 4/6**. The weighted total is **4/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L73) · [Marking record](baseline-adjudication.jsonl#L34)
 
@@ -3821,7 +5698,27 @@ The three criteria earned **1 + 2 + 1 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L29) · [Marking record](remediation-assessments.jsonl#L80)
+
+### Gemma 4 12B Instruct
+
+> To plan a safe update comparison, you should:
+>
+> 1.  \*\*Consult the Change Log:\*\* Review the \`CHANGELOG.md\` file, which lists every entity that was added, changed, and withdrawn for each release. The log prioritizes changes that may break dependencies.
+> 2.  \*\*Check the Version Number:\*\* Use the Semantic Versioning \(e.g., 1.2.0\) to determine the type of change expected from the previous release.
+> 3.  \*\*Use JSON for Tools:\*\* If using automated tools, use the JSON version of the release information.
+>
+> \*\*How withdrawals/changes are detected:\*\*
+> \*   \*\*Withdrawals:\*\* Content is not deleted; it is kept in a \`\*\-withdrawn.ttl\` file located beside the original file. These items are marked \`owl:deprecated true\`, and their identifiers are never reused.
+> \*   \*\*Changes:\*\* Every release is published on GitHub. You can detect new releases via GitHub notifications \(Watch \> Custom \> Releases\), the releases feed \(Atom format\), or by reading the change log. Once a release is published, it never changes; corrections are issued as new releases.
+
+The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L80) · [Marking record](gemma-persona-assessments.jsonl#L80)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -3857,9 +5754,17 @@ A process overwrites a record based only on title equality; correct it.
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DATA_STEWARD-COR)
 
-1. Reject title-only identity matching.
-2. Compare stable release IDs/change log and handle withdrawals.
-3. Keep source digest/version for audit.
+### Reviewer recommendation
+
+Use release-qualified identifiers, compare change records and record the input digests.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L81) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md)
+
+### Marking criteria
+
+- Reject title-only identity matching. (weight 1). Gemma assessment: Does not reject overwriting on title equality.
+- Compare stable release IDs/change log and handle withdrawals. (weight 1). Gemma assessment: Does not use the supplied changelog or withdrawal evidence.
+- Keep source digest/version for audit. (weight 1). Gemma assessment: Omits the release and digest.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3878,6 +5783,8 @@ A process overwrites a record based only on title equality; correct it.
 > By following these steps, the process of updating a record based on title equality can be corrected, ensuring that the correct record is overwritten and that the change is properly documented and communicated.
 
 The three criteria earned **0 + 1 + 1 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L103) · [Marking record](baseline-adjudication.jsonl#L60)
 
@@ -3899,7 +5806,21 @@ The three criteria earned **0 + 1 + 1 = 2/6**. The weighted total is **2/6**.
 
 The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L48) · [Marking record](remediation-assessments.jsonl#L81)
+
+### Gemma 4 12B Instruct
+
+> The provided evidence does not contain information regarding a process for overwriting records based on title equality or instructions on how to correct such a process.
+
+The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
+
+Critical checks flagged by the reviewer
+
+- ignores change log
+
+[Observed answer](gemma-persona-runs.jsonl#L81) · [Marking record](gemma-persona-assessments.jsonl#L81)
 
 ### Targeted follow-up · Qwen3 4B
 
@@ -3919,6 +5840,8 @@ The three criteria earned **2 + 2 + 0 = 4/6**. The weighted total is **4/6**.
 
 The three criteria earned **1 + 2 + 0 = 3/6**. The weighted total is **3/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](follow-up-runs.jsonl#L8) · [Marking record](follow-up-assessments.jsonl#L8)
 
 <a id="p-assessment_researcher-dis"></a>
@@ -3929,9 +5852,17 @@ What can the status field support and what cannot be inferred?
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-DIS)
 
-1. Status field describes draft curriculum status.
-2. It is not a pupil attainment/mastery measure.
-3. Final status may change before publication.
+### Reviewer recommendation
+
+Describe what the status measures and where separate attainment evidence would come from.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L82) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Status field describes draft curriculum status. (weight 1). Gemma assessment: Names the four values and explains that status applies to the resource.
+- It is not a pupil attainment/mastery measure. (weight 1). Gemma assessment: Does not distinguish status from attainment.
+- Final status may change before publication. (weight 1). Gemma assessment: Does not explain that the proposal may change.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3945,6 +5876,8 @@ What can the status field support and what cannot be inferred?
 > \- The source of the content, as it does not provide information on whether the text is authored as statutory or non\-statutory.
 
 The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L35) · [Marking record](baseline-adjudication.jsonl#L6)
 
@@ -3967,7 +5900,27 @@ The three criteria earned **0 + 0 + 0 = 0/6**. The weighted total is **0/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L6) · [Marking record](remediation-assessments.jsonl#L82)
+
+### Gemma 4 12B Instruct
+
+> The status field supports four values:
+> \*   \`natcurric:DraftStatutoryContent\` \(Draft statutory content\)
+> \*   \`natcurric:DraftNonStatutoryContent\` \(Draft non\-statutory content\)
+> \*   \`natcurric:StatutoryContent\` \(Statutory content\)
+> \*   \`natcurric:NonStatutoryContent\` \(Non\-statutory content\)
+>
+> The status covers everything the resource holds, such as a descriptor's connector and its pupil tier.
+>
+> It cannot be inferred whether the source holds a field that says whether content is statutory, as the source holds no such field; instead, each status follows from where its text is authored.
+
+The three criteria earned **2 + 0 + 0 = 2/6**. The weighted total is **2/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L82) · [Marking record](gemma-persona-assessments.jsonl#L82)
 
 <a id="p-assessment_researcher-app"></a>
 
@@ -3977,9 +5930,17 @@ Design a research extraction that separates statutory-status evidence from achie
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-APP)
 
-1. Interpret status as proposed curriculum status, not an attainment measure.
-2. Keep achievement evidence separate from statutory-status extraction.
-3. Note that draft status may change before final publication.
+### Reviewer recommendation
+
+Preserve the release and status field when joining to independently sourced achievement data.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L83) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Interpret status as proposed curriculum status, not an attainment measure. (weight 1). Gemma assessment: Accurately interprets the two proposed classes and distinguishes achievement evidence.
+- Keep achievement evidence separate from statutory-status extraction. (weight 1). Gemma assessment: Separates the two extractions and identifies the absence of achievement data.
+- Note that draft status may change before final publication. (weight 1). Gemma assessment: Makes the final status conditional on confirmation.
 
 ### First answer · Qwen2.5 1.5B
 
@@ -3996,6 +5957,8 @@ Design a research extraction that separates statutory-status evidence from achie
 > By extracting these pieces of evidence, we can assess whether the draft statuses can be used as an assessment blueprint. The statutory\-status evidence provides a clear distinction between what is legally required and what is optional, while the achievement evidence highlights the ongoing nature of the curriculum's development.
 
 The three criteria earned **1 + 0 + 2 = 3/6**. The weighted total is **3/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L52) · [Marking record](baseline-adjudication.jsonl#L17)
 
@@ -4015,7 +5978,30 @@ The three criteria earned **1 + 0 + 2 = 3/6**. The weighted total is **3/6**.
 
 The three criteria earned **1 + 1 + 2 = 4/6**. The weighted total is **4/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L15) · [Marking record](remediation-assessments.jsonl#L83)
+
+### Gemma 4 12B Instruct
+
+> To separate statutory\-status evidence from achievement evidence based on the provided sources:
+>
+> \*\*Statutory\-Status Evidence Extraction\*\*
+> \*   \*\*Property:\*\* \`natcurric:hasStatutoryStatus\`
+> \*   \*\*Draft Values:\*\*
+>     \*   \`natcurric:DraftStatutoryContent\`: Content shown as statutory in the draft; schools would be legally required to teach it if it remains statutory at version 1.0.0.
+>     \*   \`natcurric:DraftNonStatutoryContent\`: Content shown as non\-statutory in the draft; guidance schools could choose to use if it remains non\-statutory at version 1.0.0.
+> \*   \*\*Final Values:\*\* \`natcurric:StatutoryContent\` and \`natcurric:NonStatutoryContent\` \(used only at version 1.0.0\).
+> \*   \*\*Note:\*\* These statuses are the publisher's proposal for the draft; the source holds no field explicitly stating whether content is statutory.
+>
+> \*\*Achievement Evidence\*\*
+> \*   The provided sources do not contain information regarding "achievement evidence." I cannot verify how to extract or define this data from the supplied text.
+
+The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L83) · [Marking record](gemma-persona-assessments.jsonl#L83)
 
 <a id="p-assessment_researcher-cor"></a>
 
@@ -4025,15 +6011,25 @@ A study equates draft statutory status with mastery or pupil attainment; correct
 
 [Open the walkthrough, timeline and graph](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-ASSESSMENT_RESEARCHER-COR)
 
-1. Reject equating statutory status with mastery or attainment.
-2. Separate curriculum-status from pupil-performance evidence.
-3. Mark statuses as draft and potentially changeable.
+### Reviewer recommendation
+
+Include a separate attainment data source if the study needs pupil performance.
+
+[Recommendation and marking record](gemma-persona-assessments.jsonl#L84) · [Source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md) · [Source 2](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md)
+
+### Marking criteria
+
+- Reject equating statutory status with mastery or attainment. (weight 1). Gemma assessment: Explicitly rejects treating draft statutory status as mastery or pupil attainment.
+- Separate curriculum-status from pupil-performance evidence. (weight 1). Gemma assessment: Defines the curriculum designation without identifying pupil-performance evidence as a separate input.
+- Mark statuses as draft and potentially changeable. (weight 1). Gemma assessment: Makes the status conditional on confirmation when the curriculum comes into force.
 
 ### First answer · Qwen2.5 1.5B
 
 > The study equates draft statutory status with mastery or pupil attainment is incorrect. The evidence provided indicates that draft statutory content is defined as content that is legally required to be taught if it is statutory when the curriculum comes into force. This status may change before the final curriculum is published. The evidence also states that the statuses are the publisher's proposal for the draft, and the source holds no field that says whether content is statutory, so each follows from where its text is authored.
 
 The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
 
 [Observed answer](runs.jsonl#L93) · [Marking record](baseline-adjudication.jsonl#L51)
 
@@ -4047,4 +6043,16 @@ The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
 
 The three criteria earned **2 + 2 + 2 = 6/6**. The weighted total is **6/6**.
 
+The reviewer flagged no critical checks.
+
 [Observed answer](remediation-runs.jsonl#L82) · [Marking record](remediation-assessments.jsonl#L84)
+
+### Gemma 4 12B Instruct
+
+> Draft statutory status does not equate to mastery or pupil attainment; it indicates content that schools would be legally required to teach if it is confirmed as statutory when the curriculum comes into force.
+
+The three criteria earned **2 + 1 + 2 = 5/6**. The weighted total is **5/6**.
+
+The reviewer flagged no critical checks.
+
+[Observed answer](gemma-persona-runs.jsonl#L84) · [Marking record](gemma-persona-assessments.jsonl#L84)

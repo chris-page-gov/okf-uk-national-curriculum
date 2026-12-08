@@ -17,6 +17,7 @@ check:
 	$(RUN) python scripts/check_mcp.py
 	$(RUN) python scripts/grounded_client.py
 	$(RUN) python scripts/check_evaluation.py
+	$(RUN) python scripts/check_gemma_personas.py
 	$(RUN) python scripts/case_comparisons.py --check
 	$(RUN) python scripts/walkthroughs.py --check
 	$(RUN) python scripts/release_checks.py

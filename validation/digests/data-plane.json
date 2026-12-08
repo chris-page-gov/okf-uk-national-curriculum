@@ -5,6 +5,7 @@
   "data/ai-comparison.yamlld": "8a54ba7f4ed5dcb98b03a5cd253ca2ab3af5a75b6789a073e6f9b1d0e8685c93",
   "data/coverage.json": "f0ca5da078ba0c2694a54b36a97b6dcda3df0b647ebb11550fa53de72796fdeb",
   "data/manifest.json": "93fb2d4e53ef3fe541a3695b89e51ceeb3055d780734af3f4654b9e5584fdb04",
+  "data/walkthrough-comparisons.json": "4b6fc49e7521fa9a0c1a720f57be8c035e8dd4af43252ecee3534ee21ef15cd9",
   "data/walkthrough-edges.json.gz": "db1ca32eb2c1c60f81779352c97d234f2cd678893845b9258b1f2c88af578e64",
   "data/walkthroughs.json": "3beff0474a89eb4554aa6b27c801c4bb451e989a24951a6cd3da71cfc40ecb19",
   "evaluation/ai-comparison/cases.json": "b8edd72d93a2fa55a5d50055325cbf35b4934647a8deb61090db229379b5d643",
@@ -22,6 +23,8 @@
   "evaluation/cases.json": "c1d6e379c5f49bc53ed68119bb0f2b92b0449ad7a227b10b9f73d43d0a58f229",
   "evaluation/follow-up-assessments.jsonl": "606e5f73dce161457ab1d7397bae7d46de58736b7ef5d581ff9b0af24c4492d9",
   "evaluation/follow-up-runs.jsonl": "9aa3960c453600e09bbc1dca4725a86d7b1f7d0e4a7f5159bbe32bc58fcf9f95",
+  "evaluation/gemma-persona-assessments.jsonl": "1543cb72db8606fd3ccbdf095dc7ea77b125f3a6d4e994ccccc67a5b1d114e68",
+  "evaluation/gemma-persona-runs.jsonl": "51ad0b4028e6e9e411567f45207d91ef4a501cb8172b504a088fc84be95389be",
   "evaluation/grades.jsonl": "3519f17a6303a8211f66cd9c9b9ee07837ac94133b8a322559b1fa661fec7f57",
   "evaluation/persona-cases.json": "866debd113e888e78e543f7a11250fa3a6e715b22c3de272f7a1234e6440ab13",
   "evaluation/remediation-assessments.jsonl": "ab6ec5bea0925cb48d2f9c804c386e4030e344903cfb8e09976e650e995c9216",
@@ -128,8 +131,9 @@
   "source/editorial/walkthroughs.json": "993800eed9c3ad369a487087fe72aa7523fe497ac515408202d42e2d54cd62df",
   "source/editorial/worked-answers.json": "f3777e3242f723891978e77d3625407eb4443412d822b14f48fa4c0d6bf48c30",
   "source/inventory.json": "388411271d8662d7f46949258e952cbf7bc43df112a9855a359831c93c254520",
-  "validation/evaluation-trials.json": "c0d2210f918c652544494bedd2394e64567a20e0b504a59476166c37753e9854",
+  "validation/evaluation-trials.json": "b72b370ded0f019c81713bc424e9e9fd717944cef9e3d1243cf42aea83d0619b",
   "validation/explorer-files.json": "359ba4773c3bd53e74b66c66a96c3785d43e31a01e06551b25aaa161d22dba5b",
+  "validation/gemma-personas.json": "ffa01b4fc2feb782311623ddad68fd3332253024f74850805acc595a66433e85",
   "validation/grounded-client.json": "729659b9524f1f4c9869896fd9b185e6c3e57159247c0f7a55f0cc259433b49d",
   "validation/mcp-answer-retest.json": "ba949b3c3dc8a0753a8f40cf986565d42a667c4bb9c57b82d6062bd7923ac764"
 }
