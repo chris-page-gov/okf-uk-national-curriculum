@@ -1,0 +1,67 @@
+// Verify the catalogue, the Reader selector and the public browser launch from the directory.
+const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
+const fs = require('node:fs');
+const {chromium, expect} = require('@playwright/test');
+const producer = 'https://chris-page-gov.github.io/okf-uk-national-curriculum/';
+const explorer = 'https://chris-page-gov.github.io/okf-explorer/';
+async function read(context,url) {
+  const response = await context.request.get(url);
+  assert.equal(response.status(),200,url);
+  return response.body();
+}
+async function run() {
+  const browser = await chromium.launch({channel:'chrome'});
+  try {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    const descriptor = producer + 'okf-explorer.json';
+    const digest = createHash('sha256').update(await read(context,descriptor)).digest('hex');
+    const api = 'https://api.github.com/repos/chris-page-gov/okf-explorer';
+    const revision = process.env.EXPLORER_REVISION || JSON.parse(await read(context,api + '/commits/main')).sha;
+    assert.match(revision,/^[0-9a-f]{40}$/);
+    const deployments = JSON.parse(await read(context,api + '/deployments?environment=github-pages&per_page=20'));
+    const deployment = deployments.find(d => d.sha === revision);
+    assert(deployment,'No Explorer Pages deployment for ' + revision);
+    assert.equal(JSON.parse(await read(context,deployment.statuses_url))[0].state,'success');
+    const raw = 'https://raw.githubusercontent.com/chris-page-gov/okf-explorer/' + revision + '/';
+    async function published(name) {
+      const [live, committed] = await Promise.all([read(context,explorer + name),read(context,raw + name)]);
+      assert(live.equals(committed),'Explorer Pages differs from the deployed revision: ' + name);
+      return JSON.parse(live);
+    }
+    const registry = await published('okf-registry.json');
+    const admitted = registry.bundles.filter(b => b.url === descriptor);
+    assert.equal(admitted.length,1);
+    assert.equal(admitted[0].semantic_url, producer + 'okf-bundle.yamlld');
+    const semantic = await published('okf-registry.jsonld');
+    assert.equal(semantic['@graph'].flatMap(node => node.bundles || []).filter(bundle =>
+      bundle['@id'] === admitted[0].id && bundle.descriptor.includes(descriptor)).length, 1);
+    const directory = await published('okf-public-access.json');
+    const entry = directory.bundles.find(b => b.descriptor === descriptor);
+    assert.equal(entry.descriptor_sha256,digest);
+    assert.equal(entry.raw_descriptor_sha256,createHash('sha256').update(await read(context,entry.equivalent_raw_descriptor)).digest('hex'));
+    await read(context,entry.semantic_descriptor);
+    await page.goto(explorer+'docs/onboarding/examples.html');
+    const heading = page.getByRole('heading',{name:'Draft national curriculum for England',exact:true});
+    await expect(heading).toBeVisible();
+    const launch = heading.locator('xpath=following::a[normalize-space()="Open in Explorer"][1]');
+    assert.equal(new URL(await launch.getAttribute('href'),explorer).searchParams.get('bundle'), descriptor);
+    await launch.click();
+    await expect(page.getByText('7,932',{exact:true}).first()).toBeVisible({timeout:40000});
+    await expect(page.getByText('38,918',{exact:true}).first()).toBeVisible();
+    await page.goto(entry.walkthrough + '?case=P-SUBJECT_EDITOR-APP');
+    await expect(page.locator('#guide')).toBeVisible();
+    await expect(page.locator('#links')).toContainText('classify future outcomes');
+    assert.deepEqual(errors,[]);
+    const receipt = {status:'passed',explorer_revision:revision,explorer_pages_deployment:deployment.id,descriptor,sha256:digest,reader_registry:true,
+      semantic_registry:true,public_directory:true,learning_catalogue_launch:true,
+      records:7932,relationships:38918,walkthrough:page.url(),browser:browser.version(),page_errors:errors};
+    const output=JSON.stringify(receipt,null,2)+'\n';
+    if(process.argv[2]) fs.writeFileSync(process.argv[2],output);
+    process.stdout.write(output);
+  } finally { await browser.close(); }
+}
+run().catch(error=>{console.error(error);process.exitCode=1;});

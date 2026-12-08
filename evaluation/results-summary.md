@@ -1,6 +1,26 @@
 # Trial results
 
-The local Qwen client returned an answer for **all 84 constituent tasks** across 28 roles. Each role has a discovery, application and correction question. An author-side review scored 21 selected answers. Together those answers earned 56 of 126 unweighted points, and nine had at least one critical failure. The selection was purposive. Human trials and independent marking remain open. [Application and correction cases](extension-summary.md) · [Replayed prompts, source hashes and marks](../validation/evaluation-trials.json)
+Two local models answered the same 84 constituent questions across 28 roles. Each role has a discovery, application and correction question. Codex marked the observed answers against the individual case rubrics. Human participants and independent graders have yet to assess the collection. [Evidence and replay checks](../validation/evaluation-trials.json) · [Marked answers by question](case-comparisons.md)
+
+| Trial | Answers | Unweighted points | Answers with a critical flag | Answers meeting all three criteria and clearing the flags |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen2.5 1.5B | 84 | 234/504 | 28 | 5 |
+| Qwen3 4B | 84 | 336/504 | 11 | 13 |
+| Qwen3 with the 22 follow-up answers substituted | 84 | 343/504 | 15 | 15 |
+
+## Full second-model review and revision
+
+The first 21 Qwen2.5 answers retained their earlier author-side marks of 56/126. The remaining 63 earned 178/378. Qwen3 then received the earlier answer, the question and its pinned source excerpt. Its instructions asked it to revise the answer. The change of model, client and instructions means the score difference cannot be attributed to any one of them. The model ran locally over HTTP through llama.cpp. The model was Qwen/Qwen3-4B-GGUF, Q4_K_M, Apache-2.0, SHA-256 `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5`. [Observed answers and model identity](remediation-runs.jsonl) · [Individual judgements](remediation-assessments.jsonl)
+
+Across the 252 criteria, 65 previously incomplete criteria reached full marks and seven previously complete criteria lost marks. After the first Qwen3 pass, 110 individual criteria fell short of full marks. Two previously clear answers acquired an issue. The totals in the table add the three 0–2 marks per answer. Each case also has a weighted score and separate critical checks.
+
+The follow-up covered all 11 flagged Qwen3 answers and 11 further cases selected for recurring evidence gaps. The model saw its previous answer, the task and the same pinned excerpt. The rubric and worked answer were withheld. These 22 replies earned 77/132, up from 70/132 on the same cases. Two cleared all criteria and flags. The other 20 retained an issue. In the final joined set, 69 of 84 answers had an unmet criterion or a critical flag. [Follow-up answers](follow-up-runs.jsonl) · [Follow-up judgements](follow-up-assessments.jsonl)
+
+The final 15 flagged answers had 18 flag instances. Five responses gained a flag during follow-up and one previously flagged response cleared its flags. One assessment-product answer still advised removing “draft” from statutory badges. A developer answer treated an empty inverse query as proof that content was absent. A safeguarding answer used curriculum content to justify an individual intervention. The comparisons show the source, the exact responses and the marks for each question. [Case comparisons](case-comparisons.md)
+
+## Source-linked answers for known questions
+
+In a separate open-book trial, Qwen3 selected a catalogue entry for each of the 90 walkthrough questions. It selected 89 identifiers correctly. It misspelt the identifier for the data steward’s correction task. The client recovered the unique entry matching the full question and constituent, then read the source-linked editorial answer over stdio MCP. All 90 displayed answers matched the authored text and cited evidence. This measures selection and faithful delivery. The free-form trial scores above measure a different task. [Model selections, delivered answers and citations](../validation/grounded-client.json)
 
 ## Completed local client batch
 

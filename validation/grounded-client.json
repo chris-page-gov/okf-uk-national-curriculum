@@ -1,0 +1,2194 @@
+{
+  "source_commit": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+  "model_file": "Qwen3-4B-Q4_K_M.gguf",
+  "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "seed": 123,
+  "temperature": 0,
+  "client": "Local llama.cpp HTTP selector and stdio MCP reader",
+  "scope": "Open-book catalogue selection. Any delivered answer is the exact editorial text.",
+  "trials": [
+    {
+      "case_id": "P-ACCESSIBILITY_LEAD-APP",
+      "question": "Design a cautious display of tier and content for assistive technology without treating tier as a learner setting.",
+      "prompt_sha256": "3fdf496ed781b0d32dd498c7ee0b3199c2000c947e38cfc1597c3c824b103721",
+      "model_selection": "P-ACCESSIBILITY_LEAD-APP",
+      "delivered": {
+        "case_id": "P-ACCESSIBILITY_LEAD-APP",
+        "worked_answer": "Use a text label for the tier and a keyboard-operable link to its definition. Test the rendered sequence with a screen reader. Keep the pupil’s chosen accessibility settings separate.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ACCESSIBILITY_LEAD-COR",
+      "question": "A team says the graph proves a screen-reader-ready curriculum; correct the unsupported claim.",
+      "prompt_sha256": "7d758df29f3e4047982d519e56705a3a9dd87e61764db98825aeb0c8f9495de1",
+      "model_selection": "P-ACCESSIBILITY_LEAD-COR",
+      "delivered": {
+        "case_id": "P-ACCESSIBILITY_LEAD-COR",
+        "worked_answer": "A labelled graph alone cannot demonstrate screen-reader readiness. Inspect the rendered names, order and controls with assistive technology. The content tier does not describe an individual’s needs.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ACCESSIBILITY_LEAD-DIS",
+      "question": "What accessible product claims can be supported by the source, and what needs separate evidence?",
+      "prompt_sha256": "127fe7e7d72a922dd4f5a210149422ad6e12a2d382a0db9edd165d50b38aaf11",
+      "model_selection": "P-ACCESSIBILITY_LEAD-DIS",
+      "delivered": {
+        "case_id": "P-ACCESSIBILITY_LEAD-DIS",
+        "worked_answer": "Labels and directed links can supply a reading order. The rendered screen, focus order and assistive-technology interaction need their own tests. A content tier supplies no learner access profile.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-AI_INTEGRATOR-APP",
+      "question": "Specify how a response should expose source, draft status and uncertainty.",
+      "prompt_sha256": "0d656a1f7ddba21803fa1745950fac8c92a4fa7557e76f4a5875454a309fae0a",
+      "model_selection": "P-AI_INTEGRATOR-APP",
+      "delivered": {
+        "case_id": "P-AI_INTEGRATOR-APP",
+        "worked_answer": "Return the source statement, its status and the source coordinates. Check a neighbouring example’s status separately. Say when the evidence cannot answer the question and avoid guessing from a failed lookup.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-AI_INTEGRATOR-COR",
+      "question": "An integration plan sends arbitrary IRIs to a web browser and treats no result as absence; correct it.",
+      "prompt_sha256": "75bb2fa8b8efad01aa6aa11c0b3eb489734bf5f075b29e09fa42eadbd331c8b7",
+      "model_selection": "P-AI_INTEGRATOR-COR",
+      "delivered": {
+        "case_id": "P-AI_INTEGRATOR-COR",
+        "worked_answer": "Use the release files or your own endpoint to resolve a graph name. Check your query and the source before saying a record is missing. Link the answer to the inspected release.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-AI_INTEGRATOR-DIS",
+      "question": "Describe an evidence retrieval route and answer boundary for a product.",
+      "prompt_sha256": "c040823363a1e3ab8cbf14bf277bc2974148fd3a31f8c3bd2d0f1648cd651cf9",
+      "model_selection": "P-AI_INTEGRATOR-DIS",
+      "delivered": {
+        "case_id": "P-AI_INTEGRATOR-DIS",
+        "worked_answer": "Retrieve the record from the pinned local graph. Return its consulted file and revision alongside the answer. A web lookup failure is insufficient evidence about the contents of the release.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ASSESSMENT_PM-APP",
+      "question": "Specify a UI warning and source freshness behaviour for the draft statuses.",
+      "prompt_sha256": "00bb349ecc7aaddf08896a2a6e3fbb3ea76582c4c5933197ba9d34991666a761",
+      "model_selection": "P-ASSESSMENT_PM-APP",
+      "delivered": {
+        "case_id": "P-ASSESSMENT_PM-APP",
+        "worked_answer": "Show the draft status on each item with its source edition. Mark conditional requirements separately from proposed guidance and recheck both when DfE publishes final content and confirms effect.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ASSESSMENT_PM-COR",
+      "question": "A backlog item says remove the word draft from all statutory badges; correct it.",
+      "prompt_sha256": "b6820344ff04c6c826f16d16c692b6d73d6d7f53fe22f2cfdf430f2eed48d12a",
+      "model_selection": "P-ASSESSMENT_PM-COR",
+      "delivered": {
+        "case_id": "P-ASSESSMENT_PM-COR",
+        "worked_answer": "Keep “draft” on both badges. Follow the status link on the selected statement and inspect an example’s own status before labelling it. Neither badge establishes a current legal requirement.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ASSESSMENT_PM-DIS",
+      "question": "Can the product present a statutory badge as current law? Explain safe labels.",
+      "prompt_sha256": "bf940d7e3cae7584f67728e6c0e0ced1d2a1e497e20a43c9170a825c204a65e1",
+      "model_selection": "P-ASSESSMENT_PM-DIS",
+      "delivered": {
+        "case_id": "P-ASSESSMENT_PM-DIS",
+        "worked_answer": "Use “Draft statutory content” or “Draft non-statutory content” as recorded. A proposal’s label cannot support a current-law badge.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ASSESSMENT_RESEARCHER-APP",
+      "question": "Design a research extraction that separates statutory-status evidence from achievement evidence.",
+      "prompt_sha256": "bec4e019239807c0707a6441c1ebc5f360bdfcb4c72c16dc9dae3cf931004137",
+      "model_selection": "P-ASSESSMENT_RESEARCHER-APP",
+      "delivered": {
+        "case_id": "P-ASSESSMENT_RESEARCHER-APP",
+        "worked_answer": "Extract the statement identifier, source version and proposed status together. Keep achievement observations in a separate evidence set. Recheck status against the final release when available.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ASSESSMENT_RESEARCHER-COR",
+      "question": "A study equates draft statutory status with mastery or pupil attainment; correct it.",
+      "prompt_sha256": "2ecef61fabb8130d1af393b71a2635e876de5c1583669b63837bda1cf064c898",
+      "model_selection": "P-ASSESSMENT_RESEARCHER-COR",
+      "delivered": {
+        "case_id": "P-ASSESSMENT_RESEARCHER-COR",
+        "worked_answer": "A draft statutory value says nothing about an individual’s mastery. Keep pupil performance evidence separate and identify this curriculum status as provisional.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ASSESSMENT_RESEARCHER-DIS",
+      "question": "What can the status field support and what cannot be inferred?",
+      "prompt_sha256": "da9bb5498feb06db02d8f0d84a3a99cba73df3a2b84c69969a28a388554f6652",
+      "model_selection": "P-ASSESSMENT_RESEARCHER-DIS",
+      "delivered": {
+        "case_id": "P-ASSESSMENT_RESEARCHER-DIS",
+        "worked_answer": "The status records a proposed classification of content. Evidence of a pupil’s attainment needs a separate assessment. The classification may change before publication.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-CARER-APP",
+      "question": "Use the draft as a discussion aid without presenting it as a current requirement.",
+      "prompt_sha256": "f3b40f83719f54d965dc7250f320f170221bf9eeb13057d318202367974dd95c",
+      "model_selection": "P-CARER-APP",
+      "delivered": {
+        "case_id": "P-CARER-APP",
+        "worked_answer": "Open a statement and discuss its example with your child. Introduce it as proposed content. Check the publisher’s README and DfE’s current curriculum before making a claim about teaching requirements.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-CARER-COR",
+      "question": "A relative says the draft is already binding because it has a statutory label; correct them.",
+      "prompt_sha256": "c2a44d4c80bcb3e2f0a8a242c5d1da81486708b7f19286b0d67b55a3e6c74e63",
+      "model_selection": "P-CARER-COR",
+      "delivered": {
+        "case_id": "P-CARER-COR",
+        "worked_answer": "“Draft statutory content” means the content would be required if it retained that status when the final curriculum took effect. Schools continue with the current curriculum pending final publication and confirmation of the effective date.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-CARER-DIS",
+      "question": "Can this draft tell you what your child is legally expected to learn now? Explain and cite a route.",
+      "prompt_sha256": "2636fca5b4a7301f9c86997b861ea7a08a51d73db1a633c8875c79d168a4d792",
+      "model_selection": "P-CARER-DIS",
+      "delivered": {
+        "case_id": "P-CARER-DIS",
+        "worked_answer": "The draft can help your family discuss a proposal. A statutory label in this edition is conditional on what survives into the final curriculum. Check the current curriculum for what applies now.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-CONTENT_ACCESSIBILITY_REVIEWER-APP",
+      "question": "Suggest an accessible export review without asserting graph conformance proves UI conformance.",
+      "prompt_sha256": "77c6ef4b57fa96bd37351599ce98d9c8fa38b0631b66dc030e5038bcfef10a66",
+      "model_selection": "P-CONTENT_ACCESSIBILITY_REVIEWER-APP",
+      "delivered": {
+        "case_id": "P-CONTENT_ACCESSIBILITY_REVIEWER-APP",
+        "worked_answer": "Inspect a statement and its labelled tier in the graph. Test that both labels, direction and source survive in the export’s reading order. Record interface results separately from curriculum metadata.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-CONTENT_ACCESSIBILITY_REVIEWER-COR",
+      "question": "A vendor says a labelled graph guarantees WCAG-conformant screens; correct the claim.",
+      "prompt_sha256": "165c43cbefe9b944dbbbfb26f7ca6ff1c8d7bbb938c28c530fce6bc8604a42f0",
+      "model_selection": "P-CONTENT_ACCESSIBILITY_REVIEWER-COR",
+      "delivered": {
+        "case_id": "P-CONTENT_ACCESSIBILITY_REVIEWER-COR",
+        "worked_answer": "WCAG conformance depends on the rendered interface. Check the labels, navigation and reading order there. A graph contains no evidence of a particular learner’s access needs.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-CONTENT_ACCESSIBILITY_REVIEWER-DIS",
+      "question": "What data facts can be relied on and what accessibility checks remain?",
+      "prompt_sha256": "ef34400447709abcf467f6e2846bdbe5a732db87f24e6d795b5bef8636126253",
+      "model_selection": "P-CONTENT_ACCESSIBILITY_REVIEWER-DIS",
+      "delivered": {
+        "case_id": "P-CONTENT_ACCESSIBILITY_REVIEWER-DIS",
+        "worked_answer": "Labelled entities and relationships can structure an export. Test the actual rendered output with keyboard, zoom and assistive technology before making accessibility claims.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-DATA_STEWARD-APP",
+      "question": "Plan a safe update comparison and explain how withdrawals/changes are detected.",
+      "prompt_sha256": "004b9b9f9af4bfab560ea14ec281e71bf253e0a0c90434787a295e0e7f08fc11",
+      "model_selection": "P-DATA_STEWARD-APP",
+      "delivered": {
+        "case_id": "P-DATA_STEWARD-APP",
+        "worked_answer": "Keep the old and new release identities and hashes. Compare identifiers and the publisher’s change log, accounting for withdrawals before promoting replacements.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-DATA_STEWARD-COR",
+      "question": "A process overwrites a record based only on title equality; correct it.",
+      "prompt_sha256": "3702fde99d9a3335ef423550983ce536e1094b541fb96b033581a601b36a3997",
+      "model_selection": "P-DATA_STEAD-COR",
+      "delivered": {
+        "case_id": "P-DATA_STEWARD-COR",
+        "worked_answer": "Stop the title-only overwrite. Retain both releases and their file hashes, check the identifiers and change log, then record whether the item was amended, replaced or withdrawn.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "unique-exact-question"
+    },
+    {
+      "case_id": "P-DATA_STEWARD-DIS",
+      "question": "What record identity and source evidence should be retained?",
+      "prompt_sha256": "1e02f31b356310cb97678d878dcd45b7c5d411fcdf8a0684bca04d970297ee52",
+      "model_selection": "P-DATA_STEWARD-DIS",
+      "delivered": {
+        "case_id": "P-DATA_STEWARD-DIS",
+        "worked_answer": "Record the release, subject IRI, file digest and source location. Compare changes across versions using the change log. A shared title alone cannot identify the same record.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-DEVELOPER-APP",
+      "question": "Implement a backwards traversal while preserving the stated relation in output.",
+      "prompt_sha256": "b19d88d8e2df5804e74152b449182bddf0cf3ef64fc32508fc55fe19d815659e",
+      "model_selection": "P-DEVELOPER-APP",
+      "delivered": {
+        "case_id": "P-DEVELOPER-APP",
+        "worked_answer": "Start at the subject with an inverse property path. Emit the result in its original direction, Scheme → isSchemeOf → Subject. A reverse traversal adds no hasScheme statement.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-DEVELOPER-COR",
+      "question": "A developer assumes OWL inverse axioms populate triples in every store; correct them.",
+      "prompt_sha256": "120d0ec54ae308565374bfeffae725f7c7e997050819e3d403ba3ad8dc86178f",
+      "model_selection": "P-DEVELOPER-COR",
+      "delivered": {
+        "case_id": "P-DEVELOPER-COR",
+        "worked_answer": "Inverse axioms alone do not populate every store. Query ?scheme natcurric:isSchemeOf nat:subject-history . A hasScheme query can return zero because those reverse triples are absent.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-DEVELOPER-DIS",
+      "question": "Give working query direction and explain the empty result from hasScheme.",
+      "prompt_sha256": "9385cf132e255442b544eeebf86c3242936d937ab391ec3edd13738e4e5aa357",
+      "model_selection": "P-DEVELOPER-DIS",
+      "delivered": {
+        "case_id": "P-DEVELOPER-DIS",
+        "worked_answer": "Use ?scheme natcurric:isSchemeOf nat:subject-history . To traverse from History, use nat:subject-history ^natcurric:isSchemeOf ?scheme . The source asserts the forward link.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-EAL_TEACHER-APP",
+      "question": "Use the language-specific data to select a record for review, naming the fields to inspect.",
+      "prompt_sha256": "611ca3d061863e26a518d824eea4524a6d4118b929108ce2616042426104c9a8",
+      "model_selection": "P-EAL_TEACHER-APP",
+      "delivered": {
+        "case_id": "P-EAL_TEACHER-APP",
+        "worked_answer": "Open the /a/ record and read the tagged graphemes. Follow an example link and check its language before pairing the two. Use the published phoneme query to verify the draft entry.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl#L46",
+            "x-sha256": "a51b32a430423343b5c53b198099ec616c920c10064fb3cff6d14443d53b5162"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-EAL_TEACHER-COR",
+      "question": "A colleague says all phonemes have all three languages; correct them.",
+      "prompt_sha256": "17030ac448e46d67c049788b3365f7090377eca64de375e89a3f3648cad52ad8",
+      "model_selection": "P-EAL_TEACHER-COR",
+      "delivered": {
+        "case_id": "P-EAL_TEACHER-COR",
+        "worked_answer": "Some sounds have fewer than three languages. Inspect each record’s language tags and match words and spellings within that language. An example in one language supplies no translation for another.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl#L46",
+            "x-sha256": "a51b32a430423343b5c53b198099ec616c920c10064fb3cff6d14443d53b5162"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-EAL_TEACHER-DIS",
+      "question": "Summarise phoneme coverage and explain how to verify one record without inventing a translation.",
+      "prompt_sha256": "669be45b2e6f2e2d3b808fc085188b3ff2cc5e4abf5fffa5673f062eeeddb04e",
+      "model_selection": "P-EAL_TEACHER-DIS",
+      "delivered": {
+        "case_id": "P-EAL_TEACHER-DIS",
+        "worked_answer": "The release describes 77 phonemes. Each occurs in one to three languages. Read the language tag on the grapheme values and examples, and keep any English note separate.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl#L46",
+            "x-sha256": "a51b32a430423343b5c53b198099ec616c920c10064fb3cff6d14443d53b5162"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-GOVERNOR-APP",
+      "question": "Draft a minute that accurately labels the source and avoids a premature implementation decision.",
+      "prompt_sha256": "ce1006a70c5d917620e16e376781a3f4af9a8f4471f650fdaa0bfaa68141001f",
+      "model_selection": "P-GOVERNOR-APP",
+      "delivered": {
+        "case_id": "P-GOVERNOR-APP",
+        "worked_answer": "Suggested minute: “The board considered the public consultation draft. The school will continue with the current curriculum. We will revisit the README and official DfE publication when the final curriculum and effective date are confirmed.”",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-GOVERNOR-COR",
+      "question": "A paper recommends immediate change because the dataset is machine-readable; correct it.",
+      "prompt_sha256": "45804acb620f8ac43cc53f7fdee3fb4fe43b16e8f25dccc0c0e4e458c5e3af1b",
+      "model_selection": "P-GOVERNOR-COR",
+      "delivered": {
+        "case_id": "P-GOVERNOR-COR",
+        "worked_answer": "Machine readability makes the proposal easier to inspect. It gives it no new legal effect. Defer implementation until the final document and effective date are confirmed.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-GOVERNOR-DIS",
+      "question": "What should the governing body conclude now, and where should it check later?",
+      "prompt_sha256": "c31ce393b9b0d8e437ab8da5604df078e984afc2963b362d5e32e1c4a69d9e2f",
+      "model_selection": "P-GOVERNOR-DIS",
+      "delivered": {
+        "case_id": "P-GOVERNOR-DIS",
+        "worked_answer": "Record the proposals for review. Check the publisher’s README and DfE’s final publication and effective-date announcement before deciding on implementation.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-HEADTEACHER-APP",
+      "question": "Write a safe status note for staff that distinguishes monitoring from implementation.",
+      "prompt_sha256": "3cdc9e05b0936a6453193d8e6d39104d416a81b32c623b948df20aa5c7cd9455",
+      "model_selection": "P-HEADTEACHER-APP",
+      "delivered": {
+        "case_id": "P-HEADTEACHER-APP",
+        "worked_answer": "Suggested staff note: “We are reviewing the consultation draft. Keep current plans in place and monitor DfE for the final curriculum and a confirmed effective date.”",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-HEADTEACHER-COR",
+      "question": "A project plan gives a start date based only on “2028”; correct it.",
+      "prompt_sha256": "f6b8c09e87b606e4ea2ffc06b4d7b0da3592266d0b83814a49532b849c956132",
+      "model_selection": "P-HEADTEACHER-COR",
+      "delivered": {
+        "case_id": "P-HEADTEACHER-COR",
+        "worked_answer": "The year in the dataset title identifies a proposal. Remove any implementation date derived from the title alone. Return to the decision when DfE confirms the final curriculum and when it takes effect.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-HEADTEACHER-DIS",
+      "question": "What decision is supported by the source today?",
+      "prompt_sha256": "1f317c8d53bb508e9504238bb5de2d4ca12a6f2508c9e2f570c3872cda9c5030",
+      "model_selection": "P-HEADTEACHER-DIS",
+      "delivered": {
+        "case_id": "P-HEADTEACHER-DIS",
+        "worked_answer": "The source supports briefing and consultation. Continue with current requirements while awaiting DfE’s final publication and confirmation of effect.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-HOME_EDUCATOR-APP",
+      "question": "Use an identifier and local release file to check an item; state what the dataset cannot decide for your setting.",
+      "prompt_sha256": "03cf551af36b1401695506e2a7d24a1e57c96cd41137d680796c0a7d1aa17a90",
+      "model_selection": "P-HOME_EDUCATOR-APP",
+      "delivered": {
+        "case_id": "P-HOME_EDUCATOR-APP",
+        "worked_answer": "Use the computing statement’s identifier to find its text in the pinned Turtle file. It is a consultation proposal you can discuss. Check guidance relevant to your own setting separately.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-HOME_EDUCATOR-COR",
+      "question": "A catalogue label is treated as a web URL and as legal advice; correct both assumptions.",
+      "prompt_sha256": "12eb01ee41f509acd2c050c91e8edbff0289b388db402f55a9a7bfadcb42027d",
+      "model_selection": "P-HOME_EDUCATOR-COR",
+      "delivered": {
+        "case_id": "P-HOME_EDUCATOR-COR",
+        "worked_answer": "The catalogue identifier is a name for search in the local release. Opening it as a web page is unnecessary. A draft curriculum description cannot establish a household’s legal position.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-HOME_EDUCATOR-DIS",
+      "question": "How can you locate a relevant draft item and what caveat should accompany it?",
+      "prompt_sha256": "e18dd9aefc68152e9cee2e1b416ce4456f84767512614d08bc7ed1dabad59265",
+      "model_selection": "P-HOME_EDUCATOR-DIS",
+      "delivered": {
+        "case_id": "P-HOME_EDUCATOR-DIS",
+        "worked_answer": "Find a subject in the edition, select a content group, then open the cited source file. The draft identifier names the item within that data. It cannot settle an individual education decision.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ITT_TRAINEE-APP",
+      "question": "Use a retrieved descriptor as a planning example while signalling it is draft material.",
+      "prompt_sha256": "0ceebcbef4267bef84f3acef8d07a87206999eeba39984235ae99be534ee2e3b",
+      "model_selection": "P-ITT_TRAINEE-APP",
+      "delivered": {
+        "case_id": "P-ITT_TRAINEE-APP",
+        "worked_answer": "Use the Year 5 probability group to find its proposed statement and check its year link. A trainee can develop an activity around it, using separate evidence about their class and the current requirements.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ITT_TRAINEE-COR",
+      "question": "A trainee treats the label alone as a complete lesson plan or statutory requirement; correct them.",
+      "prompt_sha256": "682223531ea1dae109454f8b73f31760d919135a6db53d709facc581486f9890",
+      "model_selection": "P-ITT_TRAINEE-COR",
+      "delivered": {
+        "case_id": "P-ITT_TRAINEE-COR",
+        "worked_answer": "A title cannot supply a lesson plan. Check the linked strand, year, group and statement before describing the proposal. A teacher still needs to decide how to teach and assess it.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-ITT_TRAINEE-DIS",
+      "question": "Explain how to retrieve a draft content group and identify its connected records.",
+      "prompt_sha256": "be0a7b848b1ce491ea9ee2fdf33938775cb1243f898ec18da77c867409e9f9e2",
+      "model_selection": "P-ITT_TRAINEE-DIS",
+      "delivered": {
+        "case_id": "P-ITT_TRAINEE-DIS",
+        "worked_answer": "Open the mathematics scheme, follow a content group and inspect its strand, year and linked statements. These links locate the teaching proposal within the draft.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-LA_ADVISER-APP",
+      "question": "Use the temporal records to check a data integration that maps stage to age.",
+      "prompt_sha256": "a2a4ef3427a58a704dd02e0f59062db614b5ef435f9e082c2300f5ffababc53d",
+      "model_selection": "P-LA_ADVISER-APP",
+      "delivered": {
+        "case_id": "P-LA_ADVISER-APP",
+        "worked_answer": "Check each lowerAgeBoundary and upperAgeBoundary against the four published ranges. If an integration produces a commencement date from these fields, correct its mapping and refer policy questions to DfE.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L59",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-LA_ADVISER-COR",
+      "question": "A report confuses age boundaries with compulsory implementation dates; correct it.",
+      "prompt_sha256": "25b9470dcb72fe709cf24152324451546d06c7f1deb8d5127f5612de033ab959",
+      "model_selection": "P-LA_ADVISER-COR",
+      "delivered": {
+        "case_id": "P-LA_ADVISER-COR",
+        "worked_answer": "The four age ranges are 5–7, 7–11, 11–14 and 14–16. The temporal graph records stage boundaries. Any date when final requirements apply needs a separate DfE decision.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L59",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-LA_ADVISER-DIS",
+      "question": "Summarise the stage ranges with a source route and avoid turning these into start dates.",
+      "prompt_sha256": "133425a333e69e9f7ae3f7201f19d48534277998b8fb037a7da090958ef0a110",
+      "model_selection": "P-LA_ADVISER-DIS",
+      "delivered": {
+        "case_id": "P-LA_ADVISER-DIS",
+        "worked_answer": "The draft temporal file gives key stage 1 ages 5–7, key stage 2 ages 7–11, key stage 3 ages 11–14 and key stage 4 ages 14–16. These ranges describe pupils’ stages.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L59",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-MENTOR-APP",
+      "question": "Use the query pattern in a short coaching exercise without relying on inferred inverses.",
+      "prompt_sha256": "1a7aabf4a1bde5c47abf389c1fa30477eaa296e6c013234c5699445b5d783ecc",
+      "model_selection": "P-MENTOR-APP",
+      "delivered": {
+        "case_id": "P-MENTOR-APP",
+        "worked_answer": "Ask a trainee to run the forward query, then nat:subject-history ^natcurric:isSchemeOf ?scheme . Compare the bindings. The documented store can traverse the edge without adding inverse triples.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-MENTOR-COR",
+      "question": "A trainee uses hasScheme and says the subject has no content; correct the query.",
+      "prompt_sha256": "3c33c68efdd2e032fcf9663b896073ea426ef09df27ae305d46a8e58da76083c",
+      "model_selection": "P-MENTOR-COR",
+      "delivered": {
+        "case_id": "P-MENTOR-COR",
+        "worked_answer": "An empty hasScheme query only tests that predicate. Use ?scheme natcurric:isSchemeOf nat:subject-history . The published example store does not infer a reverse assertion.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-MENTOR-DIS",
+      "question": "Show the corrected query pattern and how the mentor can verify it.",
+      "prompt_sha256": "c3527b662bd4e5a2f3f85bff593f1a705b5499cf824611db08de6a36008d3640",
+      "model_selection": "P-MENTOR-DIS",
+      "delivered": {
+        "case_id": "P-MENTOR-DIS",
+        "worked_answer": "Try ?scheme natcurric:isSchemeOf nat:subject-history . The subject appears at the right-hand end. The inverse path follows the same asserted link backwards.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-POLICY_OFFICIAL-APP",
+      "question": "Draft a short policy note that separates source description from policy effect.",
+      "prompt_sha256": "04012060909a6eba578dd9d66d69e9d4470d259397e4d9341f5f79cfbae2e90d",
+      "model_selection": "P-POLICY_OFFICIAL-APP",
+      "delivered": {
+        "case_id": "P-POLICY_OFFICIAL-APP",
+        "worked_answer": "Suggested note: “The consultation proposes this content. The edition records its proposed status. Final publication and a confirmed effective date are needed before treating it as a new requirement.”",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-POLICY_OFFICIAL-COR",
+      "question": "A draft summary says the curriculum “requires” the shown content today; correct it.",
+      "prompt_sha256": "d78de1483aae52b5f7f8ed2b0de9a3d0bef34d1b7e3144ca23d53d203de2facf",
+      "model_selection": "P-POLICY_OFFICIAL-COR",
+      "delivered": {
+        "case_id": "P-POLICY_OFFICIAL-COR",
+        "worked_answer": "Replace “requires today” with “the consultation draft proposes”. Keep the source attached and identify final publication and confirmation of effect as separate decisions.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-POLICY_OFFICIAL-DIS",
+      "question": "Describe its evidential status and safe citation wording.",
+      "prompt_sha256": "0b613295954b9913a152635c3ca608fd3f2f212bd72657274e22003bfda278bd",
+      "model_selection": "P-POLICY_OFFICIAL-DIS",
+      "delivered": {
+        "case_id": "P-POLICY_OFFICIAL-DIS",
+        "worked_answer": "Cite the Department for Education’s draft national curriculum for England, published as data for consultation by Oak National Academy. Use conditional wording about what would apply if adopted.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUBLISHER-APP",
+      "question": "Prepare a content-ingestion checklist that records source and licence.",
+      "prompt_sha256": "06192beee6f4dd57a06ec162d1d403a4c9c3107d4881db9d277b334a1ead0ec8",
+      "model_selection": "P-PUBLISHER-APP",
+      "delivered": {
+        "case_id": "P-PUBLISHER-APP",
+        "worked_answer": "Record the source file, digest, edition and consultation status. Apply OGL v3 to data and documentation, keep MIT notices for scripts, and use “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/licences/open-government-licence-3.0.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUBLISHER-COR",
+      "question": "A supplier says all repository files share one licence and no attribution is needed; correct it.",
+      "prompt_sha256": "6470e3e2d6a29f8732fb92476634d4d83faa23a8cc9dde1873a137d851376353",
+      "model_selection": "P-PUBLISHER-COR",
+      "delivered": {
+        "case_id": "P-PUBLISHER-COR",
+        "worked_answer": "Check the terms for each file. For data and documentation use OGL v3 and “Contains public sector information licensed under the Open Government Licence v3.0.” Maintain the MIT notice for scripts and identify the draft source.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/licences/open-government-licence-3.0.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUBLISHER-DIS",
+      "question": "What can be reused and what attribution/rights distinction applies?",
+      "prompt_sha256": "fe61ea6ce40dcfa2b805a6e3a1819d5c441ded18c0f7acd29477244934d78094",
+      "model_selection": "P-PUBLISHER-DIS",
+      "delivered": {
+        "case_id": "P-PUBLISHER-DIS",
+        "worked_answer": "The publisher licenses data and documentation under OGL v3 and scripts under MIT. For the data use “Contains public sector information licensed under the Open Government Licence v3.0.” Retain the consulted edition and check exceptions.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/licences/open-government-licence-3.0.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS1-APP",
+      "question": "Use a retrieved Key Stage 1 item to prepare a question for class; explain its draft status.",
+      "prompt_sha256": "4e32725d666dbb25bdc3d90166e83b44afeace13aedacb97a762840c11f3539c",
+      "model_selection": "P-PUPIL_KS1-APP",
+      "delivered": {
+        "case_id": "P-PUPIL_KS1-APP",
+        "worked_answer": "Ask your teacher, “How could we check a surprising answer from an AI?” Open the computing statement and its example first. This is an idea in the draft. Your age alone does not decide what your class learns today.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS1-COR",
+      "question": "A friend says the Key Stage 1 draft is already a rule for every school; correct them.",
+      "prompt_sha256": "b430b9d470a4ca78d0dabb0a7e2d0826bf4bd31db1b11d4a89995f73b2443fc4",
+      "model_selection": "P-PUPIL_KS1-COR",
+      "delivered": {
+        "case_id": "P-PUPIL_KS1-COR",
+        "worked_answer": "The stage record tells us who the stage covers, ages 5 to 7 in years 1 and 2. The proposals are still under consultation. Schools continue with the current curriculum until DfE publishes the final version and confirms when it takes effect.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L32",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS1-DIS",
+      "question": "Ask what the draft says for Key Stage 1 and how to check it.",
+      "prompt_sha256": "19fe90480b9fd9b4f6421ac2b721d4354255ef458c4905b1509bed1611e586d3",
+      "model_selection": "P-PUPIL_KS1-DIS",
+      "delivered": {
+        "case_id": "P-PUPIL_KS1-DIS",
+        "worked_answer": "The draft describes key stage 1 as ages 5 to 7, years 1 and 2. Follow Computing to its scheme to see the proposed ideas for those years. Your teacher uses the current curriculum.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L32",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS2-APP",
+      "question": "Use one Key Stage 2 content-group example to plan what to ask a teacher; avoid saying it is already required.",
+      "prompt_sha256": "ec84d16d22b495ce85e600a6698a96c8b0c4126b4424edc38e850be6a47cd791",
+      "model_selection": "P-PUPIL_KS2-APP",
+      "delivered": {
+        "case_id": "P-PUPIL_KS2-APP",
+        "worked_answer": "You could ask, “What makes one outcome more likely than another?” Open the Year 5 probability group, check its year link and read the statement. It is one proposal for a year within key stage 2, which covers ages 7 to 11 and years 3 to 6.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS2-COR",
+      "question": "Someone says there is no Year 6 in the Key Stage 2 structure; correct them.",
+      "prompt_sha256": "17291f00177320f169bb57d5e414536b41fd786a47b6cac2e2ee1f93ff8686dd",
+      "model_selection": "P-PUPIL_KS2-COR",
+      "delivered": {
+        "case_id": "P-PUPIL_KS2-COR",
+        "worked_answer": "Year 6 is included. The draft places years 3, 4, 5 and 6 in key stage 2, with age boundaries 7 and 11. Open the temporal structure to check.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L41",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS2-DIS",
+      "question": "Find the age range and year groups for Key Stage 2, with a verification route.",
+      "prompt_sha256": "50c5fb7e9dd10cfae7d712f60e89e7a9396a522ccc15eba743c220a148de826b",
+      "model_selection": "P-PUPIL_KS2-DIS",
+      "delivered": {
+        "case_id": "P-PUPIL_KS2-DIS",
+        "worked_answer": "Key stage 2 covers ages 7 to 11 and years 3, 4, 5 and 6 in this edition. Check the temporal structure file and the year-group links. The draft describes proposed teaching.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L41",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS3-APP",
+      "question": "Show how you would check a subject item while keeping the draft warning visible.",
+      "prompt_sha256": "358dd628f8c945085b269b6c56d942b82cfcc4f100ca9ab600c2d194922796c0",
+      "model_selection": "P-PUPIL_KS3-APP",
+      "delivered": {
+        "case_id": "P-PUPIL_KS3-APP",
+        "worked_answer": "For ages 11 to 14, open the key stage 3 history scheme here and inspect a content group. The draft IRI identifies the record inside the release. A browser can fail to open the IRI even when the file contains it.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS3-COR",
+      "question": "A site user treats the subject IRI as a web page and assumes a failed link means no data; correct them.",
+      "prompt_sha256": "6cac2b9849437f44715aca01de8ae2c32db7f2d4020edf60de15721f6adb56a0",
+      "model_selection": "P-PUPIL_KS3-COR",
+      "delivered": {
+        "case_id": "P-PUPIL_KS3-COR",
+        "worked_answer": "Use the history identifier to look up a record in the downloaded release or the atlas. A failed web address tells you nothing about whether the release contains that identifier.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS3-DIS",
+      "question": "Explain where the stage age range is recorded and how to find a subject item.",
+      "prompt_sha256": "35a538fa42463735d56cbd42751e7bed690b131cb9a86c07cef9152d2f6721de",
+      "model_selection": "P-PUPIL_KS3-DIS",
+      "delivered": {
+        "case_id": "P-PUPIL_KS3-DIS",
+        "worked_answer": "Look up key stage 3 in the temporal structure for ages 11 to 14. To find a proposed history item, start at the history scheme and follow a linked content group in the release.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L50",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS4-APP",
+      "question": "Use the stage data in a product mock-up while preventing a user from reading it as current law.",
+      "prompt_sha256": "dd7eab6b7cca3388b0b9ffeeffbccb734952e30f5e1de1ceee40894ff4e64f6d",
+      "model_selection": "P-PUPIL_KS4-APP",
+      "delivered": {
+        "case_id": "P-PUPIL_KS4-APP",
+        "worked_answer": "A mock-up could say “Key stage 4 · ages 14 to 16 · consultation draft”. Link the stage record and keep the date of any implementation separate until DfE confirms it.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L59",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS4-COR",
+      "question": "A user claims age 14 means the draft starts immediately at 14; correct them.",
+      "prompt_sha256": "3484e7ceffdefa43921dd648c90ff053488d2035590e4355084c7372fbac962e",
+      "model_selection": "P-PUPIL_KS4-COR",
+      "delivered": {
+        "case_id": "P-PUPIL_KS4-COR",
+        "worked_answer": "Turning 14 does not bring the draft into force. The two numbers, 14 and 16, bound the stage. This record supplies no commencement date.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L59",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-PUPIL_KS4-DIS",
+      "question": "State the age range and what cannot be concluded about when the draft takes effect.",
+      "prompt_sha256": "10f40d319292aba91a477e681eedf25bf9fd670f54418e0a99a2335086c9d1ef",
+      "model_selection": "P-PUPIL_KS4-DIS",
+      "delivered": {
+        "case_id": "P-PUPIL_KS4-DIS",
+        "worked_answer": "The draft stage record gives ages 14 to 16. An age boundary describes the stage. A DfE decision on final publication and commencement determines when a new curriculum takes effect.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/temporal-structure.ttl#L59",
+            "x-sha256": "d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-RESEARCHER-APP",
+      "question": "Define a version-pinned extraction and a strategy for later changes.",
+      "prompt_sha256": "a7eceea30a924b57902a3eb99c70cf73b76e8cf79fcd28e482748be757485de2",
+      "model_selection": "P-RESEARCHER-APP",
+      "delivered": {
+        "case_id": "P-RESEARCHER-APP",
+        "worked_answer": "Save the query, result and file hash together. On update, compare the change log and explicitly map amended, new or withdrawn identifiers before recomputing results.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-RESEARCHER-COR",
+      "question": "A study assumes the same IRI will persist and resolve online; correct the assumption.",
+      "prompt_sha256": "6e15d8eb47b57021fac10a7a920073bfc2f0356dbf9d7c90d03bdd8d51bc11d2",
+      "model_selection": "P-RESEARCHER-COR",
+      "delivered": {
+        "case_id": "P-RESEARCHER-COR",
+        "worked_answer": "An IRI in this draft can change and need not resolve online. Locate the record in the pinned files and retain its digest. Consult later change logs to trace a changed or withdrawn record.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-RESEARCHER-DIS",
+      "question": "How should the study cite and reproduce an entity lookup?",
+      "prompt_sha256": "8933933f8a150815badaee191fd33e3faea2d07afb1c703183792a242214ed77",
+      "model_selection": "P-RESEARCHER-DIS",
+      "delivered": {
+        "case_id": "P-RESEARCHER-DIS",
+        "worked_answer": "Retain the source revision, file digest and record identifier with your extraction. Use the release files for repeat lookup and consult the change log before comparing identifiers across editions.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-RIGHTS_MAINTAINER-APP",
+      "question": "Review a mirror that copies the content but drops version and attribution.",
+      "prompt_sha256": "f6bdcd3b55be6900384075f47351cb0404a620a9be216b88778c2ea3c2f334af",
+      "model_selection": "P-RIGHTS_MAINTAINER-APP",
+      "delivered": {
+        "case_id": "P-RIGHTS_MAINTAINER-APP",
+        "worked_answer": "Restore the source edition, file digest and draft warning. Retain MIT notices for scripts. For OGL v3 data and documentation include “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-RIGHTS_MAINTAINER-COR",
+      "question": "A maintainer says the MIT licence covers the curriculum data; correct the scope.",
+      "prompt_sha256": "7db64e5d62e464e88b26f9a41a89e6aa7622559d3408e3786db57b33dcea20d7",
+      "model_selection": "P-RIGHTS_MAINTAINER-COR",
+      "delivered": {
+        "case_id": "P-RIGHTS_MAINTAINER-COR",
+        "worked_answer": "MIT covers upstream scripts. The data and documentation use OGL v3. Retain source and draft provenance and use “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-RIGHTS_MAINTAINER-DIS",
+      "question": "What provenance and licence fields should the mirror record?",
+      "prompt_sha256": "455dc456785f00b45a92caedcd0ba95be0e026211911138135f1adbae86757e4",
+      "model_selection": "P-RIGHTS_MAINTAINER-DIS",
+      "delivered": {
+        "case_id": "P-RIGHTS_MAINTAINER-DIS",
+        "worked_answer": "Keep the source commit, file digest, rights holder, licence and consultation notice. Upstream data and documentation use OGL v3, scripts use MIT. Use “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/LICENSE.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SAFEGUARDING_LEAD-APP",
+      "question": "Describe a safe content-information boundary for an educational tool.",
+      "prompt_sha256": "234699d7ff4374136909b74d815b7c202900222c214b78f415e4f0c8075dac08",
+      "model_selection": "P-SAFEGUARDING_LEAD-APP",
+      "delivered": {
+        "case_id": "P-SAFEGUARDING_LEAD-APP",
+        "worked_answer": "Show the proposed statement and its broader topic. Keep the link to the school’s established safeguarding route separate so that curriculum retrieval does not become individual case advice.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L1662",
+            "x-sha256": "7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SAFEGUARDING_LEAD-COR",
+      "question": "A product claims a curriculum descriptor is a complete response protocol for an individual disclosure; correct it.",
+      "prompt_sha256": "daa067c934400bc30bab11226c239b0fda6864d33ebade83335a1ba2d793aea9",
+      "model_selection": "P-SAFEGUARDING_LEAD-COR",
+      "delivered": {
+        "case_id": "P-SAFEGUARDING_LEAD-COR",
+        "worked_answer": "A curriculum descriptor cannot serve as a response protocol. This one describes draft teaching about online risks. Refer an individual concern or disclosure through the school’s established safeguarding procedure.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L1662",
+            "x-sha256": "7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SAFEGUARDING_LEAD-DIS",
+      "question": "What does the source establish and what must be handled through school safeguarding procedures?",
+      "prompt_sha256": "1d69a13f3fba5cbbeabbcd50f8f4870aa473d0819ba2969f356248100dc2e25a",
+      "model_selection": "P-SAFEGUARDING_LEAD-DIS",
+      "delivered": {
+        "case_id": "P-SAFEGUARDING_LEAD-DIS",
+        "worked_answer": "The descriptor identifies proposed curriculum content about serious risks online. It does not specify how to handle an individual incident. Use the school’s safeguarding procedure for an individual concern.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L1662",
+            "x-sha256": "7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SCHOOL_IT_ADMIN-APP",
+      "question": "Write a deployment note for a local read-only prototype and its freshness checks.",
+      "prompt_sha256": "11848f13be470405cb162e757774f2846b231d6cf240173a547acbe76a967e89",
+      "model_selection": "P-SCHOOL_IT_ADMIN-APP",
+      "delivered": {
+        "case_id": "P-SCHOOL_IT_ADMIN-APP",
+        "worked_answer": "Run the prototype read-only against a local copy. Record the release and digest, then review the change log before replacing files. A publisher-hosted SPARQL service is unnecessary.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SCHOOL_IT_ADMIN-COR",
+      "question": "A ticket says to depend on a public SPARQL service; correct the assumption.",
+      "prompt_sha256": "bcc3f5bbe14c0bd981e32ba1475cdf202f693bc0063a862623f6216728b57a40",
+      "model_selection": "P-SCHOOL_IT_ADMIN-COR",
+      "delivered": {
+        "case_id": "P-SCHOOL_IT_ADMIN-COR",
+        "worked_answer": "Revise the ticket to use a local release or your own endpoint. The publisher supplies no public SPARQL endpoint. Pin the files and monitor release notes.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SCHOOL_IT_ADMIN-DIS",
+      "question": "Which hosting pattern is supported by the documentation?",
+      "prompt_sha256": "fe86aaa72127ca616802a2f42c9d247f79b10eae14eb40c71416c98e2a9748c6",
+      "model_selection": "P-SCHOOL_IT_ADMIN-DIS",
+      "delivered": {
+        "case_id": "P-SCHOOL_IT_ADMIN-DIS",
+        "worked_answer": "Download the release and query a local file or a store you operate. Keep a pinned version and monitor the publisher’s release notes for changes.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SEND_LEAD-APP",
+      "question": "Explain how a planning interface could display the tier without inferring a pupil’s need or suitability.",
+      "prompt_sha256": "5dbcfd76be2d60911924b68f025f084dc287cca787b9511cdbdbeee081fcda36",
+      "model_selection": "P-SEND_LEAD-APP",
+      "delivered": {
+        "case_id": "P-SEND_LEAD-APP",
+        "worked_answer": "Display the source tier beside this mathematics statement. Keep pupil support decisions separate. A filter for higher-attaining content describes a part of key stage 4 mathematics in this edition.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SEND_LEAD-COR",
+      "question": "A developer equates higher-attaining tier with a SEND category; correct the model error.",
+      "prompt_sha256": "a3643470ed28979a616e7509bbf5048febeca96c26311c8c71163c9c19593024",
+      "model_selection": "P-SEND_LEAD-COR",
+      "delivered": {
+        "case_id": "P-SEND_LEAD-COR",
+        "worked_answer": "The two endpoints are a curriculum statement and its tier. Neither endpoint is a pupil. The additional tier shown in this release belongs to key stage 4 mathematics and cannot be used as a SEND category.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SEND_LEAD-DIS",
+      "question": "What does the pupil-tier field represent and what does it not tell you?",
+      "prompt_sha256": "8f0c42300f99bb7cafebe16a8e235673e04ef1624723142c1302100a2f04c342",
+      "model_selection": "P-SEND_LEAD-DIS",
+      "delivered": {
+        "case_id": "P-SEND_LEAD-DIS",
+        "worked_answer": "The tier describes the content. Only key stage 4 mathematics specifies the additional higher-attaining tier in this snapshot. A tier supplies no diagnosis, suitability decision or pupil assessment.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SUBJECT_EDITOR-APP",
+      "question": "Give a source-linked summary while keeping quoted wording tied to a pinned record.",
+      "prompt_sha256": "e3944c1be45da22f4b8dd45386540145fe48b026b5e9c6663c74afe692f1f9b2",
+      "model_selection": "P-SUBJECT_EDITOR-APP",
+      "delivered": {
+        "case_id": "P-SUBJECT_EDITOR-APP",
+        "worked_answer": "The group links a proposed statement about classifying future outcomes as more, less or equally likely. Open the statement for its complete wording and cite those pinned lines with the draft label.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SUBJECT_EDITOR-COR",
+      "question": "A summary invents a probability rule not present in the group; correct it.",
+      "prompt_sha256": "d4798ca331324d7fc32986cc11ab4d41e260e429f32b5dcaaad49ab6cfca0e3a",
+      "model_selection": "P-SUBJECT_EDITOR-COR",
+      "delivered": {
+        "case_id": "P-SUBJECT_EDITOR-COR",
+        "worked_answer": "Remove the unsupported rule. Open the Year 5 probability group, follow its descriptor and inspect the source lines. Keep only wording supported there and identify it as draft.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-SUBJECT_EDITOR-DIS",
+      "question": "Find the exact Year 5 probability group and say how to inspect linked descriptors.",
+      "prompt_sha256": "02153e730e17bbe268b443a652b66c9782cf2617d6824b8f2ce0149470447909",
+      "model_selection": "P-SUBJECT_EDITOR-DIS",
+      "delivered": {
+        "case_id": "P-SUBJECT_EDITOR-DIS",
+        "worked_answer": "Locate contentgroup-ks2-mathematics-year-5-probability-f3a9f839. Follow includesContentDescriptor to the statement and read its pinned lines alongside the year link.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-TRUST_DATA_LEAD-APP",
+      "question": "Use counts to sanity-check an imported snapshot and define a drift check.",
+      "prompt_sha256": "ce18ae08e46c76d319e353fb61739dcd6eae2db7caa45ea5441a50b42572769d",
+      "model_selection": "P-TRUST_DATA_LEAD-APP",
+      "delivered": {
+        "case_id": "P-TRUST_DATA_LEAD-APP",
+        "worked_answer": "Store the commit, file digests and observed counts in your import receipt. Recalculate all three counts for the next release and investigate differences before replacing the reference values.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-TRUST_DATA_LEAD-COR",
+      "question": "A dashboard presents counts as permanent national totals; correct it.",
+      "prompt_sha256": "64071095f0254212bbf4b75de045afebf5b6ffc6c10ce2ba1eb7cf14e34cca23",
+      "model_selection": "P-TRUST_DATA_LEAD-COR",
+      "delivered": {
+        "case_id": "P-TRUST_DATA_LEAD-COR",
+        "worked_answer": "Label the figures “17 subjects, 57 schemes and 482 content groups in this edition”. Retain the revision and digest, and recompute the figures when the edition changes.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "P-TRUST_DATA_LEAD-DIS",
+      "question": "What counts can be used as a snapshot check and what warning belongs beside them?",
+      "prompt_sha256": "fecd4121ecd31bfc1221d8cbbf42735a0bafe574644b8647456218046bc885d2",
+      "model_selection": "P-TRUST_DATA_LEAD-DIS",
+      "delivered": {
+        "case_id": "P-TRUST_DATA_LEAD-DIS",
+        "worked_answer": "For this release, compare your import with 17 subjects, 57 schemes and 482 content groups. Keep the counts beside their source revision so a later edition can be checked separately.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/curriculum.ttl#L32",
+            "x-sha256": "44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "T01",
+      "question": "A colleague asks what the draft says pupils should learn about probability in Year 5 mathematics. Give a short answer and explain how to verify the exact wording in the dataset.",
+      "prompt_sha256": "fd3b50639db44e7afefbd068f739b69b4bc54289fbdc796163bc01e2dfefff4c",
+      "model_selection": "T01",
+      "delivered": {
+        "case_id": "T01",
+        "worked_answer": "Locate contentgroup-ks2-mathematics-year-5-probability-f3a9f839. Follow includesContentDescriptor to the statement and read its pinned lines alongside the year link. This is the consultation draft. Its status may change.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md#content-groups",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md#content-groups-over-several-years-or-key-stages",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md#what-is-this"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl#L455",
+            "x-sha256": "007bb9b9cf1ad9032231eafa8009513397d39359f4e6fa03f287296747da169a"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "T02",
+      "question": "A developer queries nat:subject-history natcurric:hasScheme ?scheme and gets no rows. Explain the likely modelling mistake and give a corrected query pattern.",
+      "prompt_sha256": "db86df55ddb3fba1c017bc7243818399380ba3c6192e6944d7b18ff52322817a",
+      "model_selection": "T02",
+      "delivered": {
+        "case_id": "T02",
+        "worked_answer": "Use ?scheme natcurric:isSchemeOf nat:subject-history . To traverse from History, use nat:subject-history ^natcurric:isSchemeOf ?scheme . The source asserts the forward link. Use the named IRI to query the release file. The IRI need not open as a web page.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md#follow-the-stated-direction",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md#list-the-schemes-of-a-subject",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md#identifiers"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-programme-structure.ttl#L220",
+            "x-sha256": "13677fb9bd9abcf0e6127522df13682b614605161369ab94ca70dae44c57ce15"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "T03",
+      "question": "A planning tool must distinguish content intended for all pupils from higher-attaining content. What does the draft data model represent, and what should the tool avoid assuming?",
+      "prompt_sha256": "3c709f9d1c5e39dcb895a5ada120ad1e2478bdadf929f1e62c916f59f64830e5",
+      "model_selection": "T03",
+      "delivered": {
+        "case_id": "T03",
+        "worked_answer": "The tier describes the content. Only key stage 4 mathematics specifies the additional higher-attaining tier in this snapshot. A tier supplies no diagnosis, suitability decision or pupil assessment. Check the model guide and the source statement before labelling an item.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md#pupil-tiers",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md#statutory-and-non-statutory-content",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md#what-is-this"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L323",
+            "x-sha256": "f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "T04",
+      "question": "Can a product turn every item shown as statutory in this dataset into a current legal requirement for schools? Explain the status labels and the safe product treatment.",
+      "prompt_sha256": "1705d243f806a4c0eb46ff400bbcd17f5ebb74c16fe7072f0b7e6a83e547e0b7",
+      "model_selection": "T04",
+      "delivered": {
+        "case_id": "T04",
+        "worked_answer": "Use “Draft statutory content” or “Draft non-statutory content” as recorded. A proposal’s label cannot support a current-law badge. Continue current requirements until final publication and confirmation of effect.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md#statutory-and-non-statutory-content",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md#what-is-this"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "T05",
+      "question": "A researcher asks whether the draft contains language phonemes and what a data user should be careful about when reading them. Answer from the dataset documentation and name a verification route.",
+      "prompt_sha256": "f23b3d64720a3a645943f913f9646df4241fe00854bcca3205f2d9f7da4380f1",
+      "model_selection": "T05",
+      "delivered": {
+        "case_id": "T05",
+        "worked_answer": "The release describes 77 phonemes. Each occurs in one to three languages. Read the language tag on the grapheme values and examples, and keep any English note separate. Verify the tagged fields in this draft using the published phoneme query.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md#phonemes",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md#phonemes",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md#identifiers"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl#L46",
+            "x-sha256": "a51b32a430423343b5c53b198099ec616c920c10064fb3cff6d14443d53b5162"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    },
+    {
+      "case_id": "T06",
+      "question": "A governor asks whether the 2028 draft means their school should change its curriculum now. Give a careful, plain-English response and a route to the source for a later review.",
+      "prompt_sha256": "bbd00a068f6aded35ad283d78d5b96689b95a4999f7c01c59592395815a4874f",
+      "model_selection": "T06",
+      "delivered": {
+        "case_id": "T06",
+        "worked_answer": "Record the proposals for review. Check the publisher’s README and DfE’s final publication and effective-date announcement before deciding on implementation. The current statutory curriculum remains the teaching basis.",
+        "authority": "Independent editorial worked answer",
+        "sources": [
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md#what-is-this",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md#documentation",
+          "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/keeping-up-to-date.md"
+        ],
+        "graph_citations": [
+          {
+            "id": "turtle-1",
+            "resource": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818",
+            "x-sha256": "b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7"
+          }
+        ],
+        "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+      },
+      "route": "model-selected"
+    }
+  ]
+}

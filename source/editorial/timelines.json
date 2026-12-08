@@ -1,0 +1,342 @@
+{
+  "PUPIL_KS1": [
+    {
+      "when": "Before class",
+      "action": "Check which years and ages the stage covers."
+    },
+    {
+      "when": "When someone gives you an answer",
+      "action": "Ask your teacher to show you where the idea comes from."
+    }
+  ],
+  "PUPIL_KS2": [
+    {
+      "when": "When choosing a question",
+      "action": "Check your year group and the subject you want to ask about."
+    },
+    {
+      "when": "During the discussion",
+      "action": "Compare the group's statement with your teacher's explanation."
+    }
+  ],
+  "PUPIL_KS3": [
+    {
+      "when": "Before using an identifier",
+      "action": "Look up the stage, then choose a subject scheme."
+    },
+    {
+      "when": "If the web link fails",
+      "action": "Return to the local release and search for the identifier."
+    }
+  ],
+  "PUPIL_KS4": [
+    {
+      "when": "When reading the mock-up",
+      "action": "Read the stage's age boundaries and look for a draft label."
+    },
+    {
+      "when": "When the curriculum changes",
+      "action": "Check what DfE publishes about when the final curriculum takes effect."
+    }
+  ],
+  "CARER": [
+    {
+      "when": "Before talking with your child",
+      "action": "Identify the proposal and the edition it comes from."
+    },
+    {
+      "when": "Before changing a plan",
+      "action": "Check current guidance with the school and revisit the proposal when DfE confirms the final position."
+    }
+  ],
+  "HOME_EDUCATOR": [
+    {
+      "when": "When choosing an activity",
+      "action": "Locate the proposal and its source in the pinned release."
+    },
+    {
+      "when": "Before using it in your setting",
+      "action": "Consider the child's context and check relevant guidance separately."
+    }
+  ],
+  "SEND_LEAD": [
+    {
+      "when": "At planning review",
+      "action": "Read the tier on the content and check the subject and stage."
+    },
+    {
+      "when": "Before making a pupil decision",
+      "action": "Seek the separate evidence needed about that pupil."
+    }
+  ],
+  "ACCESSIBILITY_LEAD": [
+    {
+      "when": "Before prototyping",
+      "action": "Identify the label and relationship a person will need to perceive."
+    },
+    {
+      "when": "During user testing",
+      "action": "Test focus order and the announced labels with assistive technology."
+    }
+  ],
+  "EAL_TEACHER": [
+    {
+      "when": "When choosing a sound",
+      "action": "Identify the phoneme and language you want to explore."
+    },
+    {
+      "when": "Before using an example",
+      "action": "Match its language tag to the spelling on the record."
+    }
+  ],
+  "GOVERNOR": [
+    {
+      "when": "Before the meeting",
+      "action": "Check whether the paper describes current requirements or a proposal."
+    },
+    {
+      "when": "When the board next reviews it",
+      "action": "Look for final publication and a confirmed effective date before recording an implementation decision."
+    }
+  ],
+  "ITT_TRAINEE": [
+    {
+      "when": "While planning",
+      "action": "Choose a subject, stage and content group."
+    },
+    {
+      "when": "After retrieving the statement",
+      "action": "Discuss a suitable lesson activity and assessment with your mentor."
+    }
+  ],
+  "MENTOR": [
+    {
+      "when": "Before the coaching exercise",
+      "action": "Ask the trainee to predict which way the source triple points."
+    },
+    {
+      "when": "After running the query",
+      "action": "Compare the results of forward and inverse-path traversal and explain any empty result."
+    }
+  ],
+  "HEADTEACHER": [
+    {
+      "when": "Before briefing staff",
+      "action": "Separate proposals for consultation from current teaching obligations."
+    },
+    {
+      "when": "At the next policy review",
+      "action": "Check the final publication and commencement decision before scheduling changes."
+    }
+  ],
+  "TRUST_DATA_LEAD": [
+    {
+      "when": "At import",
+      "action": "Record the release identifier, file digests and entity counts."
+    },
+    {
+      "when": "At the next release",
+      "action": "Rerun the counts and investigate changes against the release notes."
+    }
+  ],
+  "LA_ADVISER": [
+    {
+      "when": "Before joining datasets",
+      "action": "Read the four sets of lower and upper age boundaries."
+    },
+    {
+      "when": "When publishing the integration",
+      "action": "Check that no stage age has been turned into a commencement date."
+    }
+  ],
+  "ASSESSMENT_PM": [
+    {
+      "when": "At design review",
+      "action": "Read the status on the selected statement and on its example."
+    },
+    {
+      "when": "Before publishing a badge",
+      "action": "Keep the source's draft qualification visible and attach the edition."
+    }
+  ],
+  "PUBLISHER": [
+    {
+      "when": "Before copying files",
+      "action": "Identify the rights holder and licence for each type of material."
+    },
+    {
+      "when": "At publication",
+      "action": "Check the displayed attribution, source version and consultation status."
+    }
+  ],
+  "POLICY_OFFICIAL": [
+    {
+      "when": "When drafting a briefing",
+      "action": "Retrieve the proposal and cite its edition."
+    },
+    {
+      "when": "Before clearance",
+      "action": "Check the verbs in the briefing against the policy status and confirmed dates."
+    }
+  ],
+  "RESEARCHER": [
+    {
+      "when": "Before extraction",
+      "action": "Pin the source version, digest and query."
+    },
+    {
+      "when": "When repeating the study",
+      "action": "Check changes and withdrawals before interpreting any difference."
+    }
+  ],
+  "DEVELOPER": [
+    {
+      "when": "Before running the query",
+      "action": "Identify the subject, predicate and object in the source."
+    },
+    {
+      "when": "When results return",
+      "action": "Verify direction and repeat the traversal from the opposite endpoint."
+    }
+  ],
+  "AI_INTEGRATOR": [
+    {
+      "when": "At retrieval",
+      "action": "Load the pinned records and retain their citations and statuses."
+    },
+    {
+      "when": "Before returning the answer",
+      "action": "Check each claim against its own record and identify unsupported details."
+    }
+  ],
+  "SAFEGUARDING_LEAD": [
+    {
+      "when": "While reviewing resources",
+      "action": "Trace the draft statement to its online wellbeing topic."
+    },
+    {
+      "when": "If an individual concern arises",
+      "action": "Use the school's established safeguarding procedure."
+    }
+  ],
+  "RIGHTS_MAINTAINER": [
+    {
+      "when": "During the mirror audit",
+      "action": "Compare the source files and rights notices with the mirror."
+    },
+    {
+      "when": "Before republishing",
+      "action": "Restore the exact attribution, source digest and draft notice."
+    }
+  ],
+  "SUBJECT_EDITOR": [
+    {
+      "when": "Before drafting a summary",
+      "action": "Locate the Year 5 probability group and its descriptor."
+    },
+    {
+      "when": "Before releasing the summary",
+      "action": "Compare the wording with the cited source lines and keep the draft label."
+    }
+  ],
+  "SCHOOL_IT_ADMIN": [
+    {
+      "when": "At installation",
+      "action": "Pin the release and load the files into a read-only local service."
+    },
+    {
+      "when": "During maintenance",
+      "action": "Review the change log and verify a new snapshot before switching versions."
+    }
+  ],
+  "CONTENT_ACCESSIBILITY_REVIEWER": [
+    {
+      "when": "Before exporting",
+      "action": "Record the link labels, direction and intended reading order."
+    },
+    {
+      "when": "After rendering",
+      "action": "Test the actual export with keyboard and assistive technology."
+    }
+  ],
+  "DATA_STEWARD": [
+    {
+      "when": "Before applying an update",
+      "action": "Keep the previous identifiers, version and source digests."
+    },
+    {
+      "when": "During reconciliation",
+      "action": "Check the change log and withdrawn-file records before replacing an entity."
+    }
+  ],
+  "ASSESSMENT_RESEARCHER": [
+    {
+      "when": "At study design",
+      "action": "Define which variables describe content and which would measure attainment."
+    },
+    {
+      "when": "Before interpreting results",
+      "action": "Check the edition and obtain separate evidence for any claim about pupils."
+    }
+  ],
+  "T01": [
+    {
+      "when": "While planning",
+      "action": "Choose a subject, stage and content group."
+    },
+    {
+      "when": "After retrieving the statement",
+      "action": "Discuss a suitable lesson activity and assessment with your mentor."
+    }
+  ],
+  "T02": [
+    {
+      "when": "Before running the query",
+      "action": "Identify the subject, predicate and object in the source."
+    },
+    {
+      "when": "When results return",
+      "action": "Verify direction and repeat the traversal from the opposite endpoint."
+    }
+  ],
+  "T03": [
+    {
+      "when": "At planning review",
+      "action": "Read the tier on the content and check the subject and stage."
+    },
+    {
+      "when": "Before making a pupil decision",
+      "action": "Seek the separate evidence needed about that pupil."
+    }
+  ],
+  "T04": [
+    {
+      "when": "At design review",
+      "action": "Read the status on the selected statement and on its example."
+    },
+    {
+      "when": "Before publishing a badge",
+      "action": "Keep the source's draft qualification visible and attach the edition."
+    }
+  ],
+  "T05": [
+    {
+      "when": "When choosing a sound",
+      "action": "Identify the phoneme and language you want to explore."
+    },
+    {
+      "when": "Before using an example",
+      "action": "Match its language tag to the spelling on the record."
+    }
+  ],
+  "T06": [
+    {
+      "when": "Before the meeting",
+      "action": "Check whether the paper describes current requirements or a proposal."
+    },
+    {
+      "when": "When the board next reviews it",
+      "action": "Look for final publication and a confirmed effective date before recording an implementation decision."
+    }
+  ]
+}

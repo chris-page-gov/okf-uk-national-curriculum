@@ -1,5 +1,6 @@
 {
   "walkthroughs": 90,
+  "exact_editorial_answers_with_pinned_sources": 90,
   "worked_answer_checked": "P-PUPIL_KS1-COR",
   "status": "passed",
   "transport": "stdio",

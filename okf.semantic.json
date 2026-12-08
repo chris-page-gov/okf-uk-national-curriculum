@@ -21,7 +21,8 @@
       "evaluation/persona-cases.json",
       "evaluation/cases.json",
       "source/editorial/walkthroughs.json",
-      "source/editorial/worked-answers.json"
+      "source/editorial/worked-answers.json",
+      "source/editorial/timelines.json"
     ],
     "outputs": [
       {

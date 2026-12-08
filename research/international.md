@@ -25,6 +25,8 @@ Warwickshire’s Cabinet paper of 17 December 2009 connects the county-wide Lear
 
 Becta’s March 2010 guidance gives contemporary context. Sections 4.1b and 4.1h describe resource metadata and search by curriculum mapping. Section 4.2 covers interoperability for institutional data. This distinction makes it possible to trace a school data-exchange standard while keeping the question of content tagging open. [Becta technical principles, sections 4.1 and 4.2](https://dera.ioe.ac.uk/id/eprint/15718/1/technical%20principals%20document.pdf#page=29)
 
+Warwickshire Education Services describes the later WeLearn365 service as a combination of Office 365, a collaboration platform and Purple Mash, with account changes linked to SIMS. The description establishes a service lineage. It leaves the earlier learning-content specification unnamed. [Warwickshire Education Services catalogue](https://apps.warwickshire.gov.uk/Wes/services/4419)
+
 ## Tools and the work they support
 
 | Task | Tool and evidence produced |

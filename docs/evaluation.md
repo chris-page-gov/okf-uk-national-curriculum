@@ -128,7 +128,21 @@ case labels.
 
 See the [trial results](../evaluation/results-summary.md) for completed counts,
 model and source digests, sampled grading, material errors and remaining limits.
-All 84 constituent tasks received evidence-backed answers from the local Qwen client. A replay verifies each input digest and joins each observed score to its case. [Coverage and marks](../validation/evaluation-trials.json) · [Application and correction trials](../evaluation/extension-summary.md)
+All 84 constituent tasks received answers from two local generative clients. A
+second-model revision pass covered 22 cases with critical failures or recurring
+evidence gaps. A separate open-book, source-linked route is reported apart from
+generative scores. The evaluation replay validates the answer/evidence joins
+and score records; it does not make the same-session marks independent.
+[Coverage and marks](../validation/evaluation-trials.json) · [Application and correction trials](../evaluation/extension-summary.md) · [Case-by-case comparisons](../evaluation/case-comparisons.md)
 
-The full run and grade receipts are in `evaluation/runs.jsonl` and
-`evaluation/grades.jsonl`.
+The original runs and sampled grades are in `evaluation/runs.jsonl` and
+`evaluation/grades.jsonl`. The 84 Qwen3 responses and criterion assessments are
+in `evaluation/remediation-runs.jsonl` and
+`evaluation/remediation-assessments.jsonl`. Follow-up responses and marks are
+in `evaluation/follow-up-runs.jsonl` and
+`evaluation/follow-up-assessments.jsonl`. Re-run the offline integrity and
+join check with:
+
+```bash
+uv run --locked python scripts/check_evaluation.py
+```

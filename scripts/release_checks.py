@@ -38,6 +38,7 @@ def compare(other):
             "data/walkthroughs.json",
             "data/walkthrough-edges.json.gz",
             "docs/questions.md",
+            "evaluation/case-comparisons.md",
         }
     )
     actual = {f.relative_to(other).as_posix() for f in other.rglob("*") if f.is_file()}
@@ -115,6 +116,11 @@ def digest_planes(record=False):
             "okf.publication.json",
             "source/explorer-lock.json",
             "profiles/**/*.schema.json",
+            "evaluation/*harness.py",
+            "scripts/case_comparisons.py",
+            "scripts/grounded_client.py",
+            "package-lock.json",
+            "uv.lock",
         ],
         "data": [
             "source/inventory.json",
@@ -125,10 +131,16 @@ def digest_planes(record=False):
             "examples/personas.jsonld",
             "evaluation/cases.json",
             "source/editorial/walkthroughs.json",
+            "source/editorial/timelines.json",
             "source/editorial/worked-answers.json",
             "data/walkthroughs.json",
             "data/walkthrough-edges.json.gz",
             "evaluation/persona-cases.json",
+            "evaluation/*.jsonl",
+            "evaluation/trial-evidence/*.txt",
+            "validation/evaluation-trials.json",
+            "validation/mcp-answer-retest.json",
+            "validation/grounded-client.json",
         ],
         "presentation": [
             "index.html",
@@ -137,6 +149,8 @@ def digest_planes(record=False):
             "walkthrough.html",
             "web/*",
             "docs/questions.md",
+            "evaluation/results-summary.md",
+            "evaluation/case-comparisons.md",
             "domain-profile/consumer-lock.json",
             "data/explorer/presentation.json",
             "data/explorer/labels.json",

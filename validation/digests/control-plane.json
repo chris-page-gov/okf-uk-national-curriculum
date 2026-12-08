@@ -1,9 +1,13 @@
 {
+  "evaluation/harness.py": "5fe683d23279972cb4d02125061e94a710eb4ea8bcc880de2652012f6cdfd54d",
+  "evaluation/remediation_harness.py": "3dc14ae879e6452230ca25711e37e60468f01e5350e0354783c9cafda8e86ecf",
   "okf-bundle.json": "1e1128b3d3e1c7883babff302c68754a2ae8123e6fcc11b2548aefcead4a0629",
   "okf-bundle.yamlld": "4c15d4ec3d5633e1eae11985a88f0e6324bee6e2f5ecab61070bac032b6b9ae0",
   "okf-explorer.json": "9f033ffc880df970b9d00ec099ea776a97d2b7a2c38cc54b8f597678cbf04465",
-  "okf.publication.json": "066b7d7ba82b42b94f75d45785d275c05c76a0d9f7aaff977b2dfc0af176f878",
-  "okf.semantic.json": "07d40c9f6f0bb57170c7cd194fbd2713e6860f6e254e9132acf6aa84c934e67a",
+  "okf.publication.json": "a8f3ec7f3a13c37b385d037c325ea01d34bf3612582c1fc0dc54ce5aa7978ded",
+  "okf.semantic.json": "2d2c0c1d6d640ce0b13bf2a3ac17cd9ed242b68839d07dfa943b7f7cf0d4676a",
+  "package-lock.json": "cade94a376851da0285c60d7c98a117c5fc81989b3413a17c8311bb5bb87138e",
+  "profiles/authoring/v2/domain-profile.schema.json": "744b6a9987a6bf5daa8ae7067792269abdadaa912ddbf3d753a62eae926bdb52",
   "profiles/bundle-wiki/v1/bundle.schema.json": "34cc6181bbdcbdc5a2b98aa3fd6f93dee9af525d2c6623383954b4ec2d644221",
   "profiles/bundle-wiki/v1/concept.schema.json": "5c048c9294f4f1118929de0f89ea5a9b60906f4231acc34d68deecd81dbecd41",
   "profiles/bundle-wiki/v1/governed-term-validation.schema.json": "93c7b2fb7037ba2ec1cac3357825f4c9a41fa8f75d3da6800ca65fce6fad85f4",
@@ -17,9 +21,14 @@
   "profiles/bundle-wiki/v1/semantic-assertion.schema.json": "f69480328db4b64d678d9c50b6534d808000f7fb50a30e8cc9e3bf2facbcb8bc",
   "profiles/bundle-wiki/v1/semantic-model.schema.json": "caef744be9ca38486e8b4dc27a7393e4fdec11683cbac7124bc62d9553d2c45e",
   "profiles/bundle-wiki/v2/repository-contract.schema.json": "168688fc8e90eff592ed3d6e38671391a9797d4308379ca9129b406e41c1d428",
+  "profiles/publication-method/v1/repository-publication.schema.json": "04c5d229a2900616d7a194d256ae1edb162d2c18beec7e2354723ce711b4eec3",
+  "profiles/publication-method/v1/source-family.schema.json": "8c4734f554920fd34157ce90172a53ced492198d3761e7a62ebebf51036b3f6b",
   "profiles/runtime/relationship-route-locator-bucket.schema.json": "c174af26cd722d4e8eaded5011e072ac82689188a0b9665a2a6bfe49c2afe2eb",
   "profiles/runtime/relationship-route-locator.schema.json": "c73dfcee889a0e34ae1ca59d3cf82919a6297e7db7b48d90ec718c1a6bc874a2",
   "profiles/runtime/relationship-runtime-manifest.schema.json": "82c4e81fd7c3583e6dba2c68230049700ed5395d99c4b1b8cf4d1ab5c44d0e96",
   "profiles/runtime/relationship-runtime-row.schema.json": "35e4a7634f45525fcb769a5aceced7defc986e98ae7cf50ca3c9ba59d95a9741",
-  "source/explorer-lock.json": "cd84c4e8a48000c623acbc1b01e912d77066e74ead76c8ddcba8db0fb788c9a2"
+  "scripts/case_comparisons.py": "7103034e8ff86e6941dc5044fc2cd7dfc7acb2287af53c1e0c0788a5d1ba7594",
+  "scripts/grounded_client.py": "7e0d3bffff8405e4e2e8c15efe62c8262adf5b3820281901fbb5d2bb4146041e",
+  "source/explorer-lock.json": "ad128660ba2d92b4489aa54e0308afd8515071f536f816d163517120f41e0fd7",
+  "uv.lock": "146479ec275480272e4bf734eb8c0488237ff4265577b240e28bb4a6132eb344"
 }

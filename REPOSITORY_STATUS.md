@@ -12,7 +12,7 @@ The producer maintainer owns source, graph, runtime and deployment checks. Each 
 
 ## CUR-02 — Practitioner evaluation
 
-Open. Educators, learners and other constituents can complete a blind case through the evaluation harness. Record observed answers and criterion-level marks with consent. Classroom suitability and learning impact require direct evidence. The evaluation guide distinguishes completed client trials, failed attempts and unobserved human tasks. [Evaluation guide](docs/evaluation.md)
+Open. Educators, learners and other constituents can complete a blind case through the evaluation harness. Record observed answers and criterion-level marks with consent. Classroom suitability and learning impact require direct evidence. Both local clients answered all 84 role questions, and each answer received criterion-level marks. Additional source-grounded retests address residual errors. The evaluation guide records each trial and its evidential limits. [Evaluation guide](docs/evaluation.md)
 
 ## CUR-03 — Historical interoperability
 
@@ -20,4 +20,4 @@ Open. The Warwickshire record documents SIF for school data exchange. A platform
 
 ## CUR-04 — Walkthroughs and publication
 
-Producer 0.2.0 supplies 90 question walkthroughs, an evidence map, task timeline, worked answer and filterable curriculum graph. The graph supports re-centring on a neighbour and returning to the original question. Use the one-command check and public verification procedure after a change. [Walkthroughs](docs/walkthroughs.md) · [Maintenance](docs/maintainer.md)
+Producer 0.2.0 supplies 90 question walkthroughs, an evidence map, task timeline, worked answer and filterable curriculum graph. The graph supports re-centring on a neighbour and returning to the original question. Every role walkthrough links to its marked AI answers. The default branch requires a passing validation check and a pull request, with zero reviewer approvals. Use the one-command check and public verification procedure after a change. [Walkthroughs](docs/walkthroughs.md) · [Maintenance](docs/maintainer.md) · [Public Explorer learning catalogue](https://chris-page-gov.github.io/okf-explorer/docs/onboarding/examples.html#draft-national-curriculum-for-england)

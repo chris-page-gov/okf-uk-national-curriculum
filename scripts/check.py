@@ -11,6 +11,7 @@ from corpus import COMMIT, ID, ROOT, SOURCE, Corpus, N, digest, json_bytes
 from curriculum import Reader
 from jsonschema import Draft202012Validator, FormatChecker
 from rdflib import OWL, RDF, BNode, Graph, URIRef
+from referencing import Registry, Resource
 
 
 def require(condition, message):
@@ -36,7 +37,36 @@ def verify_hashes(hashes):
         )
 
 
+def check_contracts():
+    locked = read("source/explorer-lock.json")["producer_contract_schemas"]
+    verify_hashes(locked)
+    registry = Registry().with_resources(
+        (document["$id"], Resource.from_contents(document))
+        for document in (read(name) for name in locked)
+    )
+    domain = yaml.safe_load((ROOT / "domain-profile/profile.yaml").read_bytes())
+    require(
+        domain == read("domain-profile/profile.json"), "Domain profile formats differ"
+    )
+    for name, value in (
+        (
+            "profiles/bundle-wiki/v2/repository-contract.schema.json",
+            read("okf.semantic.json"),
+        ),
+        (
+            "profiles/publication-method/v1/repository-publication.schema.json",
+            read("okf.publication.json"),
+        ),
+        ("profiles/authoring/v2/domain-profile.schema.json", domain),
+    ):
+        require(name in locked, "Missing schema lock: " + name)
+        Draft202012Validator(
+            read(name), registry=registry, format_checker=FormatChecker()
+        ).validate(value)
+
+
 def check():
+    check_contracts()
     c = Corpus()
     reader = Reader()
     expected_hashes = read("source/inventory.json")["files"]

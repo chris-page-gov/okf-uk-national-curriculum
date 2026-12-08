@@ -368,6 +368,18 @@
         "check_command_ids": [
           "check-graph"
         ]
+      },
+      {
+        "path": "evaluation/case-comparisons.md",
+        "role": "other",
+        "plane": "documentation",
+        "required": true,
+        "build_command_ids": [
+          "build-case-comparisons"
+        ],
+        "check_command_ids": [
+          "check-case-comparisons"
+        ]
       }
     ]
   },
@@ -378,7 +390,9 @@
       "paths": [
         "source/**",
         "okf.semantic.json",
-        "okf.publication.json"
+        "okf.publication.json",
+        "evaluation/*.jsonl",
+        "evaluation/trial-evidence/**"
       ],
       "command_ids": [
         "check-scaffold"
@@ -395,11 +409,15 @@
         "CHANGELOG.md",
         "docs/**",
         "scripts/check_producer_tracking.py",
-        "scripts/check_producer_tracking.py.lock"
+        "scripts/check_producer_tracking.py.lock",
+        "evaluation/case-comparisons.md",
+        "evaluation/results-summary.md"
       ],
       "command_ids": [
         "check-scaffold",
-        "check-tracking"
+        "check-tracking",
+        "build-case-comparisons",
+        "check-case-comparisons"
       ]
     },
     {
@@ -447,7 +465,8 @@
         "source/editorial/walkthroughs.json",
         "source/editorial/worked-answers.json",
         "scripts/walkthroughs.py",
-        "data/walkthrough*"
+        "data/walkthrough*",
+        "source/editorial/timelines.json"
       ],
       "command_ids": [
         "build-editorial",
@@ -463,7 +482,8 @@
         "scripts/browser_check.cjs",
         "scripts/walkthrough_browser.cjs",
         "package.json",
-        "package-lock.json"
+        "package-lock.json",
+        "scripts/check_registration.cjs"
       ],
       "command_ids": [
         "verify-browser",
@@ -480,7 +500,8 @@
         "validation/**"
       ],
       "command_ids": [
-        "verify-browser"
+        "verify-browser",
+        "check-client-trials"
       ]
     },
     {
@@ -493,7 +514,8 @@
         "index.html"
       ],
       "command_ids": [
-        "verify-browser"
+        "verify-browser",
+        "verify-registration"
       ]
     }
   ],
@@ -633,6 +655,58 @@
         "network": "none",
         "mutates": "none",
         "timeout_minutes": 5
+      },
+      {
+        "id": "build-case-comparisons",
+        "kind": "build",
+        "planes": [
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/case_comparisons.py",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-case-comparisons",
+        "kind": "check",
+        "planes": [
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/case_comparisons.py --check",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-client-trials",
+        "kind": "check",
+        "planes": [
+          "release"
+        ],
+        "command": "uv run --locked python scripts/check_evaluation.py",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "verify-registration",
+        "kind": "verify",
+        "planes": [
+          "deployment"
+        ],
+        "command": "node scripts/check_registration.cjs",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "bounded-read",
+        "mutates": "none",
+        "timeout_minutes": 5
       }
     ]
   },
@@ -761,11 +835,22 @@
           "Narrow the whole graph and follow one assertion to its pinned source.",
           "Reload the bookmark and check the selected facets, pagination and empty state."
         ]
+      },
+      {
+        "id": "central-registration",
+        "url": "https://chris-page-gov.github.io/okf-explorer/docs/onboarding/examples.html",
+        "expected_identity": "The England consultation draft in the public catalogue and Reader",
+        "steps": [
+          "Match the two registered descriptors and the public SHA-256.",
+          "Launch the collection in the Reader and verify record and relationship counts.",
+          "Open the linked question and inspect its evidence graph."
+        ]
       }
     ],
     "console_policy": "no-errors",
     "command_ids": [
-      "verify-browser"
+      "verify-browser",
+      "verify-registration"
     ]
   },
   "limitations": [

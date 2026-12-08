@@ -5,6 +5,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { once } = require('node:events');
 const { chromium, expect } = require('@playwright/test');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 async function localServer() {
   const code = [
@@ -31,6 +32,15 @@ async function check(page, site, report) {
   assert.equal(cases.length, 90);
   await page.goto(url.href);
   await expect(page.locator('#guide')).toBeVisible();
+  const accessibility = [];
+  async function audit(state) {
+    const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+    const issues = result.violations.map(v => ({id:v.id, impact:v.impact, targets:v.nodes.map(n => n.target)}));
+    assert.deepEqual(issues, [], state + ': ' + JSON.stringify(issues));
+    accessibility.push({state, automated_rules_passed:result.passes.length, violations:issues.length,
+      incomplete_rules_requiring_review:result.incomplete.map(r => ({id:r.id,targets:r.nodes.map(n => n.target)}))});
+  }
+  await audit('desktop walkthrough');
   const observed = [];
   for (const c of cases) {
     if (await page.locator('#role').inputValue() !== c.persona) await page.locator('#role').selectOption(c.persona);
@@ -39,10 +49,17 @@ async function check(page, site, report) {
     await expect(page.locator('#answer')).toHaveText(c.answer);
     await expect(page.locator('#story')).toHaveText(c.story);
     await expect(page.locator('#steps li')).toHaveCount(4);
+    await expect(page.locator('#steps li').first()).toContainText(c.milestones[0].action);
+    await expect(page.locator('#steps li').last()).toContainText(c.milestones[1].action);
     await expect(page.locator('#argument a')).toHaveCount(c.sources.length + 2);
     await expect(page.locator('#criteria li')).toHaveCount(3);
     await expect(page.locator('#sources a')).toHaveCount(c.sources.length);
     await expect(page.locator('#taskLink')).toHaveAttribute('href','evaluation.html?case=' + c.id);
+    const comparison = page.locator('#comparison');
+    if (c.id.startsWith('P-')) {
+      await expect(comparison).toBeVisible();
+      assert.equal(new URL(await comparison.getAttribute('href')).hash, '#' + c.id.toLowerCase());
+    } else await expect(comparison).toBeHidden();
     assert.equal(await page.locator('#predicate').inputValue(), c.predicate);
     const rows = page.locator('#links li');
     const size = await rows.count();
@@ -78,6 +95,7 @@ async function check(page, site, report) {
   await page.locator('#edgeRule').selectOption('both');
   const filtered = await page.locator('#count').innerText();
   assert(/^[1-9]/.test(filtered));
+  await audit('filtered desktop graph');
   const bookmark = page.url();
   await page.reload();
   await expect(page.locator('#count')).toHaveText(filtered);
@@ -96,18 +114,30 @@ async function check(page, site, report) {
   await page.setViewportSize({width:390, height:844});
   const mobile = await page.locator('#links li').first().locator('.node').evaluateAll(nodes => nodes.map(node => ({x:node.offsetLeft,y:node.offsetTop})));
   assert(mobile[1].y > mobile[0].y);
+  await audit('mobile walkthrough');
   for (const c of cases) {
     await page.locator('#role').selectOption(c.persona);
     await page.locator('#case').selectOption(c.id);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile overflow ' + c.id);
   }
   if (report) await page.locator('#graph').screenshot({path: path.join(path.dirname(report),'walkthrough-mobile.png')});
+  await page.goto(site + '?subject=Computing&stage=Key+Stage+1&q=misleading');
+  await expect(page.locator('#message')).toContainText('record');
+  await page.locator('#filteredGraph').click();
+  await expect(page.locator('#page-title')).toHaveText('Explore the filtered curriculum');
+  await expect(page.locator('#count')).toContainText('relationships');
+  assert.equal(await page.locator('#timeline').isVisible(), false);
+  const bridge = new URL(page.url()).searchParams;
+  assert.equal(bridge.get('subject'), 'Computing');
+  assert.equal(bridge.get('stage'), 'Key Stage 1');
+  assert.equal(bridge.get('q'), 'misleading');
+  await audit('mobile atlas selection');
   await page.goto(url.href + '?case=does-not-exist');
   await expect(page.locator('#load')).toContainText('Unknown question');
   assert.deepEqual(errors, []);
   return {status:'passed', source:site, questions:observed, checked:observed.length, mobile_width:390,
     cases_without_horizontal_overflow:cases.length, complete_graph_edges:38918, sample_bookmark:bookmark,
-    filtered_result:filtered, assertion_verified:true, console_errors:errors};
+    filtered_result:filtered, assertion_verified:true, accessibility, console_errors:errors};
 }
 async function main() {
   const [target='--local', report] = process.argv.slice(2);
@@ -115,7 +145,8 @@ async function main() {
   let browser;
   try {
     browser = await chromium.launch({channel:'chrome'});
-    const page = await browser.newPage({viewport:{width:1280,height:900}});
+    const context = await browser.newContext({viewport:{width:1280,height:900}});
+    const page = await context.newPage();
     const result = await check(page, server?.url || target, report);
     if (report) fs.writeFileSync(report, JSON.stringify(result, null, 2) + '\n');
     console.log(result.checked + ' question journeys passed on desktop and mobile; ' + result.filtered_result);
