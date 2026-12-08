@@ -55,28 +55,46 @@ function drawComparison(item) {
   const review = comparisons[item.id];
   byId('model-review').hidden = !review;
   const attempts = byId('attempts');
+  const blindAttempts = byId('blind-attempts');
   attempts.replaceChildren();
+  blindAttempts.replaceChildren();
   if (!review) return;
+  const hasBlind = Boolean(review.blind_attempts);
+  byId('blind-review').hidden = !hasBlind;
+  byId('historical-recommendation').hidden = !hasBlind;
+  byId('historical-attempts').open = !hasBlind;
   byId('comparison').href = evaluationBase + 'case-comparisons.md#' + item.id.toLowerCase();
-  byId('recommendation').textContent = review.recommendation;
+  byId('recommendation').textContent = review.blind_recommendation ?? review.recommendation;
+  byId('historical-recommendation').replaceChildren(
+    element('p', review.recommendation),
+    link('Historical recommendation record', evaluationBase + review.recommendation_record)
+  );
   const evidence = byId('recommendation-evidence');
-  evidence.replaceChildren(link('Recommendation record', evaluationBase + review.recommendation_record));
+  evidence.replaceChildren(link('Recommendation record', evaluationBase + (review.blind_recommendation_record ?? review.recommendation_record)));
   item.sources.forEach((path, i) => evidence.append(' · ', link('Curriculum source ' + (i + 1), sourceBase() + path)));
   const maximum = 2 * item.weights.reduce((sum, value) => sum + value, 0);
-  for (const attempt of review.attempts) {
+  for (const attempt of [...(review.blind_attempts ?? []), ...review.attempts]) {
     const article = element('article');
+    if (attempt.model_key) article.dataset.model = attempt.model_key;
     const details = element('details');
     const answer = element('p', attempt.answer);
     answer.className = 'recorded-answer';
     const criteria = element('ol');
+    const notes = attempt.criterion_notes ??
+      (attempt.marks === review.recommendation_record ? review.criterion_notes : []);
     item.criteria.forEach((criterion, i) => {
       const line = element('li', criterion + ' · ' + attempt.scores[i] + '/2, weight ' + item.weights[i]);
-      if (attempt.marks === review.recommendation_record) line.append(element('p', review.criterion_notes[i]));
+      if (notes[i]) line.append(element('p', notes[i]));
       criteria.append(line);
     });
-    details.append(element('summary', 'Read the recorded answer and criterion marks'), answer, criteria,
-      link('Observed answer', evaluationBase + attempt.run), ' · ', link('Marking record', evaluationBase + attempt.marks));
-    article.append(element('h4', attempt.title), element('p', 'Score ' + attempt.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + attempt.weighted + '/' + maximum));
+    details.append(element('summary', 'Read the recorded answer and criterion marks'), answer, criteria);
+    if (attempt.recommendation) {
+      const note = element('p', attempt.recommendation);
+      note.className = 'attempt-recommendation';
+      details.append(note);
+    }
+    details.append(link('Observed answer', evaluationBase + attempt.run), ' · ', link('Marking record', evaluationBase + attempt.marks));
+    article.append(element('h5', attempt.title), element('p', 'Score ' + attempt.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + attempt.weighted + '/' + maximum));
     if (attempt.flags.length) {
       const flags = element('ul');
       flags.append(...attempt.flags.map(flag => element('li', flag)));
@@ -85,7 +103,7 @@ function drawComparison(item) {
       article.append(element('p', 'The reviewer flagged no critical checks.'));
     }
     article.append(details);
-    attempts.append(article);
+    (attempt.model_key ? blindAttempts : attempts).append(article);
   }
 }
 

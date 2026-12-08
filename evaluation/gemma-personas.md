@@ -28,13 +28,15 @@ Against Qwen2.5, Gemma earned 53 more points with 12 fewer flagged answers. It s
 - **Queries and quotations.** Execute queries on the pinned graph. Gemma used the wrong predicate in one answer and corrected it in another. Retrieve original literals before quoting. The Year 5 excerpt stops before the descriptor wording. [Failed query](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-DIS) · [Successful correction](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-DEVELOPER-COR) · [Probability source packet](trial-evidence/P-SUBJECT_EDITOR-COR.txt)
 - **Safeguarding and accessibility.** Signpost individual concerns to the school’s safeguarding procedure. Test accessibility on the rendered screen. Gemma described curriculum metadata but omitted these actions. [Safeguarding disclosure](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-SAFEGUARDING_LEAD-COR) · [Accessible export](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-APP)
 
-## Which model to try next
+## Follow-up trials proposed in the Gemma 12B study
+
+The three trials proposed below have now been run on all 84 prompts. [Matched answers and updated recommendations](blind-model-comparison.md)
 
 **Run Qwen3 4B on the same first-answer prompts.** Qwen3 saw Qwen2.5’s answers. Test both conditions for each model to distinguish revision from first-answer performance. Record marks, elapsed time and peak memory.
 
 **Try Qwen3.5-9B** as a nearer-sized cross-family comparison. Test whether it distinguishes missing evidence from missing curriculum content. Pin quantisation, chat template and thinking mode. [Qwen model card](https://huggingface.co/Qwen/Qwen3.5-9B)
 
-**Try Gemma 4 26B A4B Instruct** to test scale within the family. Its mixture-of-experts architecture activates about 3.8 billion parameters per token. Measure resident memory and latency on the same machine. Both candidates await testing on these questions. [Google model card](https://huggingface.co/google/gemma-4-26B-A4B-it)
+**Try Gemma 4 26B A4B Instruct** to test scale within the family. Its mixture-of-experts architecture activates about 3.8 billion parameters per token. Measure resident memory and latency on the same machine. [Google model card](https://huggingface.co/google/gemma-4-26B-A4B-it)
 
 For new questions, hold back unseen paraphrases and annotate which rubric facts each packet supplies. Some prudent abstentions scored poorly for task completion. Repeat critical cases across seeds. Educator and learner trials are still needed to measure usefulness.
 

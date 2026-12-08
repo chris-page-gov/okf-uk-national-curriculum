@@ -6,6 +6,35 @@ const { spawn } = require('node:child_process');
 const { once } = require('node:events');
 const { chromium, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
+const blindModels = ['qwen3-4b', 'qwen35-9b', 'gemma4-26b'];
+
+async function checkAttempts(page, selector, attempts, review, c) {
+  const maximum = 2 * c.weights.reduce((sum, value) => sum + value, 0);
+  const displayed = await page.locator(selector + ' article').evaluateAll(articles => articles.map(a => ({
+    model: a.dataset.model,
+    title: a.querySelector('h5').textContent,
+    score: a.querySelector('p').textContent,
+    flags: [...a.querySelectorAll(':scope > ul li')].map(li => li.textContent),
+    answer: a.querySelector('.recorded-answer').textContent,
+    criteria: [...a.querySelectorAll('ol li')].map(li => li.textContent),
+    recommendation: a.querySelector('.attempt-recommendation')?.textContent,
+    evidence: [...a.querySelectorAll('details > a')].map(link => link.href.split('/evaluation/')[1]),
+  })));
+  assert.deepEqual(displayed, attempts.map(a => {
+    const notes = a.criterion_notes ?? (a.marks === review.recommendation_record ? review.criterion_notes : []);
+    return {
+      model: a.model_key,
+      title: a.title,
+      score: 'Score ' + a.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + a.weighted + '/' + maximum,
+      flags: a.flags,
+      answer: a.answer,
+      criteria: c.criteria.map((criterion, i) => criterion + ' · ' + a.scores[i] + '/2, weight ' +
+        c.weights[i] + (notes[i] ?? '')),
+      recommendation: a.recommendation,
+      evidence: [a.run, a.marks],
+    };
+  }));
+}
 
 async function localServer() {
   const code = [
@@ -35,6 +64,12 @@ async function check(page, site, report) {
   const reviews = await comparisonFile.json();
   assert.equal(Object.keys(reviews).length, 84);
   assert.equal(Object.values(reviews).filter(r => r.attempts.length === 4).length, 22);
+  const blindReviews = Object.values(reviews).filter(r => r.blind_attempts);
+  assert.equal(blindReviews.length, 84);
+  for (const review of blindReviews) {
+    assert.deepEqual(review.blind_attempts.map(a => a.model_key), blindModels);
+    assert(review.blind_recommendation.trim());
+  }
   await page.goto(url.href);
   await expect(page.locator('#guide')).toBeVisible();
   const accessibility = [];
@@ -65,23 +100,19 @@ async function check(page, site, report) {
       await expect(comparison).toBeVisible();
       assert.equal(new URL(await comparison.getAttribute('href')).hash, '#' + c.id.toLowerCase());
       const review = reviews[c.id];
-      await expect(page.locator('#recommendation')).toHaveText(review.recommendation);
+      await expect(page.locator('#recommendation')).toHaveText(review.blind_recommendation ?? review.recommendation);
       const evidence = page.locator('#recommendation-evidence a');
       await expect(evidence).toHaveCount(c.sources.length + 1);
-      assert((await evidence.first().getAttribute('href')).endsWith('/' + review.recommendation_record));
-      const maximum = 2 * c.weights.reduce((sum, value) => sum + value, 0);
-      const displayed = await page.locator('#attempts article').evaluateAll(articles => articles.map(a => ({
-        title: a.querySelector('h4').textContent, score: a.querySelector('p').textContent,
-        flags: [...a.querySelectorAll(':scope > ul li')].map(li => li.textContent),
-        answer: a.querySelector('.recorded-answer').textContent,
-        criteria: [...a.querySelectorAll('ol li')].map(li => li.textContent),
-      })));
-      assert.deepEqual(displayed, review.attempts.map(a => ({
-        title: a.title, score: 'Score ' + a.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + a.weighted + '/' + maximum,
-        flags: a.flags, answer: a.answer,
-        criteria: c.criteria.map((criterion, i) => criterion + ' · ' + a.scores[i] + '/2, weight ' +
-          c.weights[i] + (a.marks === review.recommendation_record ? review.criterion_notes[i] : '')),
-      })));
+      assert((await evidence.first().getAttribute('href')).endsWith('/' + (review.blind_recommendation_record ?? review.recommendation_record)));
+      await checkAttempts(page, '#attempts', review.attempts, review, c);
+      if (review.blind_attempts) {
+        await expect(page.locator('#blind-review')).toBeVisible();
+        await expect(page.locator('#blind-comparison')).toHaveAttribute('href', /\/evaluation\/blind-model-comparison\.md$/);
+        await checkAttempts(page, '#blind-attempts', review.blind_attempts, review, c);
+        await expect(page.locator('#historical-recommendation p')).toHaveText(review.recommendation);
+      } else {
+        await expect(page.locator('#blind-review')).toBeHidden();
+      }
     } else {
       await expect(page.locator('#model-review')).toBeHidden();
       await expect(page.locator('#attempts article')).toHaveCount(0);
@@ -100,6 +131,13 @@ async function check(page, site, report) {
   const selection = 'P-SUBJECT_EDITOR-APP';
   await page.goto(url.href + '?case=' + selection);
   await expect(page.locator('#count')).toContainText('1 relationship');
+  if (blindReviews.length) {
+    for (const summary of await page.locator('#blind-attempts summary').all()) {
+      await summary.click();
+    }
+    await audit('expanded desktop blind first answers');
+    await page.locator('#historical-attempts > summary').click();
+  }
   await page.locator('#attempts article').nth(2).locator('summary').click();
   await expect(page.locator('#attempts article').nth(2).locator('.recorded-answer')).toBeVisible();
   await page.locator('#links li .pivot').last().click();
@@ -147,10 +185,21 @@ async function check(page, site, report) {
     await page.locator('#role').selectOption(c.persona);
     await page.locator('#case').selectOption(c.id);
     if (c.id.startsWith('P-')) {
+      const review = reviews[c.id];
+      for (const attempt of review.blind_attempts ?? []) {
+        const card = page.locator('#blind-attempts').locator('article[data-model="' + attempt.model_key + '"]');
+        await card.locator('summary').click();
+        await expect(card.locator('.recorded-answer')).toBeVisible();
+        await expect(card.locator('.recorded-answer')).toHaveText(attempt.answer);
+        await expect(card.locator('ol li p')).toHaveText(attempt.criterion_notes);
+        await expect(card.locator('.attempt-recommendation')).toHaveText(attempt.recommendation);
+      }
+      if (review.blind_attempts) await page.locator('#historical-attempts > summary').click();
       const gemma = page.locator('#attempts article').nth(2);
       await gemma.locator('summary').click();
-      await expect(gemma.locator('.recorded-answer')).toHaveText(reviews[c.id].attempts[2].answer);
+      await expect(gemma.locator('.recorded-answer')).toHaveText(review.attempts[2].answer);
       await expect(page.locator('#recommendation')).toBeVisible();
+      if (c.id === selection && review.blind_attempts) await audit('expanded mobile blind first answers');
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile overflow ' + c.id);
   }
@@ -170,6 +219,7 @@ async function check(page, site, report) {
   await expect(page.locator('#load')).toContainText('Unknown question');
   assert.deepEqual(errors, []);
   return {status:'passed', source:site, questions:observed, checked:observed.length, mobile_width:390,
+    blind_comparison_questions:blindReviews.length,
     cases_without_horizontal_overflow:cases.length, complete_graph_edges:38918, sample_bookmark:bookmark,
     filtered_result:filtered, assertion_verified:true, accessibility, console_errors:errors};
 }

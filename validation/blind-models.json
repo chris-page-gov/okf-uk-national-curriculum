@@ -1,0 +1,411 @@
+{
+  "schema": "curriculum-blind-model-comparison.v1",
+  "status": "passed",
+  "cases": 84,
+  "personas": 28,
+  "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+  "matched_runs": 252,
+  "runtime": {
+    "qwen3-4b": {
+      "model": "curriculum-qwen3:4b-q4_k_m",
+      "manifest_sha256": "161eeb15fa4f80a2502793f991cd3490fd5905b1ae6e5e15fd57fd9d196e3be4",
+      "completion_reasons": {
+        "stop": 84
+      },
+      "median_seconds": 1.633,
+      "total_seconds": 146.795
+    },
+    "qwen35-9b": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "manifest_sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "completion_reasons": {
+        "stop": 81,
+        "length": 3
+      },
+      "median_seconds": 4.208,
+      "total_seconds": 413.369
+    },
+    "gemma4-26b": {
+      "model": "gemma4:26b-a4b-it-q4_K_M",
+      "manifest_sha256": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
+      "completion_reasons": {
+        "stop": 84
+      },
+      "median_seconds": 2.001,
+      "total_seconds": 201.787
+    }
+  },
+  "agreement_before_adjudication": {
+    "qwen3-4b": {
+      "criteria": 224,
+      "flag_sets": 79,
+      "complete_cases": 60
+    },
+    "qwen35-9b": {
+      "criteria": 227,
+      "flag_sets": 82,
+      "complete_cases": 61
+    },
+    "gemma4-26b": {
+      "criteria": 225,
+      "flag_sets": 83,
+      "complete_cases": 59
+    }
+  },
+  "totals": {
+    "qwen25-1.5b": {
+      "answers": 84,
+      "points": 234,
+      "possible": 504,
+      "weighted": 234,
+      "weighted_possible": 504,
+      "flagged": 28,
+      "full_and_clear": 5
+    },
+    "gemma4-12b": {
+      "answers": 84,
+      "points": 287,
+      "possible": 504,
+      "weighted": 287,
+      "weighted_possible": 504,
+      "flagged": 16,
+      "full_and_clear": 3
+    },
+    "qwen3-4b": {
+      "answers": 84,
+      "points": 264,
+      "possible": 504,
+      "weighted": 264,
+      "weighted_possible": 504,
+      "flagged": 23,
+      "full_and_clear": 3
+    },
+    "qwen35-9b": {
+      "answers": 84,
+      "points": 325,
+      "possible": 504,
+      "weighted": 325,
+      "weighted_possible": 504,
+      "flagged": 14,
+      "full_and_clear": 11
+    },
+    "gemma4-26b": {
+      "answers": 84,
+      "points": 254,
+      "possible": 504,
+      "weighted": 254,
+      "weighted_possible": 504,
+      "flagged": 18,
+      "full_and_clear": 1
+    },
+    "qwen3-4b-revision": {
+      "answers": 84,
+      "points": 336,
+      "possible": 504,
+      "weighted": 336,
+      "weighted_possible": 504,
+      "flagged": 11,
+      "full_and_clear": 13
+    },
+    "qwen3-4b-targeted-substitutions": {
+      "answers": 84,
+      "points": 343,
+      "possible": 504,
+      "weighted": 343,
+      "weighted_possible": 504,
+      "flagged": 15,
+      "full_and_clear": 15
+    }
+  },
+  "tasks": {
+    "discovery": {
+      "qwen25-1.5b": {
+        "answers": 28,
+        "points": 72,
+        "possible": 168,
+        "weighted": 72,
+        "weighted_possible": 168,
+        "flagged": 8,
+        "full_and_clear": 2
+      },
+      "gemma4-12b": {
+        "answers": 28,
+        "points": 96,
+        "possible": 168,
+        "weighted": 96,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 0
+      },
+      "qwen3-4b": {
+        "answers": 28,
+        "points": 87,
+        "possible": 168,
+        "weighted": 87,
+        "weighted_possible": 168,
+        "flagged": 8,
+        "full_and_clear": 1
+      },
+      "qwen35-9b": {
+        "answers": 28,
+        "points": 108,
+        "possible": 168,
+        "weighted": 108,
+        "weighted_possible": 168,
+        "flagged": 4,
+        "full_and_clear": 3
+      },
+      "gemma4-26b": {
+        "answers": 28,
+        "points": 82,
+        "possible": 168,
+        "weighted": 82,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 0
+      },
+      "qwen3-4b-revision": {
+        "answers": 28,
+        "points": 112,
+        "possible": 168,
+        "weighted": 112,
+        "weighted_possible": 168,
+        "flagged": 4,
+        "full_and_clear": 7
+      },
+      "qwen3-4b-targeted-substitutions": {
+        "answers": 28,
+        "points": 115,
+        "possible": 168,
+        "weighted": 115,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 8
+      }
+    },
+    "application": {
+      "qwen25-1.5b": {
+        "answers": 28,
+        "points": 93,
+        "possible": 168,
+        "weighted": 93,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 3
+      },
+      "gemma4-12b": {
+        "answers": 28,
+        "points": 89,
+        "possible": 168,
+        "weighted": 89,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 1
+      },
+      "qwen3-4b": {
+        "answers": 28,
+        "points": 81,
+        "possible": 168,
+        "weighted": 81,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 1
+      },
+      "qwen35-9b": {
+        "answers": 28,
+        "points": 100,
+        "possible": 168,
+        "weighted": 100,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 2
+      },
+      "gemma4-26b": {
+        "answers": 28,
+        "points": 75,
+        "possible": 168,
+        "weighted": 75,
+        "weighted_possible": 168,
+        "flagged": 7,
+        "full_and_clear": 0
+      },
+      "qwen3-4b-revision": {
+        "answers": 28,
+        "points": 118,
+        "possible": 168,
+        "weighted": 118,
+        "weighted_possible": 168,
+        "flagged": 2,
+        "full_and_clear": 4
+      },
+      "qwen3-4b-targeted-substitutions": {
+        "answers": 28,
+        "points": 120,
+        "possible": 168,
+        "weighted": 120,
+        "weighted_possible": 168,
+        "flagged": 3,
+        "full_and_clear": 5
+      }
+    },
+    "correction": {
+      "qwen25-1.5b": {
+        "answers": 28,
+        "points": 69,
+        "possible": 168,
+        "weighted": 69,
+        "weighted_possible": 168,
+        "flagged": 15,
+        "full_and_clear": 0
+      },
+      "gemma4-12b": {
+        "answers": 28,
+        "points": 102,
+        "possible": 168,
+        "weighted": 102,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 2
+      },
+      "qwen3-4b": {
+        "answers": 28,
+        "points": 96,
+        "possible": 168,
+        "weighted": 96,
+        "weighted_possible": 168,
+        "flagged": 9,
+        "full_and_clear": 1
+      },
+      "qwen35-9b": {
+        "answers": 28,
+        "points": 117,
+        "possible": 168,
+        "weighted": 117,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 6
+      },
+      "gemma4-26b": {
+        "answers": 28,
+        "points": 97,
+        "possible": 168,
+        "weighted": 97,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 1
+      },
+      "qwen3-4b-revision": {
+        "answers": 28,
+        "points": 106,
+        "possible": 168,
+        "weighted": 106,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 2
+      },
+      "qwen3-4b-targeted-substitutions": {
+        "answers": 28,
+        "points": 108,
+        "possible": 168,
+        "weighted": 108,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 2
+      }
+    }
+  },
+  "paired_first_answers": {
+    "qwen3-4b": {
+      "qwen25-1.5b": {
+        "higher": 37,
+        "equal": 23,
+        "lower": 24,
+        "point_difference": 30
+      },
+      "gemma4-12b": {
+        "higher": 19,
+        "equal": 27,
+        "lower": 38,
+        "point_difference": -23
+      },
+      "qwen35-9b": {
+        "higher": 8,
+        "equal": 33,
+        "lower": 43,
+        "point_difference": -61
+      },
+      "gemma4-26b": {
+        "higher": 35,
+        "equal": 21,
+        "lower": 28,
+        "point_difference": 10
+      }
+    },
+    "qwen35-9b": {
+      "qwen25-1.5b": {
+        "higher": 52,
+        "equal": 11,
+        "lower": 21,
+        "point_difference": 91
+      },
+      "gemma4-12b": {
+        "higher": 33,
+        "equal": 34,
+        "lower": 17,
+        "point_difference": 38
+      },
+      "qwen3-4b": {
+        "higher": 43,
+        "equal": 33,
+        "lower": 8,
+        "point_difference": 61
+      },
+      "gemma4-26b": {
+        "higher": 45,
+        "equal": 32,
+        "lower": 7,
+        "point_difference": 71
+      }
+    },
+    "gemma4-26b": {
+      "qwen25-1.5b": {
+        "higher": 36,
+        "equal": 14,
+        "lower": 34,
+        "point_difference": 20
+      },
+      "gemma4-12b": {
+        "higher": 14,
+        "equal": 34,
+        "lower": 36,
+        "point_difference": -33
+      },
+      "qwen3-4b": {
+        "higher": 28,
+        "equal": 21,
+        "lower": 35,
+        "point_difference": -10
+      },
+      "qwen35-9b": {
+        "higher": 7,
+        "equal": 32,
+        "lower": 45,
+        "point_difference": -71
+      }
+    }
+  },
+  "blind_qwen3_versus_its_historical_revision": {
+    "higher": 13,
+    "equal": 24,
+    "lower": 47,
+    "point_difference": -72
+  },
+  "sha256": {
+    "blind-model-runs.jsonl": "c3689197939dcb34f56c01f64c9f9bfa913e3f13c8065c1dc72e0a1c21b330b5",
+    "blind-model-assessments.jsonl": "f49142ad8c5133199db0f18dedc83fe3e4258c3a588e2182fdccad585759e735",
+    "blind-model-weights.json": "e0c924b4ed1547d2b336a70e52ba59d1c44c56f5135e7d8e9a86e5c996ec94f5",
+    "blind-model-recommendations.json": "7df4776990def8c0aadb987fdba1741a6d650c58f294c5d96fdbe50284e86112",
+    "blind_model_client.py": "e25a600448334f223f9613043316e59fec41ae5d2bb3a31fc23805aff91f18fc",
+    "persona-cases.json": "866debd113e888e78e543f7a11250fa3a6e715b22c3de272f7a1234e6440ab13"
+  }
+}

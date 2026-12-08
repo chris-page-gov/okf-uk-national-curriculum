@@ -12,15 +12,23 @@ SITE = "https://chris-page-gov.github.io/okf-uk-national-curriculum/"
 UPSTREAM = (
     f"https://github.com/chris-page-gov/national-curriculum-dataset/blob/{COMMIT}/"
 )
+BLIND_MODELS = {
+    "qwen3-4b": "Qwen3 4B",
+    "qwen35-9b": "Qwen3.5-9B",
+    "gemma4-26b": "Gemma 4 26B A4B Instruct",
+}
+BLIND_RUNS = "blind-model-runs.jsonl"
+BLIND_GRADES = "blind-model-assessments.jsonl"
+BLIND_RECOMMENDATIONS = "blind-model-recommendations.json"
 
 
-def labelled_rows(filename, key):
+def labelled_rows(filename, *keys):
     rows = {}
     for line, text in enumerate((EVALUATION / filename).read_text().splitlines(), 1):
         item = json.loads(text)
-        ident = item[key]
+        ident = tuple(item[key] for key in keys) if len(keys) > 1 else item[keys[0]]
         if ident in rows:
-            raise ValueError(f"Duplicate {key} in {filename}: {ident}")
+            raise ValueError(f"Duplicate key {keys} in {filename}: {ident}")
         rows[ident] = (item, f"{filename}#L{line}")
     return rows
 
@@ -61,6 +69,63 @@ def attempt(title, answer, grade, case, grade_run_key):
     }
 
 
+def assessment_notes(mark, case, title):
+    notes = mark["criterion_notes"]
+    if (
+        not isinstance(notes, list)
+        or len(notes) != len(case["expected"])
+        or any(not isinstance(note, str) or not note.strip() for note in notes)
+    ):
+        raise ValueError(f"Missing {title} criterion notes for {case['id']}")
+    recommendation = mark["recommendation"]
+    if not isinstance(recommendation, str) or not recommendation.strip():
+        raise ValueError(f"Missing {title} recommendation for {case['id']}")
+    return notes, recommendation
+
+
+def blind_comparisons(cases):
+    inputs = (BLIND_RUNS, BLIND_GRADES, BLIND_RECOMMENDATIONS)
+    present = [name for name in inputs if (EVALUATION / name).is_file()]
+    if len(present) != len(inputs):
+        raise ValueError(f"Incomplete blind comparison inputs: {present}")
+    runs = labelled_rows(BLIND_RUNS, "model_key", "case_id")
+    grades = labelled_rows(BLIND_GRADES, "model_key", "case_id")
+    recommendations = json.loads((EVALUATION / BLIND_RECOMMENDATIONS).read_text())
+    expected = {(model, case["id"]) for model in BLIND_MODELS for case in cases}
+    if set(runs) != expected or set(grades) != expected:
+        raise ValueError(
+            "Each blind first-answer model requires a marked run for every role task"
+        )
+    if len({run["run_id"] for run, _ in runs.values()}) != len(runs):
+        raise ValueError("Blind first answers require unique run identifiers")
+    if set(recommendations) != {case["id"] for case in cases} or any(
+        not isinstance(note, str) or not note.strip()
+        for note in recommendations.values()
+    ):
+        raise ValueError("Every role task requires a blind comparison recommendation")
+    result = {}
+    for case in cases:
+        cid = case["id"]
+        attempts = []
+        for model, label in BLIND_MODELS.items():
+            key = (model, cid)
+            title = f"Blind first answer · {label}"
+            item = attempt(title, runs[key], grades[key], case, "run_id")
+            notes, recommendation = assessment_notes(grades[key][0], case, label)
+            item.update(
+                model_key=model,
+                criterion_notes=notes,
+                recommendation=recommendation,
+            )
+            attempts.append(item)
+        result[cid] = {
+            "blind_attempts": attempts,
+            "blind_recommendation": recommendations[cid],
+            "blind_recommendation_record": BLIND_RECOMMENDATIONS,
+        }
+    return result
+
+
 def comparison_data(cases):
     baseline = labelled_rows("runs.jsonl", "run_id")
     grades = labelled_rows("grades.jsonl", "run_id")
@@ -71,6 +136,7 @@ def comparison_data(cases):
     follow_up_reviews = labelled_rows("follow-up-assessments.jsonl", "case_id")
     gemma = labelled_rows("gemma-persona-runs.jsonl", "case_id")
     gemma_reviews = labelled_rows("gemma-persona-assessments.jsonl", "case_id")
+    blind_reviews = blind_comparisons(cases)
     expected = {c["id"] for c in cases}
     if any(set(rows) != expected for rows in (repeated, reviews, gemma, gemma_reviews)):
         raise ValueError("Each role task requires a marked Qwen3 and Gemma answer")
@@ -110,29 +176,21 @@ def comparison_data(cases):
                 )
             )
         mark, mark_ref = gemma_reviews[cid]
-        notes = mark["criterion_notes"]
-        if len(notes) != len(case["expected"]) or any(
-            not isinstance(n, str) or not n.strip() for n in notes
-        ):
-            raise ValueError(f"Missing Gemma criterion notes for {cid}")
-        if (
-            not isinstance(mark["recommendation"], str)
-            or not mark["recommendation"].strip()
-        ):
-            raise ValueError(f"Missing recommendation for {cid}")
+        notes, recommendation = assessment_notes(mark, case, "Gemma")
         result[cid] = {
             "attempts": items,
             "criterion_notes": notes,
-            "recommendation": mark["recommendation"],
+            "recommendation": recommendation,
             "recommendation_record": mark_ref,
+            **blind_reviews.get(cid, {}),
         }
     return result
 
 
-def section(item, maximum):
+def section(item, maximum, heading="###"):
     scores = item["scores"]
     lines = [
-        f"### {item['title']}",
+        f"{heading} {item['title']}",
         "",
         quotation(item["answer"]),
         "",
@@ -150,6 +208,12 @@ def section(item, maximum):
         )
     else:
         lines.extend(["The reviewer flagged no critical checks.", ""])
+    if "criterion_notes" in item:
+        lines.extend(
+            ["Criterion notes", ""]
+            + [f"{i}. {note}" for i, note in enumerate(item["criterion_notes"], 1)]
+            + ["", item["recommendation"], ""]
+        )
     lines.extend(
         [f"[Observed answer]({item['run']}) · [Marking record]({item['marks']})", ""]
     )
@@ -163,12 +227,20 @@ def outputs():
         "# Marked answers by question",
         "",
         (
-            "Each role question has recorded answers from Qwen2.5, Qwen3 and Gemma and an editorial recommendation. "
-            "Each criterion earns 0, 1 or 2 points before weighting. Qwen3 received the first answer and revised evidence instructions. "
+            "Each role question has five blind first answers and an editorial recommendation. "
+            "Each criterion earns 0, 1 or 2 points before weighting. In a separate revision trial Qwen3 4B received the earlier answer and revised evidence instructions. "
             "Selected questions also have a separately marked Qwen3 follow-up. [Evaluation method and results](results-summary.md)"
         ),
         "",
     ]
+    if any("blind_attempts" in review for review in data.values()):
+        lines.extend(
+            [
+                "The blind comparison records three independent first answers to each question, with no prior answer or marking material. The historical trials follow the blind answers for each question.",
+                "[Blind first-answer method and results](blind-model-comparison.md)",
+                "",
+            ]
+        )
     for case in cases:
         cid = case["id"]
         review = data[cid]
@@ -182,7 +254,28 @@ def outputs():
                 "",
                 f"[Open the walkthrough, timeline and graph]({SITE}walkthroughs.html?case={cid})",
                 "",
-                "### Reviewer recommendation",
+            ]
+        )
+        if "blind_attempts" in review:
+            lines.extend(
+                [
+                    "### Editorial recommendation",
+                    "",
+                    review["blind_recommendation"],
+                    "",
+                    f"[Editorial recommendation records]({review['blind_recommendation_record']})",
+                    "",
+                    "### Blind first answers",
+                    "",
+                ]
+            )
+            for item in review["blind_attempts"]:
+                lines.extend(section(item, 2 * sum(case["weights"]), "####"))
+            lines.extend(["### Historical trials", ""])
+        historical_heading = "####" if "blind_attempts" in review else "###"
+        lines.extend(
+            [
+                f"{historical_heading} Reviewer recommendation",
                 "",
                 review["recommendation"],
                 "",
@@ -192,7 +285,7 @@ def outputs():
                     for i, src in enumerate(case["sources"], 1)
                 ),
                 "",
-                "### Marking criteria",
+                f"{historical_heading} Marking criteria",
                 "",
             ]
         )
@@ -202,7 +295,7 @@ def outputs():
             lines.append(f"- {criterion} (weight {weight}). Gemma assessment: {note}")
         lines.append("")
         for item in review["attempts"]:
-            lines.extend(section(item, 2 * sum(case["weights"])))
+            lines.extend(section(item, 2 * sum(case["weights"]), historical_heading))
     return {
         "evaluation/case-comparisons.md": "\n".join(lines),
         "data/walkthrough-comparisons.json": json.dumps(
