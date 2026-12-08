@@ -46,5 +46,17 @@ def curriculum_trail(start: str, target: str, max_steps: int = 4) -> dict:
     return reader.trail(start, target, max_steps)
 
 
+@app.tool()
+def list_curriculum_questions(persona: str = "", kind: str = "") -> dict:
+    """Find walkthrough IDs by constituent or task type."""
+    return reader.list_walkthroughs(persona, kind)
+
+
+@app.tool()
+def read_curriculum_walkthrough(case_id: str) -> dict:
+    """Return an authored worked answer, separated from cited curriculum evidence. Use outside blind trials."""
+    return reader.walkthrough(case_id)
+
+
 if __name__ == "__main__":
     app.run(transport="stdio")

@@ -1,8 +1,7 @@
-// Run with the browser dependencies from the Explorer revision in source/explorer-lock.json.
-const path = require('node:path');
+// Both browser journeys use the producer's locked Playwright installation.
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const { chromium, expect } = require(path.resolve(process.env.EXPLORER_ROOT || '../okf-explorer', 'apps/okf-explorer/node_modules/@playwright/test'));
+const { chromium, expect } = require('@playwright/test');
 const [site = 'https://chris-page-gov.github.io/okf-uk-national-curriculum/', explorer = 'https://chris-page-gov.github.io/okf-explorer/explore/', report] = process.argv.slice(2);
 const descriptor = new URL('okf-explorer.json', site);
 const example = 'example-e464b43d';

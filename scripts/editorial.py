@@ -49,7 +49,7 @@ def build(root=ROOT):
         f"The descriptor points to an example. Its own status is {record(status(example))}. {citation(example)}",
     ]
     body = f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>What does the draft say about AI in key stage 1?</title><link rel="stylesheet" href="web/atlas.css"></head><body>
-<header><nav class="wrap mast"><a class="brand" href="./">Curriculum atlas</a><a href="https://github.com/chris-page-gov/okf-uk-national-curriculum">Repository</a></nav></header>
+<header><nav class="wrap mast"><a class="brand" href="./">Curriculum atlas</a><a href="walkthroughs.html">All question walkthroughs</a></nav></header>
 <main class="wrap walk"><p class="edition">Worked question · England consultation draft · 0.1.0</p><h1>What does the draft say about AI in key stage 1?</h1>
 <p>How could a computing teacher explore misleading AI output with a class? Which parts come from the proposals, and which decisions belong to the teacher?</p>
 <h2>Follow the evidence</h2><ol class="path">{"".join("<li>" + step + "</li>" for step in path)}</ol>

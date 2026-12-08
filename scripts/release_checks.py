@@ -35,6 +35,9 @@ def compare(other):
             "examples/personas.jsonld",
             "examples/personas.yamlld",
             "walkthrough.html",
+            "data/walkthroughs.json",
+            "data/walkthrough-edges.json.gz",
+            "docs/questions.md",
         }
     )
     actual = {f.relative_to(other).as_posix() for f in other.rglob("*") if f.is_file()}
@@ -96,11 +99,18 @@ def negatives():
     }
 
 
-def digest_planes():
+def digest_planes(record=False):
+    def bind(name, value):
+        if record:
+            store(name, value)
+        elif json.loads((ROOT / name).read_bytes()) != value:
+            raise ValueError("Release evidence differs for " + name)
+
     groups = {
         "control": [
             "okf-explorer.json",
             "okf-bundle.json",
+            "okf-bundle.yamlld",
             "okf.semantic.json",
             "okf.publication.json",
             "source/explorer-lock.json",
@@ -114,13 +124,19 @@ def digest_planes():
             "examples/personas.yamlld",
             "examples/personas.jsonld",
             "evaluation/cases.json",
+            "source/editorial/walkthroughs.json",
+            "source/editorial/worked-answers.json",
+            "data/walkthroughs.json",
+            "data/walkthrough-edges.json.gz",
             "evaluation/persona-cases.json",
         ],
         "presentation": [
             "index.html",
             "evaluation.html",
+            "walkthroughs.html",
             "walkthrough.html",
             "web/*",
+            "docs/questions.md",
             "domain-profile/consumer-lock.json",
             "data/explorer/presentation.json",
             "data/explorer/labels.json",
@@ -135,12 +151,12 @@ def digest_planes():
             if file.is_file()
         }
         name = "validation/digests/" + plane + "-plane.json"
-        store(name, dict(sorted(files.items())))
+        bind(name, dict(sorted(files.items())))
         root = {"path": name, "sha256": hashed(ROOT / name)}
-        store("validation/digests/" + plane + "-plane-root.json", root)
+        bind("validation/digests/" + plane + "-plane-root.json", root)
         artefacts.append(root)
     return {
-        "producer": {"name": "okf-uk-national-curriculum", "version": "0.1.0"},
+        "producer": {"name": "okf-uk-national-curriculum", "version": "0.2.0"},
         "source_revision": COMMIT,
         "artifacts": artefacts,
     }
@@ -160,7 +176,11 @@ if __name__ == "__main__":
         name = "negative-cases"
         result = negatives()
         if args.record:
-            store("validation/release-manifest.json", digest_planes())
+            store("validation/release-manifest.json", digest_planes(record=True))
+        elif digest_planes() != json.loads(
+            (ROOT / "validation/release-manifest.json").read_bytes()
+        ):
+            raise ValueError("Release manifest differs from current source planes")
     if args.record:
         store("validation/" + name + ".json", result)
     print(json.dumps(result, indent=2))

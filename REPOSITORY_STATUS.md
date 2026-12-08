@@ -17,3 +17,7 @@ Open. Educators, learners and other constituents can complete a blind case throu
 ## CUR-03 — Historical interoperability
 
 Open. The Warwickshire record documents SIF for school data exchange. A platform design brief or procurement specification identifying its content or learning design standard would complete the historical account. [Source and context](research/international.md#warwickshire)
+
+## CUR-04 — Walkthroughs and publication
+
+Producer 0.2.0 supplies 90 question walkthroughs, an evidence map, task timeline, worked answer and filterable curriculum graph. The graph supports re-centring on a neighbour and returning to the original question. Use the one-command check and public verification procedure after a change. [Walkthroughs](docs/walkthroughs.md) · [Maintenance](docs/maintainer.md)

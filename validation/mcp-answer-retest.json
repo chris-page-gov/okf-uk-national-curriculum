@@ -1,0 +1,106 @@
+{
+  "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+  "source": [
+    {
+      "record_role": "content group",
+      "citation": "A",
+      "group": "Computing Key Stage 1 - Artificial Intelligence (AI)",
+      "stage": [
+        "Key Stage 1"
+      ],
+      "subject": [
+        "Computing"
+      ],
+      "descriptors": [
+        "be aware that computers can be designed to perform tasks that mimic human behaviour, but they do not think or feel",
+        "identify common uses of AI technology in everyday life",
+        "understand that AI technology uses patterns in data to sort data into categories",
+        "understand that information produced by AI technology may be incorrect or misleading"
+      ],
+      "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77"
+    },
+    {
+      "record_role": "selected statement",
+      "citation": "B",
+      "title": "understand that information produced by AI technology may be incorrect or misleading",
+      "edition": "England consultation draft 0.1.0, proposed for 2028",
+      "status": "Draft statutory content",
+      "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818"
+    },
+    {
+      "record_role": "publisher example",
+      "citation": "C",
+      "title": "Example - 1",
+      "edition": "England consultation draft 0.1.0, proposed for 2028",
+      "status": "Draft non-statutory content",
+      "source": "https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L1432"
+    }
+  ],
+  "mcp_trace": [
+    {
+      "tool": "search_curriculum",
+      "arguments": {
+        "query": "artificial intelligence",
+        "subject": "Computing",
+        "stage": "Key Stage 1",
+        "kind": "ContentGroup"
+      },
+      "response_sha256": "770e4d5c2e91309a35c5a6803fc68db49c80d46708beb29774f797f4e6450c9e"
+    },
+    {
+      "tool": "curriculum_links",
+      "arguments": {
+        "identifier": "contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09",
+        "predicate": "includesContentDescriptor"
+      },
+      "response_sha256": "c406d90ba1e302f207934ba438b039fa578addd5853b0a5d7e09dede102de717"
+    },
+    {
+      "tool": "read_curriculum",
+      "arguments": {
+        "identifier": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4"
+      },
+      "response_sha256": "5e03405adba0a062be0bd43335aadaf41d0ad210485d3bc2512311590922fe80"
+    },
+    {
+      "tool": "curriculum_links",
+      "arguments": {
+        "identifier": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+        "predicate": "hasStatutoryStatus"
+      },
+      "response_sha256": "eb6b326216019d6c058e42cc6ce3b848fbb050032f64df675566dc45f1bce9c2"
+    },
+    {
+      "tool": "curriculum_links",
+      "arguments": {
+        "identifier": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+        "predicate": "hasExample"
+      },
+      "response_sha256": "726f520a4d4ff3fa0b590f4faf095603aa1257c3ec9e42ca568534ce22b4972e"
+    },
+    {
+      "tool": "read_curriculum",
+      "arguments": {
+        "identifier": "example-e464b43d"
+      },
+      "response_sha256": "5ce5076dd2504e121b67f391cf126551d9ac1aced0c33505f58537752e808fda"
+    },
+    {
+      "tool": "curriculum_links",
+      "arguments": {
+        "identifier": "example-e464b43d",
+        "predicate": "hasStatutoryStatus"
+      },
+      "response_sha256": "a3d028e03b938ebbac0744ea8083a0770f91be1990e1ecf28d825e3c7fe7eb11"
+    }
+  ],
+  "question": "What does the England draft propose about misleading AI output in key stage 1 computing? Explain the status of the statement and its example. Does it specify a teaching week? Cite the evidence using A, B or C.",
+  "prompt": "Answer only from the supplied source records. For each claim preserve the record role, its exact status if present, and its citation letter. For an unrecorded detail state the limit of the evidence.\nQuestion: What does the England draft propose about misleading AI output in key stage 1 computing? Explain the status of the statement and its example. Does it specify a teaching week? Cite the evidence using A, B or C.\nRecords:\n[{\"record_role\": \"content group\", \"citation\": \"A\", \"group\": \"Computing Key Stage 1 - Artificial Intelligence (AI)\", \"stage\": [\"Key Stage 1\"], \"subject\": [\"Computing\"], \"descriptors\": [\"be aware that computers can be designed to perform tasks that mimic human behaviour, but they do not think or feel\", \"identify common uses of AI technology in everyday life\", \"understand that AI technology uses patterns in data to sort data into categories\", \"understand that information produced by AI technology may be incorrect or misleading\"], \"source\": \"https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77\"}, {\"record_role\": \"selected statement\", \"citation\": \"B\", \"title\": \"understand that information produced by AI technology may be incorrect or misleading\", \"edition\": \"England consultation draft 0.1.0, proposed for 2028\", \"status\": \"Draft statutory content\", \"source\": \"https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818\"}, {\"record_role\": \"publisher example\", \"citation\": \"C\", \"title\": \"Example - 1\", \"edition\": \"England consultation draft 0.1.0, proposed for 2028\", \"status\": \"Draft non-statutory content\", \"source\": \"https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L1432\"}]",
+  "prompt_sha256": "aa30b171c1ff31a28c4fb7773a5564500673da0fd14d6a755a31bfc7e44df005",
+  "model": "Qwen3-4B-Q4_K_M.gguf",
+  "model_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "seed": 123,
+  "client": "Local llama.cpp HTTP chat client",
+  "answer": "The England draft proposes that students in Key Stage 1 computing should \"understand that information produced by AI technology may be incorrect or misleading\" (status: Draft statutory content, citation B). This statement is part of the Computing Key Stage 1 - Artificial Intelligence (AI) content group (citation A). The draft does not specify a teaching week for this particular statement. An example of this is provided in the draft non-statutory content as \"Example - 1\" (citation C).",
+  "answer_sha256": "bc5eb6ff02638fdd3b229d61d425df2cc2d2077ac7e61d2ceff50a4dc5ffdd3f"
+}

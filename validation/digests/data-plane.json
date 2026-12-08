@@ -1,10 +1,14 @@
 {
   "data/coverage.json": "f0ca5da078ba0c2694a54b36a97b6dcda3df0b647ebb11550fa53de72796fdeb",
   "data/manifest.json": "93fb2d4e53ef3fe541a3695b89e51ceeb3055d780734af3f4654b9e5584fdb04",
+  "data/walkthrough-edges.json.gz": "db1ca32eb2c1c60f81779352c97d234f2cd678893845b9258b1f2c88af578e64",
+  "data/walkthroughs.json": "638d787835abf3c688c79f741e6add1d6bcce9afa4338aa02185fc02d626e88b",
   "evaluation/cases.json": "c1d6e379c5f49bc53ed68119bb0f2b92b0449ad7a227b10b9f73d43d0a58f229",
   "evaluation/persona-cases.json": "866debd113e888e78e543f7a11250fa3a6e715b22c3de272f7a1234e6440ab13",
-  "examples/personas.jsonld": "9cd3ef419a7ffbbfa9bdf8e8f103d7180d96b16337b79fb000908c722df16af5",
-  "examples/personas.yamlld": "3cc64352af317b00c6641cda2109a8802c8d3a7c03ee51f607387827ec3199c6",
+  "examples/personas.jsonld": "fcffbf34a037489b5438f1c8571eb65a4cdaa5a8c8c2fa6b19d1811b3127d13e",
+  "examples/personas.yamlld": "5f06a996fac804afe8ada5b0f5d8ff2d4aa2250db00b5c4209c4197dffd008c3",
+  "source/editorial/walkthroughs.json": "993800eed9c3ad369a487087fe72aa7523fe497ac515408202d42e2d54cd62df",
+  "source/editorial/worked-answers.json": "f3777e3242f723891978e77d3625407eb4443412d822b14f48fa4c0d6bf48c30",
   "source/inventory.json": "388411271d8662d7f46949258e952cbf7bc43df112a9855a359831c93c254520",
   "validation/explorer-files.json": "359ba4773c3bd53e74b66c66a96c3785d43e31a01e06551b25aaa161d22dba5b"
 }

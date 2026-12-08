@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-Future source editions and verified changes will be recorded here.
+## Edition 0.2.0 — 8 December 2026
+
+- Added 90 source-linked question walkthroughs with case-specific worked answers, task timelines and a filterable graph of all 38,918 directed relationships. [Walkthroughs](docs/walkthroughs.md)
+- Added a single-maintainer check command, locked Chrome journey tests and live publication verification. [Maintenance guide](docs/maintainer.md)
 
 ## Edition 0.1.0 — 8 December 2026
 

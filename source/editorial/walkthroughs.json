@@ -1,0 +1,137 @@
+{
+  "probability": {
+    "title": "Year 5 probability",
+    "anchor": "contentgroup-ks2-mathematics-year-5-probability-f3a9f839",
+    "predicate": "includesContentDescriptor",
+    "read": "Open the Year 5 group and follow ‘includes content descriptor’. Read the wording on that statement before using it in a lesson.",
+    "cases": [
+      "P-PUPIL_KS2",
+      "P-ITT_TRAINEE",
+      "P-SUBJECT_EDITOR",
+      "T01"
+    ]
+  },
+  "computing": {
+    "title": "AI and misleading information",
+    "anchor": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+    "predicate": "hasExample",
+    "read": "Read the computing statement, then open its example. Inspect the status of each record separately.",
+    "cases": [
+      "P-PUPIL_KS1",
+      "P-HOME_EDUCATOR",
+      "P-AI_INTEGRATOR",
+      "P-ASSESSMENT_PM",
+      "T04"
+    ]
+  },
+  "history": {
+    "title": "A history scheme and its subject",
+    "anchor": "scheme-ks3-history",
+    "predicate": "isSchemeOf",
+    "read": "Follow the arrow from the scheme to History. Searching from the subject is possible by traversing the same relationship backwards.",
+    "cases": [
+      "P-PUPIL_KS3",
+      "P-MENTOR",
+      "P-DEVELOPER",
+      "T02"
+    ]
+  },
+  "tier": {
+    "title": "Content tiers in key stage 4 mathematics",
+    "anchor": "contentdescriptor-calculate-and-interpret-conditional-probabilities-using-d0eb66ac",
+    "predicate": "hasPupilTier",
+    "read": "Read the pupil tier attached to the mathematics statement. Its subject is curriculum content. No individual pupil appears at either end of this relationship.",
+    "cases": [
+      "P-SEND_LEAD",
+      "P-ACCESSIBILITY_LEAD",
+      "P-CONTENT_ACCESSIBILITY_REVIEWER",
+      "T03"
+    ]
+  },
+  "languages": {
+    "title": "A language-tagged phoneme",
+    "anchor": "contentdescriptor-a-939bc5fa",
+    "predicate": "hasExample",
+    "read": "Open the /a/ record and read the tagged graphemes. Follow an example link and check the language of the word before matching it to a spelling.",
+    "cases": [
+      "P-EAL_TEACHER",
+      "T05"
+    ]
+  },
+  "status": {
+    "title": "The status of a proposed statement",
+    "anchor": "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+    "predicate": "hasStatutoryStatus",
+    "read": "Follow ‘has statutory status’ from the statement and read the definition of the draft status. Compare it with the publisher’s advice on when schools should act.",
+    "cases": [
+      "P-CARER",
+      "P-GOVERNOR",
+      "P-HEADTEACHER",
+      "P-POLICY_OFFICIAL",
+      "P-ASSESSMENT_RESEARCHER",
+      "T06"
+    ]
+  },
+  "stages": {
+    "title": "Age boundaries and the secondary phase",
+    "anchor": "key-stage-4",
+    "predicate": "isKeyStageOf",
+    "read": "Open the stage record for its lower and upper ages. Follow its phase link, then compare another stage in the temporal source.",
+    "cases": [
+      "P-PUPIL_KS4",
+      "P-LA_ADVISER"
+    ]
+  },
+  "provenance": {
+    "title": "A curriculum record and its source edition",
+    "anchor": "national-curriculum",
+    "predicate": "isSubjectGroupOf",
+    "read": "Select a subject group and open its source. Record the file, revision and rights attached to the extracted statement before reusing it.",
+    "cases": [
+      "P-TRUST_DATA_LEAD",
+      "P-PUBLISHER",
+      "P-RIGHTS_MAINTAINER",
+      "P-RESEARCHER",
+      "P-SCHOOL_IT_ADMIN",
+      "P-DATA_STEWARD"
+    ]
+  },
+  "safeguarding": {
+    "title": "The online wellbeing strand",
+    "anchor": "contentdescriptor-the-serious-risks-of-viewing-online-content-that-promotes-41017ebf",
+    "predicate": "broader",
+    "read": "Trace the online risks statement to its broader topic. For an individual concern, follow the school’s safeguarding procedure.",
+    "cases": [
+      "P-SAFEGUARDING_LEAD"
+    ]
+  },
+  "stage-1": {
+    "title": "Key stage 1, years 1 and 2",
+    "anchor": "key-stage-1",
+    "predicate": "isKeyStageOf",
+    "read": "Open key stage 1 to check the source age boundaries, 5 to 7. Follow the phase link, or clear the relationship filter to see connected schemes.",
+    "cases": [
+      "P-PUPIL_KS1-DIS",
+      "P-PUPIL_KS1-COR"
+    ]
+  },
+  "stage-2": {
+    "title": "Key stage 2, years 3 to 6",
+    "anchor": "key-stage-2",
+    "predicate": "isKeyStageOf",
+    "read": "Open key stage 2 to check the source age boundaries, 7 to 11. Follow the phase link, or clear the relationship filter to see connected schemes.",
+    "cases": [
+      "P-PUPIL_KS2-DIS",
+      "P-PUPIL_KS2-COR"
+    ]
+  },
+  "stage-3": {
+    "title": "Key stage 3, years 7 to 9",
+    "anchor": "key-stage-3",
+    "predicate": "isKeyStageOf",
+    "read": "Open key stage 3 to check the source age boundaries, 11 to 14. Follow the phase link, or clear the relationship filter to see connected schemes.",
+    "cases": [
+      "P-PUPIL_KS3-DIS"
+    ]
+  }
+}

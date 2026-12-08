@@ -1,10 +1,14 @@
 {
+  "walkthroughs": 90,
+  "worked_answer_checked": "P-PUPIL_KS1-COR",
   "status": "passed",
   "transport": "stdio",
   "tools": [
     "curriculum_links",
     "curriculum_trail",
+    "list_curriculum_questions",
     "read_curriculum",
+    "read_curriculum_walkthrough",
     "search_curriculum"
   ],
   "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",

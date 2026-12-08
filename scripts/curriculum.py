@@ -8,7 +8,7 @@ import hashlib
 import json
 import sys
 from collections import deque
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +31,52 @@ class Reader:
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(f"Checksum mismatch: {path}")
         return json.loads(gzip.decompress(data) if path.endswith(".gz") else data)
+
+    @cached_property
+    def _walkthroughs(self):
+        name = "data/walkthroughs.json"
+        expected = json.loads(
+            (self.root / "validation/digests/data-plane.json").read_bytes()
+        )[name]
+        payload = (self.root / name).read_bytes()
+        if hashlib.sha256(payload).hexdigest() != expected:
+            raise ValueError("Checksum mismatch for the walkthrough catalogue")
+        doc = json.loads(payload)
+        if doc["source_revision"] != self.manifest["source_revision"]:
+            raise ValueError("Walkthrough and graph source editions differ")
+        return {case["id"]: case for case in doc["cases"]}
+
+    def list_walkthroughs(self, persona="", kind=""):
+        return {
+            "cases": [
+                {key: case[key] for key in ("id", "persona", "kind", "question")}
+                for case in self._walkthroughs.values()
+                if (not persona or persona.casefold() in case["persona"].casefold())
+                and (not kind or kind == case["kind"])
+            ]
+        }
+
+    def walkthrough(self, case_id):
+        case = self._walkthroughs.get(case_id)
+        if not case:
+            raise ValueError("Unknown walkthrough case")
+        revision = self.manifest["source_revision"]
+        source_base = f"https://github.com/chris-page-gov/national-curriculum-dataset/blob/{revision}/"
+        anchor = self.read(case["anchor"])
+        return {
+            "case_id": case_id,
+            "question": case["question"],
+            "worked_answer": case["answer"],
+            "authority": "Independent editorial worked answer",
+            "edition": "Draft national curriculum for England, proposed for first teaching in 2028",
+            "source_revision": revision,
+            "sources": [source_base + p for p in case["sources"]],
+            "graph_record": case["anchor"],
+            "graph_citations": anchor["source"],
+            "predicate": case["predicate"],
+            "walkthrough": "https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html?case="
+            + case_id,
+        }
 
     def search(self, query="", subject="", stage="", kind="", limit=12):
         terms = query.casefold().split()
@@ -187,6 +233,11 @@ def main():
     path.add_argument("start")
     path.add_argument("target")
     path.add_argument("--max-steps", type=int, default=4)
+    cases = subs.add_parser("questions")
+    cases.add_argument("--persona", default="")
+    cases.add_argument("--kind", default="")
+    guide = subs.add_parser("walkthrough")
+    guide.add_argument("case_id")
     args = vars(parser.parse_args())
     action = args.pop("command")
     reader = Reader()
@@ -197,6 +248,8 @@ def main():
         "read": reader.read,
         "links": reader.evidence,
         "trail": reader.trail,
+        "questions": reader.list_walkthroughs,
+        "walkthrough": reader.walkthrough,
     }
     try:
         print(json.dumps(methods[action](**args), indent=2, ensure_ascii=False))

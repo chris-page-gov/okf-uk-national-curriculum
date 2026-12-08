@@ -42,6 +42,13 @@ def check(revision):
     selected = [
         "index.html",
         "walkthrough.html",
+        "walkthroughs.html",
+        "data/walkthroughs.json",
+        "data/walkthrough-edges.json.gz",
+        "web/walkthroughs.js",
+        "web/walkthroughs.css",
+        "okf-bundle.yamlld",
+        "docs/questions.md",
         "evaluation.html",
         "web/atlas.js",
         "web/evaluate.js",
