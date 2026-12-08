@@ -1,5 +1,7 @@
 # Trial results
 
+The local Qwen client returned an answer for **all 84 constituent tasks** across 28 roles. Each role has a discovery, application and correction question. An author-side review scored 21 selected answers. Together those answers earned 56 of 126 unweighted points, and nine had at least one critical failure. The selection was purposive. Human trials and independent marking remain open. [Application and correction cases](extension-summary.md) · [Replayed prompts, source hashes and marks](../validation/evaluation-trials.json)
+
 ## Completed local client batch
 
 On 8 December 2026, the local CPU-only `llama.cpp` client completed one blinded,
@@ -25,7 +27,7 @@ representative model-performance estimate.
 Twelve responses were selected to inspect draft-status, licensing, multilingual,
 accessibility, safeguarding and graph-direction boundaries. The same Codex
 session reviewed those responses against the case-specific rubrics: **27 of 72
-possible points**, with a failure check on 5 of 12 responses (8 checks total).
+possible points**, with a failure check on 5 of 12 responses (7 defined checks in total).
 This is an author-side formative review, not an independent or blind second
 grader result. The reviewed cases and criterion scores are in
 `evaluation/grades.jsonl`.
@@ -41,6 +43,10 @@ are reported separately; aggregate scores must not obscure them.
 The six existing-Codex baseline answers were also marked by the same session:
 18/18 criteria. That self-score is not independent evidence and is not
 comparable with the Qwen sample review.
+
+## Reconciliation of failure-check numbers
+
+The replay found four grade records that referred to an index outside their published list. Three application or correction notes identified a specific diagnostic check. Their index is 3 in the published list. The discovery assessment-product grade already contained both defined checks, so its undefined third index was excluded. Each amended row retains its original numbers. The additive marks and the number of flagged answers are unchanged.
 
 ## Failed local client attempts
 

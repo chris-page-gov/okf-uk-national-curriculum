@@ -4,6 +4,8 @@ Explore the Department for Education’s **draft national curriculum for England
 
 **Try a question.** What does the draft say about misleading AI output in key stage 1? Follow the computing scheme to its four proposed statements. Compare one statement’s draft statutory status with the example’s own status. Try the independently authored classroom activity and mark a response against three observable criteria. [Worked question, captioned video and activity](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthrough.html) · [Open the full graph in OKF Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json)
 
+The local Qwen client answered all 84 constituent tasks. In 21 selected answers, an author-side reviewer awarded 56 of 126 points and flagged nine answers. The evaluation includes a separate example where the model retrieved the right source statements and then confused their status. [Trial results](evaluation/results-summary.md) · [Exact MCP evidence and answer](validation/mcp-answer.json)
+
 ## What you can do
 
 | If you want to… | Start here |

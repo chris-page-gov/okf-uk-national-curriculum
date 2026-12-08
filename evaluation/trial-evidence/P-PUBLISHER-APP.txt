@@ -1,0 +1,17 @@
+Source: README.md lines 28-32; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+28: **Licences.** The data and the documentation are under the
+29: [Open Government Licence v3.0](licences/open-government-licence-3.0.md); the scripts are under the
+30: [MIT Licence](licences/mit.md). [LICENSE.md](LICENSE.md) says which covers what, and
+31: [Using the data](#using-the-data-licences-and-conditions) gives the attribution statement and
+32: the conditions.
+
+Source: README.md lines 442-450; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+442: The data and the documentation are under the
+443: [Open Government Licence v3.0](licences/open-government-licence-3.0.md): you may copy, adapt and
+444: publish them, for any purpose, including commercial use, as long as you include this attribution
+445: statement:
+446: 
+447: > Contains public sector information licensed under the Open Government Licence v3.0.
+448: 
+449: The scripts are under the [MIT Licence](licences/mit.md), which asks you to keep its copyright
+450: notice with any copy of them.

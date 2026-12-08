@@ -128,5 +128,7 @@ case labels.
 
 See the [trial results](../evaluation/results-summary.md) for completed counts,
 model and source digests, sampled grading, material errors and remaining limits.
+All 84 constituent tasks received evidence-backed answers from the local Qwen client. A replay verifies each input digest and joins each observed score to its case. [Coverage and marks](../validation/evaluation-trials.json) · [Application and correction trials](../evaluation/extension-summary.md)
+
 The full run and grade receipts are in `evaluation/runs.jsonl` and
 `evaluation/grades.jsonl`.

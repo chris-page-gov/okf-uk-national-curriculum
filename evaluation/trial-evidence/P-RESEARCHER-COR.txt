@@ -1,0 +1,49 @@
+Source: README.md lines 378-406; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+378: ## Identifiers
+379: 
+380: Every entity has an IRI on `https://nationalcurriculum.uk`, for example
+381: `https://nationalcurriculum.uk/id/2028/subject-history`. During the draft these IRIs are
+382: unique names: they **may change before final publication, and they do not resolve**, so opening
+383: one in a browser does not return the data. How they are maintained after final publication,
+384: and how they come to resolve, will be set out when the curriculum is published.
+385: 
+386: ---
+387: 
+388: ## Versions and withdrawn content
+389: 
+390: Releases follow [Semantic Versioning](https://semver.org/). The dataset, the ontology and the
+391: shapes share one version.
+392: 
+393: - A **major** version (2.0.0) may break what users rely on: content withdrawn, or a class or
+394:   property withdrawn, removed, or with a changed domain or range.
+395: - A **minor** version (1.1.0) takes nothing away: new or moved content, changed links, new
+396:   classes or properties, or a change to a SHACL shape.
+397: - A **patch** version (1.0.1) changes only text, such as a typo in a label.
+398: 
+399: While the data is a draft, before 1.0.0, each step moves down one: a breaking change is a minor
+400: version (0.2.0), and any other change a patch.
+401: 
+402: Content removed from the curriculum is not deleted. It is kept, marked `owl:deprecated true`,
+403: in a `*-withdrawn.ttl` file beside the file it came from, and its identifier is never reused.
+404: Each release's change log lists every entity that was added, changed and withdrawn, with the
+405: changes that may break what you rely on first; the release also has it in JSON, for tools. A
+406: published release never changes: a correction is a new release.
+
+Source: docs/user-guide/keeping-up-to-date.md lines 17-33; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 46a22ad48240378b224c0b761fd7cbd7712a9b323269d4762858b3bb526b2f28.
+17: 
+18: ## Hearing about a new release
+19: 
+20: Every release is published as a release of this repository on GitHub. There are three
+21: ways to hear about one:
+22: 
+23: | Way | How |
+24: |---|---|
+25: | A GitHub notification | On the [repository's page](https://github.com/oaknational/national-curriculum-dataset), choose **Watch**, then **Custom**, then **Releases**. GitHub then tells you about each new release, and nothing else |
+26: | The releases feed | Add `https://github.com/oaknational/national-curriculum-dataset/releases.atom` to a feed reader. A feed is a list of the latest releases in Atom, a standard format that feed readers and automated tools check for anything new. It needs no GitHub account |
+27: | The change log | [`CHANGELOG.md`](https://github.com/oaknational/national-curriculum-dataset/blob/main/CHANGELOG.md) lists every release, newest first, with what changed in each |
+28: 
+29: ## What the version number tells you
+30: 
+31: Each release has a version number, such as 1.2.0, that follows
+32: [Semantic Versioning](https://semver.org/). The kind of step from the release before tells you
+33: what kind of change to expect:

@@ -1,0 +1,36 @@
+Source: data/natcurric-2028/temporal-structure.ttl lines 32-66; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 d6804d7ce834ad9d3d4954cfbd13434e9ebe84f5f4205f101b824cdb9fb61e19.
+32: nat:key-stage-1
+33:   a natcurric:KeyStage ;
+34:   natcurric:isKeyStageOf nat:phase-primary ;
+35:   natcurric:lowerAgeBoundary "5"^^xsd:nonNegativeInteger ;
+36:   natcurric:upperAgeBoundary "7"^^xsd:positiveInteger ;
+37:   rdfs:comment "Key stage 1: years 1 and 2 (ages 5 to 7)."@en ;
+38:   rdfs:label "Key Stage 1"@en ;
+39:   skos:notation "KS1" .
+40: 
+41: nat:key-stage-2
+42:   a natcurric:KeyStage ;
+43:   natcurric:isKeyStageOf nat:phase-primary ;
+44:   natcurric:lowerAgeBoundary "7"^^xsd:nonNegativeInteger ;
+45:   natcurric:upperAgeBoundary "11"^^xsd:positiveInteger ;
+46:   rdfs:comment "Key stage 2: years 3 to 6 (ages 7 to 11)."@en ;
+47:   rdfs:label "Key Stage 2"@en ;
+48:   skos:notation "KS2" .
+49: 
+50: nat:key-stage-3
+51:   a natcurric:KeyStage ;
+52:   natcurric:isKeyStageOf nat:phase-secondary ;
+53:   natcurric:lowerAgeBoundary "11"^^xsd:nonNegativeInteger ;
+54:   natcurric:upperAgeBoundary "14"^^xsd:positiveInteger ;
+55:   rdfs:comment "Key stage 3: years 7 to 9 (ages 11 to 14)."@en ;
+56:   rdfs:label "Key Stage 3"@en ;
+57:   skos:notation "KS3" .
+58: 
+59: nat:key-stage-4
+60:   a natcurric:KeyStage ;
+61:   natcurric:isKeyStageOf nat:phase-secondary ;
+62:   natcurric:lowerAgeBoundary "14"^^xsd:nonNegativeInteger ;
+63:   natcurric:upperAgeBoundary "16"^^xsd:positiveInteger ;
+64:   rdfs:comment "Key stage 4: years 10 and 11 (ages 14 to 16), the GCSE years."@en ;
+65:   rdfs:label "Key Stage 4"@en ;
+66:   skos:notation "KS4" .

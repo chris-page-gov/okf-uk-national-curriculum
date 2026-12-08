@@ -23,6 +23,8 @@ A teacher can give an AI client a curriculum identifier, ask it to assemble the 
 
 Warwickshire’s Cabinet paper of 17 December 2009 connects the county-wide Learning Platform with SIF and authentication for exchanging school information. The council’s later privacy notice identifies SIF as a mechanism for exchanging data between schools and its ICT service. These sources establish a historical interoperability choice for administrative exchange. They leave the original content-tagging or learning-design standard unidentified. A dated design brief, procurement specification or implementation record would settle that question. This edition uses the curriculum graph without collecting school management or learner records. [Cabinet paper, printed page A12](https://warwickshire.moderngov.co.uk/Data/Cabinet/200912171345/Agenda/iP2pxtz04u2bFmr9LAdHJ2fZAn8a.pdf#page=42) · [Warwickshire ICT Development privacy notice](https://www.warwickshire.gov.uk/directory-record/698/ict-development-schools-service)
 
+Becta’s March 2010 guidance gives contemporary context. Sections 4.1b and 4.1h describe resource metadata and search by curriculum mapping. Section 4.2 covers interoperability for institutional data. This distinction makes it possible to trace a school data-exchange standard while keeping the question of content tagging open. [Becta technical principles, sections 4.1 and 4.2](https://dera.ioe.ac.uk/id/eprint/15718/1/technical%20principals%20document.pdf#page=29)
+
 ## Tools and the work they support
 
 | Task | Tool and evidence produced |

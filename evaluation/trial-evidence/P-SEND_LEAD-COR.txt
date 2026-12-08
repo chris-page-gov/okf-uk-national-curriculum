@@ -1,0 +1,19 @@
+Source: docs/user-guide/data-model.md lines 311-324; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 e26e43676573333f6df5d8f974509522b88abc7908de9fd6069ff22c858939e6.
+311: ### Which pupils content is for
+312: 
+313: Every content descriptor and sub-content descriptor states which pupils it is for with
+314: `natcurric:hasPupilTier`. It has one of two values, both declared in the ontology as
+315: `natcurric:PupilTier` concepts:
+316: 
+317: | Value | Label | Used for |
+318: |---|---|---|
+319: | `natcurric:ContentForAllPupils` | Content for all pupils | Content the programme of study does not restrict to a group of pupils |
+320: | `natcurric:AdditionalContentForHigherAttainingPupils` | Additional content for higher-attaining pupils | Content the programme of study indicates as additional content for higher-attaining pupils |
+321: 
+322: Today only key stage 4 mathematics specifies higher-attaining content. A sub-content descriptor states
+323: its own value, so a higher-attaining sub-content descriptor can sit under a content descriptor
+324: for all pupils.
+
+Source: README.md lines 25-26; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+25: **The national curriculum data in this repository is a draft, published for public consultation**. The curriculum is still being finalised, and the dataset's structure, its
+26: identifiers and its data may change before the curriculum's final publication. Schools should keep teaching the [current statutory national curriculum on GOV.UK](https://www.gov.uk/government/collections/national-curriculum) until DfE publishes the final version and confirms when it takes effect. Don't align your live products to this draft.

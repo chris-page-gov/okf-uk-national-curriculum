@@ -22,6 +22,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-9
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-10
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-11
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-12
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-1
   '@type': schema:CreativeWork
   name: ACARA version 9
@@ -77,3 +78,8 @@
   name: Cabinet paper, printed page A12
   description: Record SIF as historical evidence of school data exchange in Warwickshire.
   references: https://warwickshire.moderngov.co.uk/Data/Cabinet/200912171345/Agenda/iP2pxtz04u2bFmr9LAdHJ2fZAn8a.pdf#page=42
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-12
+  '@type': schema:CreativeWork
+  name: Becta technical principles for institutional technologies
+  description: Distinguish search by resource metadata and curriculum mapping from the exchange of institutional data.
+  references: https://dera.ioe.ac.uk/id/eprint/15718/1/technical%20principals%20document.pdf#page=29

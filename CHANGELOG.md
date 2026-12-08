@@ -21,3 +21,8 @@ Future source editions and verified changes will be recorded here.
 - Added per-relationship evidence in the atlas and task-specific marking criteria for discovery, application and correction. Each task links to its sources and marking rules in the persona graph.
 - Recorded a live MCP-to-model answer that reversed the status of a statement and its example, alongside the exact source evidence and its author-side marking.
 - Added labels for the Explorer’s synthetic format, topic and tag endpoints and checked the selected descriptor’s visible graph neighbourhood.
+
+### Public acceptance
+
+- Verified the exact initial Pages deployment against public Git, exercised both public Explorer descriptors, followed the source-cited relationship and saved the real-browser evidence. Added contemporary Becta material to the discussion of Warwickshire’s platform.
+- Completed the local model trials for all 84 constituent tasks. Replayed each prompt and its evidence digests, checked 21 author-reviewed grade records and reconciled four failure-check indexes. Original numbers are retained alongside each correction.

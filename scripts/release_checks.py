@@ -111,6 +111,10 @@ def digest_planes():
             "data/manifest.json",
             "validation/explorer-files.json",
             "data/coverage.json",
+            "examples/personas.yamlld",
+            "examples/personas.jsonld",
+            "evaluation/cases.json",
+            "evaluation/persona-cases.json",
         ],
         "presentation": [
             "index.html",

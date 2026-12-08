@@ -163,8 +163,17 @@ def cmd_grade(args):
                 scores.append(int(raw)); break
     for i, check in enumerate(case["failure_checks"], 1):
         print(f"Failure check {i}: {check}")
-    flags = input("Failure checks observed (comma-separated numbers, or none): ").strip()
-    flagged = [] if flags.lower() in {"", "none"} else [int(x.strip()) for x in flags.split(",")]
+    while True:
+        raw_flags = input("Failure checks observed (comma-separated numbers, or none): ").strip()
+        if raw_flags.lower() in {"", "none"}:
+            flagged = []
+            break
+        values = [value.strip() for value in raw_flags.split(",")]
+        if all(value.isascii() and value.isdigit() for value in values):
+            flagged = sorted({int(value) for value in values})
+            if all(1 <= value <= len(case["failure_checks"]) for value in flagged):
+                break
+        print("Choose only the failure-check numbers displayed above.")
     notes = input("Grader note (optional): ").strip()
     append_jsonl(GRADES, {"schema":"curriculum-evaluation-grade.v1", "run_id":run["run_id"],
                           "alias":args.alias, "case_id":case["id"], "grader_id":args.grader,

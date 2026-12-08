@@ -6,6 +6,8 @@ Closed on 8 December 2026. The initial main commit was `38f5d334d9f1a10a9e76074e
 
 ## CUR-01 — Edition 0.1.0
 
+GitHub Pages served the first edition at commit `93b99fcc43d8ece3258b7c70364771de4a13c769`. An unauthenticated browser opened both public Explorer descriptors, inspected relationship evidence and exported a marked demonstration response. [Live verification](validation/post-deploy-deep-links.json)
+
 The producer maintainer owns source, graph, runtime and deployment checks. Each graph rebuild starts from the immutable source inventory. Change the edition only after checking new source terms, identifying additions and removals, and rerunning the consumer, persona and release checks. [Reproduction and evidence](docs/verification.md)
 
 ## CUR-02 — Practitioner evaluation

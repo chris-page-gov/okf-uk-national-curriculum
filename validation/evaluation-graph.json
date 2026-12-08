@@ -3,10 +3,10 @@
   "questions": 90,
   "named_scenario_audiences": 34,
   "criterion_nodes": 270,
-  "critical_failure_nodes": 190,
-  "rdf_triples": 2891,
+  "critical_failure_nodes": 193,
+  "rdf_triples": 2900,
   "input_sha256": {
-    "persona-cases.json": "7648c5fa97e74bb31d2cb18bd2acdce41b4c1a36a77ad1bf23f960d369a9f587",
+    "persona-cases.json": "866debd113e888e78e543f7a11250fa3a6e715b22c3de272f7a1234e6440ab13",
     "cases.json": "c1d6e379c5f49bc53ed68119bb0f2b92b0449ad7a227b10b9f73d43d0a58f229"
   }
 }

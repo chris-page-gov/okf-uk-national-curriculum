@@ -1,0 +1,64 @@
+{
+  "scope": "Public owner repositories, recomputed from explicitly public rows only. Scan traverses truncated trees and inspects candidate Markdown indexes.",
+  "owner": "chris-page-gov",
+  "observed_at": "2026-12-08T01:56:14.031476+00:00",
+  "public_repositories": 223,
+  "candidate_repositories": 24,
+  "recovered_public_truncations": 4,
+  "tree_coverage": "complete",
+  "discovery_coverage": "complete",
+  "public_pending_index_count": 0,
+  "public_error_count": 0,
+  "curriculum_repository": {
+    "repository": "chris-page-gov/okf-uk-national-curriculum",
+    "branch": "main",
+    "archived": false,
+    "fork": false,
+    "visibility": "public",
+    "roots": [
+      {
+        "root": ".",
+        "evidence": [
+          {
+            "path": "okf-bundle.json",
+            "blob": "47d59356f15caa2c4b14017420cfea374bc80dce",
+            "kind": "runtime"
+          },
+          {
+            "path": "okf-explorer.json",
+            "blob": "75aed603a3a4ae6234a1b594e927f0aa7901750b",
+            "kind": "runtime"
+          },
+          {
+            "path": "okf.publication.json",
+            "blob": "f7e79b2d7fe0c3295eb8ff1c5e5f87b819a1625b",
+            "kind": "contract"
+          },
+          {
+            "path": "okf.semantic.json",
+            "blob": "b0d887787a1aa458b4f4b403cd2bfa60e6dad97e",
+            "kind": "contract"
+          }
+        ]
+      },
+      {
+        "root": "bundle",
+        "evidence": [
+          {
+            "path": "bundle/index.md",
+            "blob": "db328f06031666f0bea1d613577212a83dade980",
+            "okf_version": "0.3",
+            "kind": "declared-index"
+          }
+        ]
+      }
+    ],
+    "pending_indexes": [],
+    "errors": [],
+    "recovered_truncations": [],
+    "commit": "93b99fcc43d8ece3258b7c70364771de4a13c769",
+    "tree": "83c62d30e16a0ac1691b1dceb6de954eab41bac2",
+    "status": "tree-read"
+  },
+  "tool_revision": "0e608e350ae6a437ead2977749c9a5b148f8ebe2"
+}

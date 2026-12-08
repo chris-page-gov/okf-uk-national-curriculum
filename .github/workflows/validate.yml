@@ -27,4 +27,5 @@ jobs:
           uv run --locked python scripts/check.py
           uv run --locked python scripts/source_graphs.py
           uv run --locked python scripts/check_mcp.py
+          uv run --locked python scripts/check_evaluation.py
           uv run --locked python scripts/release_checks.py
