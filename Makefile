@@ -7,7 +7,7 @@ EXPLORER_SITE ?= https://chris-page-gov.github.io/okf-explorer/explore/
 .PHONY: check build browser verify-live
 
 check:
-	$(RUN) ruff check scripts --exclude check_producer_tracking.py
+	$(RUN) ruff check scripts evaluation/hosted --exclude check_producer_tracking.py
 	$(RUN) --script scripts/check_producer_tracking.py
 	$(RUN) python scripts/check.py
 	$(RUN) python scripts/source_graphs.py
@@ -19,6 +19,7 @@ check:
 	$(RUN) python scripts/check_evaluation.py
 	$(RUN) python scripts/check_gemma_personas.py
 	$(RUN) python scripts/check_blind_models.py
+	$(RUN) python scripts/hosted_comparison.py
 	$(RUN) python scripts/case_comparisons.py --check
 	$(RUN) python scripts/walkthroughs.py --check
 	$(RUN) python scripts/release_checks.py

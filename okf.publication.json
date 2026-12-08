@@ -473,7 +473,8 @@
         "evaluation/case-comparisons.md",
         "evaluation/results-summary.md",
         "evaluation/gemma-personas.md",
-        "evaluation/blind-model-comparison.md"
+        "evaluation/blind-model-comparison.md",
+        "evaluation/hosted/comparison.md"
       ],
       "command_ids": [
         "check-scaffold",
@@ -571,7 +572,8 @@
         "verify-browser",
         "check-client-trials",
         "check-gemma-personas",
-        "check-blind-models"
+        "check-blind-models",
+        "check-hosted-models"
       ]
     },
     {
@@ -787,6 +789,19 @@
           "release"
         ],
         "command": "uv run --locked python scripts/check_blind_models.py",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-hosted-models",
+        "kind": "check",
+        "planes": [
+          "release"
+        ],
+        "command": "uv run --locked python scripts/hosted_comparison.py",
         "source": "docs/maintainer.md",
         "review_status": "reviewed-local-guidance",
         "network": "none",

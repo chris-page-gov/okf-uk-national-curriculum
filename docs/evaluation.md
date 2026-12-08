@@ -24,13 +24,7 @@ to confirm source bytes.
 | `docs/user-guide/data-model.md` | `e26e43676573333f6df5d8f974509522b88abc7908de9fd6069ff22c858939e6` |
 | `data/natcurric-2028/curriculum.ttl` | `44477b2fb4013804c158c6d603d2eb72341431dba364797583024bacdb225852` |
 
-The source lock pins all 37 upstream Turtle files plus every documentation and
-licence file cited by the cases. Each recorded response carries digests for its
-own evidence paths. The first three table entries are documentation receipts;
-the Turtle receipt pins the concrete graph snapshot. A receipt proves which
-bytes were referenced, not that an answer is correct. For a queryable local
-graph, point `--source-root` at the full snapshot and use a local RDF client
-such as the upstream documented Python/RDFLib workflow or Apache Jena `arq`.
+The source lock pins all 37 upstream Turtle files and every cited document and licence. Each answer identifies its evidence by digest. To query the graph, point `--source-root` at the full snapshot and use RDFLib or Apache Jena `arq`.
 
 ## Coverage and task design
 
@@ -43,8 +37,7 @@ assessment teams, publishers, policy officials, researchers, subject editors,
 developers, AI integrators, IT administrators, safeguarding leads and rights
 and data stewards. [Persona inventory](../evaluation/persona-inventory.json)
 links every story to its questions, markable checks, negative controls and
-source locators. These are task-design viewpoints only; the role labels do not
-indicate observed participation.
+source locators.
 
 The checks cover retrieval, directionality, draft status, source versioning,
 temporal boundaries, licence attribution, access and safeguarding limits, and
@@ -126,6 +119,8 @@ case labels.
 
 ## Current trial status
 
+Four hosted clients answered the same 84 blind prompts as the five local models. The hosted trial retains all 336 first answers, three independent marks per answer and a comparison against 28 previously graded controls. [Hosted results by task and case](../evaluation/hosted/comparison.md)
+
 Five local models answered the same 84 blind prompts. The walkthroughs show each answer, its marks, critical flags and a recommendation. Two AI reviewers independently marked the three new runs and Gemma 12B. A third settled disagreements. The historical Qwen trials retain their original grades. [Matched results and limitations](../evaluation/blind-model-comparison.md) · [Trial results](../evaluation/results-summary.md) · [Gemma 12B comparison](../evaluation/gemma-personas.md)
 
 For the historical Qwen trials, a
@@ -147,4 +142,5 @@ join check with:
 uv run --locked python scripts/check_evaluation.py
 uv run --locked python scripts/check_gemma_personas.py
 uv run --locked python scripts/check_blind_models.py
+uv run --locked python scripts/hosted_comparison.py
 ```

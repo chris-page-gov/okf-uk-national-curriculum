@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Added 252 blind answers from Qwen3 4B, Qwen3.5-9B and Gemma 4 26B A4B Instruct. All 84 persona walkthroughs include adjudicated marks and recommendations. [Walkthrough guide](docs/walkthroughs.md)
+- Added 336 blind answers from Claude, Gemini, Microsoft 365 Copilot and Codex, plus 252 from Qwen3 4B, Qwen3.5-9B and Gemma 4 26B A4B. Each walkthrough shows marks and recommendations. [Walkthrough guide](docs/walkthroughs.md)
 
-- Published blind Gemma 4 12B Instruct answers to all 84 persona questions beside both Qwen trials. Each walkthrough now shows criterion marks, critical flags and a source-linked recommendation. The comparison includes independent AI marks, adjudication and options for the next local trial. [Persona results](evaluation/gemma-personas.md#results)
+- Published 84 blind Gemma 4 12B Instruct answers alongside both Qwen trials, with independent marking, adjudication and recommendations. [Persona results](evaluation/gemma-personas.md#results)
 
 - Replayed the five AI curriculum evidence questions with Gemma 4 12B Instruct. It earned 12/15 with the original cards, 12/15 with revised prompts and 14/15 with typed evidence. The comparison includes all 15 responses and the reasons for individual marks. [Gemma and Qwen comparison](evaluation/ai-comparison/gemma-comparison.md)
 

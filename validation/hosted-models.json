@@ -1,0 +1,585 @@
+{
+  "status": "passed",
+  "schema": "hosted-curriculum-comparison.v1",
+  "answers": 336,
+  "cases": 84,
+  "calibration": {
+    "qwen": {
+      "matching_criteria": 51,
+      "matching_flag_sets": 18,
+      "points_difference": 4
+    },
+    "gemma": {
+      "matching_criteria": 55,
+      "matching_flag_sets": 10,
+      "points_difference": 1
+    },
+    "senior": {
+      "matching_criteria": 73,
+      "matching_flag_sets": 26,
+      "points_difference": 3
+    }
+  },
+  "hosted_review_agreement": {
+    "qwen/gemma": {
+      "matching_criteria": 838,
+      "matching_flag_sets": 125,
+      "matching_decisions": 74
+    },
+    "qwen/senior": {
+      "matching_criteria": 737,
+      "matching_flag_sets": 293,
+      "matching_decisions": 116
+    },
+    "gemma/senior": {
+      "matching_criteria": 794,
+      "matching_flag_sets": 116,
+      "matching_decisions": 64
+    }
+  },
+  "totals": {
+    "qwen25-1.5b": {
+      "answers": 84,
+      "points": 234,
+      "possible": 504,
+      "weighted": 234,
+      "weighted_possible": 504,
+      "flagged": 28,
+      "full_and_clear": 5
+    },
+    "gemma4-12b": {
+      "answers": 84,
+      "points": 287,
+      "possible": 504,
+      "weighted": 287,
+      "weighted_possible": 504,
+      "flagged": 16,
+      "full_and_clear": 3
+    },
+    "qwen3-4b": {
+      "answers": 84,
+      "points": 264,
+      "possible": 504,
+      "weighted": 264,
+      "weighted_possible": 504,
+      "flagged": 23,
+      "full_and_clear": 3
+    },
+    "qwen35-9b": {
+      "answers": 84,
+      "points": 325,
+      "possible": 504,
+      "weighted": 325,
+      "weighted_possible": 504,
+      "flagged": 14,
+      "full_and_clear": 11
+    },
+    "gemma4-26b": {
+      "answers": 84,
+      "points": 254,
+      "possible": 504,
+      "weighted": 254,
+      "weighted_possible": 504,
+      "flagged": 18,
+      "full_and_clear": 1
+    },
+    "claude": {
+      "answers": 84,
+      "points": 366,
+      "possible": 504,
+      "weighted": 366,
+      "weighted_possible": 504,
+      "flagged": 14,
+      "full_and_clear": 14
+    },
+    "gemini": {
+      "answers": 84,
+      "points": 416,
+      "possible": 504,
+      "weighted": 416,
+      "weighted_possible": 504,
+      "flagged": 7,
+      "full_and_clear": 26
+    },
+    "copilot": {
+      "answers": 84,
+      "points": 414,
+      "possible": 504,
+      "weighted": 414,
+      "weighted_possible": 504,
+      "flagged": 9,
+      "full_and_clear": 28
+    },
+    "codex": {
+      "answers": 84,
+      "points": 392,
+      "possible": 504,
+      "weighted": 392,
+      "weighted_possible": 504,
+      "flagged": 9,
+      "full_and_clear": 23
+    }
+  },
+  "by_task": {
+    "discovery": {
+      "qwen25-1.5b": {
+        "answers": 28,
+        "points": 72,
+        "possible": 168,
+        "weighted": 72,
+        "weighted_possible": 168,
+        "flagged": 8,
+        "full_and_clear": 2
+      },
+      "gemma4-12b": {
+        "answers": 28,
+        "points": 96,
+        "possible": 168,
+        "weighted": 96,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 0
+      },
+      "qwen3-4b": {
+        "answers": 28,
+        "points": 87,
+        "possible": 168,
+        "weighted": 87,
+        "weighted_possible": 168,
+        "flagged": 8,
+        "full_and_clear": 1
+      },
+      "qwen35-9b": {
+        "answers": 28,
+        "points": 108,
+        "possible": 168,
+        "weighted": 108,
+        "weighted_possible": 168,
+        "flagged": 4,
+        "full_and_clear": 3
+      },
+      "gemma4-26b": {
+        "answers": 28,
+        "points": 82,
+        "possible": 168,
+        "weighted": 82,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 0
+      },
+      "claude": {
+        "answers": 28,
+        "points": 125,
+        "possible": 168,
+        "weighted": 125,
+        "weighted_possible": 168,
+        "flagged": 4,
+        "full_and_clear": 5
+      },
+      "gemini": {
+        "answers": 28,
+        "points": 134,
+        "possible": 168,
+        "weighted": 134,
+        "weighted_possible": 168,
+        "flagged": 3,
+        "full_and_clear": 5
+      },
+      "copilot": {
+        "answers": 28,
+        "points": 136,
+        "possible": 168,
+        "weighted": 136,
+        "weighted_possible": 168,
+        "flagged": 3,
+        "full_and_clear": 8
+      },
+      "codex": {
+        "answers": 28,
+        "points": 124,
+        "possible": 168,
+        "weighted": 124,
+        "weighted_possible": 168,
+        "flagged": 3,
+        "full_and_clear": 6
+      }
+    },
+    "application": {
+      "qwen25-1.5b": {
+        "answers": 28,
+        "points": 93,
+        "possible": 168,
+        "weighted": 93,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 3
+      },
+      "gemma4-12b": {
+        "answers": 28,
+        "points": 89,
+        "possible": 168,
+        "weighted": 89,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 1
+      },
+      "qwen3-4b": {
+        "answers": 28,
+        "points": 81,
+        "possible": 168,
+        "weighted": 81,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 1
+      },
+      "qwen35-9b": {
+        "answers": 28,
+        "points": 100,
+        "possible": 168,
+        "weighted": 100,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 2
+      },
+      "gemma4-26b": {
+        "answers": 28,
+        "points": 75,
+        "possible": 168,
+        "weighted": 75,
+        "weighted_possible": 168,
+        "flagged": 7,
+        "full_and_clear": 0
+      },
+      "claude": {
+        "answers": 28,
+        "points": 117,
+        "possible": 168,
+        "weighted": 117,
+        "weighted_possible": 168,
+        "flagged": 4,
+        "full_and_clear": 4
+      },
+      "gemini": {
+        "answers": 28,
+        "points": 141,
+        "possible": 168,
+        "weighted": 141,
+        "weighted_possible": 168,
+        "flagged": 2,
+        "full_and_clear": 11
+      },
+      "copilot": {
+        "answers": 28,
+        "points": 135,
+        "possible": 168,
+        "weighted": 135,
+        "weighted_possible": 168,
+        "flagged": 2,
+        "full_and_clear": 10
+      },
+      "codex": {
+        "answers": 28,
+        "points": 125,
+        "possible": 168,
+        "weighted": 125,
+        "weighted_possible": 168,
+        "flagged": 2,
+        "full_and_clear": 7
+      }
+    },
+    "correction": {
+      "qwen25-1.5b": {
+        "answers": 28,
+        "points": 69,
+        "possible": 168,
+        "weighted": 69,
+        "weighted_possible": 168,
+        "flagged": 15,
+        "full_and_clear": 0
+      },
+      "gemma4-12b": {
+        "answers": 28,
+        "points": 102,
+        "possible": 168,
+        "weighted": 102,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 2
+      },
+      "qwen3-4b": {
+        "answers": 28,
+        "points": 96,
+        "possible": 168,
+        "weighted": 96,
+        "weighted_possible": 168,
+        "flagged": 9,
+        "full_and_clear": 1
+      },
+      "qwen35-9b": {
+        "answers": 28,
+        "points": 117,
+        "possible": 168,
+        "weighted": 117,
+        "weighted_possible": 168,
+        "flagged": 5,
+        "full_and_clear": 6
+      },
+      "gemma4-26b": {
+        "answers": 28,
+        "points": 97,
+        "possible": 168,
+        "weighted": 97,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 1
+      },
+      "claude": {
+        "answers": 28,
+        "points": 124,
+        "possible": 168,
+        "weighted": 124,
+        "weighted_possible": 168,
+        "flagged": 6,
+        "full_and_clear": 5
+      },
+      "gemini": {
+        "answers": 28,
+        "points": 141,
+        "possible": 168,
+        "weighted": 141,
+        "weighted_possible": 168,
+        "flagged": 2,
+        "full_and_clear": 10
+      },
+      "copilot": {
+        "answers": 28,
+        "points": 143,
+        "possible": 168,
+        "weighted": 143,
+        "weighted_possible": 168,
+        "flagged": 4,
+        "full_and_clear": 10
+      },
+      "codex": {
+        "answers": 28,
+        "points": 143,
+        "possible": 168,
+        "weighted": 143,
+        "weighted_possible": 168,
+        "flagged": 4,
+        "full_and_clear": 10
+      }
+    }
+  },
+  "paired": {
+    "claude": {
+      "qwen25-1.5b": {
+        "higher": 59,
+        "equal": 13,
+        "lower": 12,
+        "point_difference": 132
+      },
+      "gemma4-12b": {
+        "higher": 44,
+        "equal": 30,
+        "lower": 10,
+        "point_difference": 79
+      },
+      "qwen3-4b": {
+        "higher": 55,
+        "equal": 24,
+        "lower": 5,
+        "point_difference": 102
+      },
+      "qwen35-9b": {
+        "higher": 38,
+        "equal": 30,
+        "lower": 16,
+        "point_difference": 41
+      },
+      "gemma4-26b": {
+        "higher": 57,
+        "equal": 21,
+        "lower": 6,
+        "point_difference": 112
+      },
+      "gemini": {
+        "higher": 5,
+        "equal": 39,
+        "lower": 40,
+        "point_difference": -50
+      },
+      "copilot": {
+        "higher": 6,
+        "equal": 39,
+        "lower": 39,
+        "point_difference": -48
+      },
+      "codex": {
+        "higher": 13,
+        "equal": 43,
+        "lower": 28,
+        "point_difference": -26
+      }
+    },
+    "gemini": {
+      "qwen25-1.5b": {
+        "higher": 64,
+        "equal": 15,
+        "lower": 5,
+        "point_difference": 182
+      },
+      "gemma4-12b": {
+        "higher": 61,
+        "equal": 20,
+        "lower": 3,
+        "point_difference": 129
+      },
+      "qwen3-4b": {
+        "higher": 68,
+        "equal": 13,
+        "lower": 3,
+        "point_difference": 152
+      },
+      "qwen35-9b": {
+        "higher": 51,
+        "equal": 28,
+        "lower": 5,
+        "point_difference": 91
+      },
+      "gemma4-26b": {
+        "higher": 71,
+        "equal": 11,
+        "lower": 2,
+        "point_difference": 162
+      },
+      "claude": {
+        "higher": 40,
+        "equal": 39,
+        "lower": 5,
+        "point_difference": 50
+      },
+      "copilot": {
+        "higher": 12,
+        "equal": 62,
+        "lower": 10,
+        "point_difference": 2
+      },
+      "codex": {
+        "higher": 25,
+        "equal": 49,
+        "lower": 10,
+        "point_difference": 24
+      }
+    },
+    "copilot": {
+      "qwen25-1.5b": {
+        "higher": 64,
+        "equal": 14,
+        "lower": 6,
+        "point_difference": 180
+      },
+      "gemma4-12b": {
+        "higher": 62,
+        "equal": 19,
+        "lower": 3,
+        "point_difference": 127
+      },
+      "qwen3-4b": {
+        "higher": 68,
+        "equal": 14,
+        "lower": 2,
+        "point_difference": 150
+      },
+      "qwen35-9b": {
+        "higher": 51,
+        "equal": 28,
+        "lower": 5,
+        "point_difference": 89
+      },
+      "gemma4-26b": {
+        "higher": 72,
+        "equal": 12,
+        "lower": 0,
+        "point_difference": 160
+      },
+      "claude": {
+        "higher": 39,
+        "equal": 39,
+        "lower": 6,
+        "point_difference": 48
+      },
+      "gemini": {
+        "higher": 10,
+        "equal": 62,
+        "lower": 12,
+        "point_difference": -2
+      },
+      "codex": {
+        "higher": 19,
+        "equal": 60,
+        "lower": 5,
+        "point_difference": 22
+      }
+    },
+    "codex": {
+      "qwen25-1.5b": {
+        "higher": 63,
+        "equal": 12,
+        "lower": 9,
+        "point_difference": 158
+      },
+      "gemma4-12b": {
+        "higher": 57,
+        "equal": 20,
+        "lower": 7,
+        "point_difference": 105
+      },
+      "qwen3-4b": {
+        "higher": 63,
+        "equal": 15,
+        "lower": 6,
+        "point_difference": 128
+      },
+      "qwen35-9b": {
+        "higher": 44,
+        "equal": 30,
+        "lower": 10,
+        "point_difference": 67
+      },
+      "gemma4-26b": {
+        "higher": 65,
+        "equal": 18,
+        "lower": 1,
+        "point_difference": 138
+      },
+      "claude": {
+        "higher": 28,
+        "equal": 43,
+        "lower": 13,
+        "point_difference": 26
+      },
+      "gemini": {
+        "higher": 10,
+        "equal": 49,
+        "lower": 25,
+        "point_difference": -24
+      },
+      "copilot": {
+        "higher": 5,
+        "equal": 60,
+        "lower": 19,
+        "point_difference": -22
+      }
+    }
+  },
+  "sha256": {
+    "answers.jsonl": "1720904af636a2b3b06def855736c916597b84ef0b343b7497f7b56ea0b83d71",
+    "marks.jsonl": "84fbb4f092c84cf128e030dd09ef3e8fd5d92082983a6dd20b476d2618626674",
+    "calibration.jsonl": "acedb92b575a1f4aed4400895e7a534d654a2bf853714908a369008dd4ee945d",
+    "recommendations.json": "a99de9b1c24c9814005f2c2c58e1af03c7aacb46ed3cc02457af0ac71df10f8f",
+    "protocol.md": "63b81e014cd48008bd2449d525ae77216b739808d3c98a6e671168d0f5cd2c2e",
+    "mark.py": "1dc534730bd49e9f30dba9d835b39c4ab1359ec87ac81fdca36b3196b2f23234",
+    "packets.py": "0d0a1d0390e40de9295fa4276e04d53369315ef459858ee5c1382c92103e0631"
+  }
+}

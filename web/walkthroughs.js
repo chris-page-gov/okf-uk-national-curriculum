@@ -54,10 +54,13 @@ function addStep(title, text, action, target) {
 function drawComparison(item) {
   const review = comparisons[item.id];
   byId('model-review').hidden = !review;
-  const attempts = byId('attempts');
-  const blindAttempts = byId('blind-attempts');
-  attempts.replaceChildren();
-  blindAttempts.replaceChildren();
+  const collections = [
+    [byId('blind-attempts'), review?.blind_attempts],
+    [byId('hosted-attempts'), review?.hosted_attempts],
+    [byId('attempts'), review?.attempts],
+  ];
+  for (const [container] of collections) container.replaceChildren();
+  byId('hosted-review').hidden = !review?.hosted_attempts;
   if (!review) return;
   const hasBlind = Boolean(review.blind_attempts);
   byId('blind-review').hidden = !hasBlind;
@@ -72,39 +75,63 @@ function drawComparison(item) {
   const evidence = byId('recommendation-evidence');
   evidence.replaceChildren(link('Recommendation record', evaluationBase + (review.blind_recommendation_record ?? review.recommendation_record)));
   item.sources.forEach((path, i) => evidence.append(' · ', link('Curriculum source ' + (i + 1), sourceBase() + path)));
-  const maximum = 2 * item.weights.reduce((sum, value) => sum + value, 0);
-  for (const attempt of [...(review.blind_attempts ?? []), ...review.attempts]) {
-    const article = element('article');
-    if (attempt.model_key) article.dataset.model = attempt.model_key;
-    const details = element('details');
-    const answer = element('p', attempt.answer);
-    answer.className = 'recorded-answer';
-    const criteria = element('ol');
-    const notes = attempt.criterion_notes ??
-      (attempt.marks === review.recommendation_record ? review.criterion_notes : []);
-    item.criteria.forEach((criterion, i) => {
-      const line = element('li', criterion + ' · ' + attempt.scores[i] + '/2, weight ' + item.weights[i]);
-      if (notes[i]) line.append(element('p', notes[i]));
-      criteria.append(line);
-    });
-    details.append(element('summary', 'Read the recorded answer and criterion marks'), answer, criteria);
-    if (attempt.recommendation) {
-      const note = element('p', attempt.recommendation);
-      note.className = 'attempt-recommendation';
-      details.append(note);
-    }
-    details.append(link('Observed answer', evaluationBase + attempt.run), ' · ', link('Marking record', evaluationBase + attempt.marks));
-    article.append(element('h5', attempt.title), element('p', 'Score ' + attempt.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + attempt.weighted + '/' + maximum));
-    if (attempt.flags.length) {
-      const flags = element('ul');
-      flags.append(...attempt.flags.map(flag => element('li', flag)));
-      article.append(element('p', 'Critical checks flagged by the reviewer'), flags);
-    } else {
-      article.append(element('p', 'The reviewer flagged no critical checks.'));
-    }
-    article.append(details);
-    (attempt.model_key ? blindAttempts : attempts).append(article);
+  if (review.hosted_attempts) {
+    byId('hosted-recommendation').textContent = review.hosted_recommendation;
+    const report = link('Read the hosted comparison for this question', evaluationBase + 'hosted/comparison.md#' + item.id.toLowerCase());
+    report.id = 'hosted-comparison';
+    byId('hosted-evidence').replaceChildren(
+      link('Hosted recommendation record', evaluationBase + review.hosted_recommendation_record),
+      ' · ', report
+    );
   }
+  const maximum = 2 * item.weights.reduce((sum, value) => sum + value, 0);
+  for (const [container, attempts] of collections) {
+    container.append(...(attempts ?? []).map(attempt => attemptCard(attempt, item, review, maximum)));
+  }
+}
+
+function attemptCard(attempt, item, review, maximum) {
+  const article = element('article');
+  if (attempt.model_key) article.dataset.model = attempt.model_key;
+  const details = element('details');
+  const answer = element('p', attempt.answer);
+  answer.className = 'recorded-answer';
+  const criteria = element('ol');
+  const notes = attempt.criterion_notes ??
+    (attempt.marks === review.recommendation_record ? review.criterion_notes : []);
+  item.criteria.forEach((criterion, i) => {
+    const line = element('li', criterion + ' · ' + attempt.scores[i] + '/2, weight ' + item.weights[i]);
+    if (notes[i]) line.append(element('p', notes[i]));
+    criteria.append(line);
+  });
+  details.append(element('summary', 'Read the recorded answer and criterion marks'), answer, criteria);
+  if (attempt.recommendation) {
+    const note = element('p', attempt.recommendation);
+    note.className = 'attempt-recommendation';
+    details.append(note);
+  }
+  details.append(link('Observed answer', evaluationBase + attempt.run), ' · ', link('Marking record', evaluationBase + attempt.marks));
+  if (attempt.source_links?.length) {
+    const sources = element('ul');
+    sources.className = 'recorded-source-links';
+    sources.setAttribute('aria-label', 'Links from the recorded answer');
+    for (const {label, url} of attempt.source_links) {
+      const item = element('li');
+      item.append(link(label, url));
+      sources.append(item);
+    }
+    details.append(sources);
+  }
+  article.append(element('h5', attempt.title), element('p', 'Score ' + attempt.scores.reduce((sum, value) => sum + value, 0) + '/6 · Weighted score ' + attempt.weighted + '/' + maximum));
+  if (attempt.flags.length) {
+    const flags = element('ul');
+    flags.append(...attempt.flags.map(flag => element('li', flag)));
+    article.append(element('p', 'Critical checks flagged by the reviewer'), flags);
+  } else {
+    article.append(element('p', 'The reviewer flagged no critical checks.'));
+  }
+  article.append(details);
+  return article;
 }
 
 function drawStory(item) {
@@ -298,5 +325,8 @@ async function start() {
   byId('count').tabIndex = -1;
   window.addEventListener('popstate', render);
   render();
+  if (location.hash === '#hosted-review' && byId('hosted-review').offsetParent) {
+    byId('hosted-review').scrollIntoView();
+  }
 }
 start().catch(error => {byId('load').hidden = false; byId('load').textContent = error.message;});
