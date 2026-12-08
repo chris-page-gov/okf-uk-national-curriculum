@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Future source editions and verified changes will be recorded here.
+
 ## Edition 0.1.0 — 8 December 2026
 
 - Published the complete named-record graph for the England 2028 consultation draft, with original Turtle, source-faithful YAML-LD and JSON-LD, OKF 0.3 Markdown and qualified evidence-bearing relationships.
