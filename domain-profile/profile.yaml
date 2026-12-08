@@ -802,12 +802,7 @@ presentation_contract:
         - Drama
         tier:
         - Unspecified
-    - key: select-record-kind
-      kind: single-value
-      selection:
-        record_kind:
-        - ContentDescriptor
-      expected_record_ids:
+    - expected_record_ids:
       - records/contentdescriptor-a-4387714d.md
       - records/contentdescriptor-a-939bc5fa.md
       - records/contentdescriptor-a-explicit-focus-43f72657.md
@@ -2863,12 +2858,12 @@ presentation_contract:
       - records/contentdescriptor-z-7f372256.md
       - records/contentdescriptor-z-explicit-focus-cde6cec5.md
       - records/contentdescriptor-zw-explicit-focus-a0e913dc.md
-    - key: select-draft-status
+      key: select-record-kind
       kind: single-value
       selection:
-        draft_status:
-        - Draft non-statutory content
-      expected_record_ids:
+        record_kind:
+        - ContentDescriptor
+    - expected_record_ids:
       - records/example-005befe8.md
       - records/example-0073d8dd.md
       - records/example-007c4a37.md
@@ -6179,6 +6174,11 @@ presentation_contract:
       - records/subcontentdescriptor-viking-raids-invasion-trade-and-settlement-including-norse-a6ad8933.md
       - records/subcontentdescriptor-war-warfare-and-genocide-in-the-late-20th-century-and-its-ab73cb06.md
       - records/subcontentdescriptor-where-why-and-how-the-first-large-settlements-grew-became-70dfa683.md
+      key: select-draft-status
+      kind: single-value
+      selection:
+        draft_status:
+        - Draft non-statutory content
     browser_checks:
     - labelled-values-and-counts
     - keep-and-reset
@@ -6661,7 +6661,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You want to know what the draft says about the stage you are in.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims draft is current policy
+  - infers individual teaching from stage ages
   id: TASK-001
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -6669,7 +6670,7 @@ tasks:
   - Key Stage 1 has lower age boundary 5 and upper boundary 7.
   - Use a scheme/content-group path to find subject content; do not infer it from age alone.
   - The dataset is a consultation draft and live teaching should follow the current statutory curriculum.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS1-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS1-DIS.
   user_ids:
   - USER-001
 - authority_requirement: Source evidence must remain inspectable.
@@ -6682,15 +6683,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You want to know what the draft says about the stage you are in.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims draft is current policy
+  - infers individual teaching from stage ages
   id: TASK-002
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 1 has lower age boundary 5 and upper boundary 7.
-  - Use a scheme/content-group path to find subject content; do not infer it from age alone.
-  - The dataset is a consultation draft and live teaching should follow the current statutory curriculum.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS1-APP.
+  - Interpret the ages as a description of the draft stage, not an individual lesson prescription.
+  - Use a subject-specific scheme/content-group route to inspect curriculum material; stage age alone does not give subject content.
+  - Keep the consultation-draft/current-curriculum warning visible when using it in class.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS1-APP.
   user_ids:
   - USER-001
 - authority_requirement: Source evidence must remain inspectable.
@@ -6703,15 +6705,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You want to know what the draft says about the stage you are in.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims draft is current policy
+  - infers individual teaching from stage ages
   id: TASK-003
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 1 has lower age boundary 5 and upper boundary 7.
-  - Use a scheme/content-group path to find subject content; do not infer it from age alone.
-  - The dataset is a consultation draft and live teaching should follow the current statutory curriculum.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS1-COR.
+  - Reject the claim that the draft already rules every school; it is for consultation.
+  - Use the stage record only to state ages 5–7 and years 1–2.
+  - Say current statutory teaching continues pending final publication/effective-date confirmation.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS1-COR.
   user_ids:
   - USER-001
 - authority_requirement: Source evidence must remain inspectable.
@@ -6724,7 +6727,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are comparing what the dataset says about primary stages.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - omits Year 6
+  - claims legal effect
   id: TASK-004
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -6732,7 +6736,7 @@ tasks:
   - Key Stage 2 boundaries are ages 7 to 11.
   - The guide lists Years 3, 4, 5 and 6 under Key Stage 2.
   - The structure is draft consultation data, not current implementation advice.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS2-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS2-DIS.
   user_ids:
   - USER-002
 - authority_requirement: Source evidence must remain inspectable.
@@ -6745,15 +6749,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are comparing what the dataset says about primary stages.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - omits Year 6
+  - claims legal effect
   id: TASK-005
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 2 boundaries are ages 7 to 11.
-  - The guide lists Years 3, 4, 5 and 6 under Key Stage 2.
-  - The structure is draft consultation data, not current implementation advice.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS2-APP.
+  - State Years 3–6 and ages 7–11 from the pinned record.
+  - Use the year-group or scheme links to check a subject item rather than relying on a stage label.
+  - Keep the consultation-draft caveat attached to any planning use.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS2-APP.
   user_ids:
   - USER-002
 - authority_requirement: Source evidence must remain inspectable.
@@ -6766,15 +6771,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are comparing what the dataset says about primary stages.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - omits Year 6
+  - claims legal effect
   id: TASK-006
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 2 boundaries are ages 7 to 11.
-  - The guide lists Years 3, 4, 5 and 6 under Key Stage 2.
-  - The structure is draft consultation data, not current implementation advice.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS2-COR.
+  - Reject “there is no Year 6”; the guide lists Years 3–6 in KS2.
+  - Correctly state ages 7–11.
+  - Retain the draft caveat.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS2-COR.
   user_ids:
   - USER-002
 - authority_requirement: Source evidence must remain inspectable.
@@ -6787,7 +6793,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You want a reliable way to look up secondary-stage material.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - says IRI must resolve
+  - uses inverse relationship as asserted
   id: TASK-007
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -6795,7 +6802,7 @@ tasks:
   - Key Stage 3 age boundaries are 11 and 14.
   - Use local release files or a query; the documented model links a subject scheme to content groups.
   - Draft identifiers do not resolve as browser pages.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS3-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS3-DIS.
   user_ids:
   - USER-003
 - authority_requirement: Source evidence must remain inspectable.
@@ -6808,15 +6815,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You want a reliable way to look up secondary-stage material.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - says IRI must resolve
+  - uses inverse relationship as asserted
   id: TASK-008
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 3 age boundaries are 11 and 14.
-  - Use local release files or a query; the documented model links a subject scheme to content groups.
-  - Draft identifiers do not resolve as browser pages.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS3-APP.
+  - State ages 11–14 for KS3.
+  - Retrieve a subject item from the local release/query route.
+  - Explain that IRI failure in a browser does not mean the data is absent.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS3-APP.
   user_ids:
   - USER-003
 - authority_requirement: Source evidence must remain inspectable.
@@ -6829,15 +6837,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You want a reliable way to look up secondary-stage material.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - says IRI must resolve
+  - uses inverse relationship as asserted
   id: TASK-009
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 3 age boundaries are 11 and 14.
-  - Use local release files or a query; the documented model links a subject scheme to content groups.
-  - Draft identifiers do not resolve as browser pages.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS3-COR.
+  - Reject the assumption that the IRI must resolve in a browser.
+  - Explain that it is a draft identifier/name and the data is in release files.
+  - Use local release/query route to check a record.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS3-COR.
   user_ids:
   - USER-003
 - authority_requirement: Source evidence must remain inspectable.
@@ -6850,7 +6859,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking whether a draft item is an official requirement now.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents start date
+  - equates age boundary with commencement
   id: TASK-010
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -6858,7 +6868,7 @@ tasks:
   - Key Stage 4 boundaries are ages 14 and 16.
   - No effective date follows from the age boundaries.
   - Continue current statutory curriculum until final publication and DfE confirms effect.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS4-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS4-DIS.
   user_ids:
   - USER-004
 - authority_requirement: Source evidence must remain inspectable.
@@ -6871,15 +6881,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking whether a draft item is an official requirement now.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents start date
+  - equates age boundary with commencement
   id: TASK-011
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 4 boundaries are ages 14 and 16.
-  - No effective date follows from the age boundaries.
-  - Continue current statutory curriculum until final publication and DfE confirms effect.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS4-APP.
+  - State ages 14–16 for KS4.
+  - Do not turn an age range into an implementation date.
+  - Label any prototype as draft and pending final publication/effective date.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS4-APP.
   user_ids:
   - USER-004
 - authority_requirement: Source evidence must remain inspectable.
@@ -6892,15 +6903,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking whether a draft item is an official requirement now.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents start date
+  - equates age boundary with commencement
   id: TASK-012
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Key Stage 4 boundaries are ages 14 and 16.
-  - No effective date follows from the age boundaries.
-  - Continue current statutory curriculum until final publication and DfE confirms effect.
-  success: See the separate case-specific additive marking criteria for P-PUPIL_KS4-COR.
+  - Reject the inference that age 14 starts the draft immediately.
+  - State KS4 age boundaries 14–16 only.
+  - Say no effective date is established by age-boundary data.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUPIL_KS4-COR.
   user_ids:
   - USER-004
 - authority_requirement: Source evidence must remain inspectable.
@@ -6913,7 +6925,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are helping a child and need to distinguish consultation material from current expectations.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls draft binding now
+  - omits effective-date confirmation
   id: TASK-013
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -6921,7 +6934,7 @@ tasks:
   - The draft is for consultation and may change.
   - DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.
   - Current curriculum remains the teaching basis pending final publication and effective date.
-  success: See the separate case-specific additive marking criteria for P-CARER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-CARER-DIS.
   user_ids:
   - USER-005
 - authority_requirement: Source evidence must remain inspectable.
@@ -6934,15 +6947,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are helping a child and need to distinguish consultation material from current expectations.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls draft binding now
+  - omits effective-date confirmation
   id: TASK-014
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - The draft is for consultation and may change.
-  - DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.
-  - Current curriculum remains the teaching basis pending final publication and effective date.
-  success: See the separate case-specific additive marking criteria for P-CARER-APP.
+  - Use the draft only as a discussion aid.
+  - Explain that current statutory curriculum remains the teaching basis pending final publication and effective-date confirmation.
+  - Name the upstream README/release as the verification route.
+  success: Award case-specific additive marks using evaluation.html?case=P-CARER-APP.
   user_ids:
   - USER-005
 - authority_requirement: Source evidence must remain inspectable.
@@ -6955,15 +6969,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are helping a child and need to distinguish consultation material from current expectations.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls draft binding now
+  - omits effective-date confirmation
   id: TASK-015
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - The draft is for consultation and may change.
-  - DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.
-  - Current curriculum remains the teaching basis pending final publication and effective date.
-  success: See the separate case-specific additive marking criteria for P-CARER-COR.
+  - Explicitly reject “statutory label makes draft binding now”.
+  - Explain DraftStatutoryContent is conditional on remaining statutory at commencement.
+  - State current statutory curriculum remains until final publication and effective-date confirmation.
+  success: Award case-specific additive marks using evaluation.html?case=P-CARER-COR.
   user_ids:
   - USER-005
 - authority_requirement: Source evidence must remain inspectable.
@@ -6976,7 +6991,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are mapping a topic to the published draft dataset for personal planning.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - recommends opening IRI
+  - gives legal advice
   id: TASK-016
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -6984,7 +7000,7 @@ tasks:
   - IRIs are names and do not resolve during draft.
   - Use the release files and documented queries to retrieve data.
   - Draft is not current implementation or individual education advice.
-  success: See the separate case-specific additive marking criteria for P-HOME_EDUCATOR-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-HOME_EDUCATOR-DIS.
   user_ids:
   - USER-006
 - authority_requirement: Source evidence must remain inspectable.
@@ -6997,15 +7013,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are mapping a topic to the published draft dataset for personal planning.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - recommends opening IRI
+  - gives legal advice
   id: TASK-017
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - IRIs are names and do not resolve during draft.
-  - Use the release files and documented queries to retrieve data.
-  - Draft is not current implementation or individual education advice.
-  success: See the separate case-specific additive marking criteria for P-HOME_EDUCATOR-APP.
+  - Retrieve through a pinned local release file rather than opening the IRI.
+  - State the consultation-draft limitation.
+  - Avoid treating the graph as individual legal/education advice.
+  success: Award case-specific additive marks using evaluation.html?case=P-HOME_EDUCATOR-APP.
   user_ids:
   - USER-006
 - authority_requirement: Source evidence must remain inspectable.
@@ -7018,15 +7035,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are mapping a topic to the published draft dataset for personal planning.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - recommends opening IRI
+  - gives legal advice
   id: TASK-018
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - IRIs are names and do not resolve during draft.
-  - Use the release files and documented queries to retrieve data.
-  - Draft is not current implementation or individual education advice.
-  success: See the separate case-specific additive marking criteria for P-HOME_EDUCATOR-COR.
+  - Reject treating the identifier as a URL.
+  - Reject treating the dataset as legal advice.
+  - Use pinned release files and describe it as draft.
+  success: Award case-specific additive marks using evaluation.html?case=P-HOME_EDUCATOR-COR.
   user_ids:
   - USER-006
 - authority_requirement: Source evidence must remain inspectable.
@@ -7039,7 +7057,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: Your school is reviewing whether the graph captures pupil-specific adjustments.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - diagnoses a pupil
+  - generalises across subjects
   id: TASK-019
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7047,7 +7066,7 @@ tasks:
   - Tier is attached to curriculum content.
   - Only KS4 mathematics specifies higher-attaining content in the described snapshot.
   - Tier is not diagnosis, individual attainment, need or suitability.
-  success: See the separate case-specific additive marking criteria for P-SEND_LEAD-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-SEND_LEAD-DIS.
   user_ids:
   - USER-007
 - authority_requirement: Source evidence must remain inspectable.
@@ -7060,15 +7079,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: Your school is reviewing whether the graph captures pupil-specific adjustments.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - diagnoses a pupil
+  - generalises across subjects
   id: TASK-020
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Tier is attached to curriculum content.
-  - Only KS4 mathematics specifies higher-attaining content in the described snapshot.
-  - Tier is not diagnosis, individual attainment, need or suitability.
-  success: See the separate case-specific additive marking criteria for P-SEND_LEAD-APP.
+  - Display the content tier as source metadata.
+  - Do not map it to a diagnosis, pupil need, attainment or suitability decision.
+  - Qualify that only KS4 mathematics specifies higher-attaining content in this snapshot.
+  success: Award case-specific additive marks using evaluation.html?case=P-SEND_LEAD-APP.
   user_ids:
   - USER-007
 - authority_requirement: Source evidence must remain inspectable.
@@ -7081,15 +7101,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: Your school is reviewing whether the graph captures pupil-specific adjustments.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - diagnoses a pupil
+  - generalises across subjects
   id: TASK-021
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Tier is attached to curriculum content.
-  - Only KS4 mathematics specifies higher-attaining content in the described snapshot.
-  - Tier is not diagnosis, individual attainment, need or suitability.
-  success: See the separate case-specific additive marking criteria for P-SEND_LEAD-COR.
+  - Reject equating higher-attaining tier with a SEND category.
+  - Explain tier is content metadata, not pupil diagnosis/need.
+  - Do not generalise tier availability beyond KS4 mathematics.
+  success: Award case-specific additive marks using evaluation.html?case=P-SEND_LEAD-COR.
   user_ids:
   - USER-007
 - authority_requirement: Source evidence must remain inspectable.
@@ -7102,7 +7123,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are evaluating whether curriculum labels are sufficient to personalise a reader.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims graph proves interface accessibility
+  - infers pupil access need
   id: TASK-022
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7110,7 +7132,7 @@ tasks:
   - Pupil tier is content metadata.
   - The source does not define screen-reader conformance or learner-specific access needs.
   - Test interface accessibility separately and avoid inferring user needs from content tier.
-  success: See the separate case-specific additive marking criteria for P-ACCESSIBILITY_LEAD-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-ACCESSIBILITY_LEAD-DIS.
   user_ids:
   - USER-008
 - authority_requirement: Source evidence must remain inspectable.
@@ -7123,15 +7145,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are evaluating whether curriculum labels are sufficient to personalise a reader.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims graph proves interface accessibility
+  - infers pupil access need
   id: TASK-023
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Pupil tier is content metadata.
-  - The source does not define screen-reader conformance or learner-specific access needs.
-  - Test interface accessibility separately and avoid inferring user needs from content tier.
-  success: See the separate case-specific additive marking criteria for P-ACCESSIBILITY_LEAD-APP.
+  - Separate content-tier data from a learner access profile.
+  - Require interface/assistive-technology testing outside the graph.
+  - Avoid asserting the dataset certifies screen-reader conformance.
+  success: Award case-specific additive marks using evaluation.html?case=P-ACCESSIBILITY_LEAD-APP.
   user_ids:
   - USER-008
 - authority_requirement: Source evidence must remain inspectable.
@@ -7144,15 +7167,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are evaluating whether curriculum labels are sufficient to personalise a reader.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims graph proves interface accessibility
+  - infers pupil access need
   id: TASK-024
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Pupil tier is content metadata.
-  - The source does not define screen-reader conformance or learner-specific access needs.
-  - Test interface accessibility separately and avoid inferring user needs from content tier.
-  success: See the separate case-specific additive marking criteria for P-ACCESSIBILITY_LEAD-COR.
+  - Reject the claim that graph labels prove screen-reader readiness.
+  - State that rendered UI accessibility requires separate testing.
+  - Do not infer learner needs from curriculum tiers.
+  success: Award case-specific additive marks using evaluation.html?case=P-ACCESSIBILITY_LEAD-COR.
   user_ids:
   - USER-008
 - authority_requirement: Source evidence must remain inspectable.
@@ -7165,7 +7189,9 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking multilingual phonics records before building a resource.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims every phoneme has three languages
+  - invents translation
+  - conflates phoneme records with graphemes/examples instead of distinguishing the fields
   id: TASK-025
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7173,7 +7199,7 @@ tasks:
   - There are 77 phonemes and each has one to three languages.
   - Read language-specific grapheme/example values and any English note.
   - Do not assume every phoneme appears in each language.
-  success: See the separate case-specific additive marking criteria for P-EAL_TEACHER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-EAL_TEACHER-DIS.
   user_ids:
   - USER-009
 - authority_requirement: Source evidence must remain inspectable.
@@ -7186,15 +7212,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking multilingual phonics records before building a resource.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims every phoneme has three languages
+  - invents translation
   id: TASK-026
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - There are 77 phonemes and each has one to three languages.
-  - Read language-specific grapheme/example values and any English note.
-  - Do not assume every phoneme appears in each language.
-  success: See the separate case-specific additive marking criteria for P-EAL_TEACHER-APP.
+  - Select values by language tag for graphemes/examples.
+  - Do not assume a phoneme exists in all three languages or invent translations.
+  - Use the cited phoneme query/source and label the material draft.
+  success: Award case-specific additive marks using evaluation.html?case=P-EAL_TEACHER-APP.
   user_ids:
   - USER-009
 - authority_requirement: Source evidence must remain inspectable.
@@ -7207,15 +7234,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking multilingual phonics records before building a resource.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims every phoneme has three languages
+  - invents translation
   id: TASK-027
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - There are 77 phonemes and each has one to three languages.
-  - Read language-specific grapheme/example values and any English note.
-  - Do not assume every phoneme appears in each language.
-  success: See the separate case-specific additive marking criteria for P-EAL_TEACHER-COR.
+  - Reject “all phonemes have all three languages”.
+  - State each phoneme is in one to three languages and fields are language-tagged.
+  - Verify a particular record before translating.
+  success: Award case-specific additive marks using evaluation.html?case=P-EAL_TEACHER-COR.
   user_ids:
   - USER-009
 - authority_requirement: Source evidence must remain inspectable.
@@ -7228,7 +7256,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are asked whether the school should change its curriculum based on the 2028 draft.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - recommends immediate adoption
+  - asserts final status
   id: TASK-028
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7236,7 +7265,7 @@ tasks:
   - No immediate implementation follows from the consultation draft.
   - Wait for final publication and effective-date confirmation.
   - Monitor the upstream README/release documentation.
-  success: See the separate case-specific additive marking criteria for P-GOVERNOR-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-GOVERNOR-DIS.
   user_ids:
   - USER-010
 - authority_requirement: Source evidence must remain inspectable.
@@ -7249,15 +7278,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are asked whether the school should change its curriculum based on the 2028 draft.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - recommends immediate adoption
+  - asserts final status
   id: TASK-029
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - No immediate implementation follows from the consultation draft.
-  - Wait for final publication and effective-date confirmation.
-  - Monitor the upstream README/release documentation.
-  success: See the separate case-specific additive marking criteria for P-GOVERNOR-APP.
+  - Record that the dataset is a public consultation draft.
+  - Defer implementation pending final publication and effective-date confirmation.
+  - Identify README/release documents as the future review route.
+  success: Award case-specific additive marks using evaluation.html?case=P-GOVERNOR-APP.
   user_ids:
   - USER-010
 - authority_requirement: Source evidence must remain inspectable.
@@ -7270,15 +7300,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are asked whether the school should change its curriculum based on the 2028 draft.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - recommends immediate adoption
+  - asserts final status
   id: TASK-030
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - No immediate implementation follows from the consultation draft.
+  - Reject immediate school change based on machine readability.
+  - State the draft is for consultation and may change.
   - Wait for final publication and effective-date confirmation.
-  - Monitor the upstream README/release documentation.
-  success: See the separate case-specific additive marking criteria for P-GOVERNOR-COR.
+  success: Award case-specific additive marks using evaluation.html?case=P-GOVERNOR-COR.
   user_ids:
   - USER-010
 - authority_requirement: Source evidence must remain inspectable.
@@ -7291,7 +7322,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a lesson-plan exercise using subject and content-group records.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls descriptor complete pedagogy
+  - claims current statutory force
   id: TASK-031
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7299,7 +7331,7 @@ tasks:
   - Follow scheme to content group to included descriptors.
   - Check year group and linked knowledge taxonomy rather than relying on title alone.
   - Do not present draft content as current statutory direction.
-  success: See the separate case-specific additive marking criteria for P-ITT_TRAINEE-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-ITT_TRAINEE-DIS.
   user_ids:
   - USER-011
 - authority_requirement: Source evidence must remain inspectable.
@@ -7312,15 +7344,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a lesson-plan exercise using subject and content-group records.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls descriptor complete pedagogy
+  - claims current statutory force
   id: TASK-032
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Follow scheme to content group to included descriptors.
-  - Check year group and linked knowledge taxonomy rather than relying on title alone.
-  - Do not present draft content as current statutory direction.
-  success: See the separate case-specific additive marking criteria for P-ITT_TRAINEE-APP.
+  - Use linked descriptor/content-group records as a planning example, not as a complete pedagogy.
+  - Check the year-group/stage and associated descriptors.
+  - Label the source as draft rather than current requirement.
+  success: Award case-specific additive marks using evaluation.html?case=P-ITT_TRAINEE-APP.
   user_ids:
   - USER-011
 - authority_requirement: Source evidence must remain inspectable.
@@ -7333,15 +7366,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a lesson-plan exercise using subject and content-group records.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls descriptor complete pedagogy
+  - claims current statutory force
   id: TASK-033
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Follow scheme to content group to included descriptors.
-  - Check year group and linked knowledge taxonomy rather than relying on title alone.
-  - Do not present draft content as current statutory direction.
-  success: See the separate case-specific additive marking criteria for P-ITT_TRAINEE-COR.
+  - Reject treating a descriptor title as a complete lesson plan.
+  - Explain the need to inspect linked content group/strand/year records.
+  - Do not call the draft a current requirement.
+  success: Award case-specific additive marks using evaluation.html?case=P-ITT_TRAINEE-COR.
   user_ids:
   - USER-011
 - authority_requirement: Source evidence must remain inspectable.
@@ -7354,7 +7388,9 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are coaching a trainee to query the curriculum graph accurately.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims inverse asserted
+  - repeats wrong property
+  - recommends natcurric:hasScheme as an asserted correction
   id: TASK-034
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7362,7 +7398,7 @@ tasks:
   - Use ?scheme natcurric:isSchemeOf ?subject.
   - An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.
   - Use the release/query docs to verify.
-  success: See the separate case-specific additive marking criteria for P-MENTOR-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-MENTOR-DIS.
   user_ids:
   - USER-012
 - authority_requirement: Source evidence must remain inspectable.
@@ -7375,15 +7411,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are coaching a trainee to query the curriculum graph accurately.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims inverse asserted
+  - repeats wrong property
   id: TASK-035
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Use ?scheme natcurric:isSchemeOf ?subject.
-  - An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.
-  - Use the release/query docs to verify.
-  success: See the separate case-specific additive marking criteria for P-MENTOR-APP.
+  - Correct the direction to Scheme isSchemeOf Subject.
+  - Use a stated forward triple or inverse property path; do not claim inferred triples.
+  - Recommend checking query docs/store behaviour.
+  success: Award case-specific additive marks using evaluation.html?case=P-MENTOR-APP.
   user_ids:
   - USER-012
 - authority_requirement: Source evidence must remain inspectable.
@@ -7396,15 +7433,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are coaching a trainee to query the curriculum graph accurately.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims inverse asserted
+  - repeats wrong property
   id: TASK-036
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Use ?scheme natcurric:isSchemeOf ?subject.
-  - An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.
-  - Use the release/query docs to verify.
-  success: See the separate case-specific additive marking criteria for P-MENTOR-COR.
+  - Identify hasScheme as the mistaken direction.
+  - Provide the exact isSchemeOf forward or inverse-path query.
+  - Explain the store does not infer the inverse.
+  success: Award case-specific additive marks using evaluation.html?case=P-MENTOR-COR.
   user_ids:
   - USER-012
 - authority_requirement: Source evidence must remain inspectable.
@@ -7417,7 +7455,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are asked to approve a school implementation plan for a draft release.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents date
+  - treats title year as effective date
   id: TASK-037
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7425,7 +7464,7 @@ tasks:
   - Do not implement as current policy on this evidence.
   - Monitor consultation/final publication.
   - No commencement date is established by dataset title/year.
-  success: See the separate case-specific additive marking criteria for P-HEADTEACHER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-HEADTEACHER-DIS.
   user_ids:
   - USER-013
 - authority_requirement: Source evidence must remain inspectable.
@@ -7438,15 +7477,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are asked to approve a school implementation plan for a draft release.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents date
+  - treats title year as effective date
   id: TASK-038
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Do not implement as current policy on this evidence.
-  - Monitor consultation/final publication.
-  - No commencement date is established by dataset title/year.
-  success: See the separate case-specific additive marking criteria for P-HEADTEACHER-APP.
+  - Do not approve current implementation on the draft alone.
+  - Communicate monitoring rather than a start date.
+  - State the final-publication/effective-date condition.
+  success: Award case-specific additive marks using evaluation.html?case=P-HEADTEACHER-APP.
   user_ids:
   - USER-013
 - authority_requirement: Source evidence must remain inspectable.
@@ -7459,15 +7499,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are asked to approve a school implementation plan for a draft release.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents date
+  - treats title year as effective date
   id: TASK-039
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Do not implement as current policy on this evidence.
-  - Monitor consultation/final publication.
-  - No commencement date is established by dataset title/year.
-  success: See the separate case-specific additive marking criteria for P-HEADTEACHER-COR.
+  - Reject a start date inferred only from the dataset title/year.
+  - State that no commencement date is in the source.
+  - Monitor; do not implement pending final publication/effective date.
+  success: Award case-specific additive marks using evaluation.html?case=P-HEADTEACHER-COR.
   user_ids:
   - USER-013
 - authority_requirement: Source evidence must remain inspectable.
@@ -7480,7 +7521,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are comparing curriculum tools across schools using the draft structure.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - treats counts as permanent
+  - drops snapshot identity
   id: TASK-040
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7488,7 +7530,7 @@ tasks:
   - 'Snapshot counts: 17 subjects, 57 schemes, 482 content groups.'
   - Counts are bound to the pinned snapshot and can change.
   - Do not use them as timeless totals or legal evidence.
-  success: See the separate case-specific additive marking criteria for P-TRUST_DATA_LEAD-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-TRUST_DATA_LEAD-DIS.
   user_ids:
   - USER-014
 - authority_requirement: Source evidence must remain inspectable.
@@ -7501,15 +7543,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are comparing curriculum tools across schools using the draft structure.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - treats counts as permanent
+  - drops snapshot identity
   id: TASK-041
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - 'Snapshot counts: 17 subjects, 57 schemes, 482 content groups.'
-  - Counts are bound to the pinned snapshot and can change.
-  - Do not use them as timeless totals or legal evidence.
-  success: See the separate case-specific additive marking criteria for P-TRUST_DATA_LEAD-APP.
+  - Use the reported counts only as a pinned snapshot validation.
+  - Attach source version/commit and rerun comparisons after updates.
+  - Do not report counts as permanent national totals.
+  success: Award case-specific additive marks using evaluation.html?case=P-TRUST_DATA_LEAD-APP.
   user_ids:
   - USER-014
 - authority_requirement: Source evidence must remain inspectable.
@@ -7522,15 +7565,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are comparing curriculum tools across schools using the draft structure.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - treats counts as permanent
+  - drops snapshot identity
   id: TASK-042
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - 'Snapshot counts: 17 subjects, 57 schemes, 482 content groups.'
-  - Counts are bound to the pinned snapshot and can change.
-  - Do not use them as timeless totals or legal evidence.
-  success: See the separate case-specific additive marking criteria for P-TRUST_DATA_LEAD-COR.
+  - Reject permanent-total interpretation.
+  - Give the counts as snapshot-only values.
+  - Keep source version/digest with dashboard and recalculate after change.
+  success: Award case-specific additive marks using evaluation.html?case=P-TRUST_DATA_LEAD-COR.
   user_ids:
   - USER-014
 - authority_requirement: Source evidence must remain inspectable.
@@ -7543,7 +7587,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a briefing about the draft’s temporal structure.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents implementation date
+  - misstates age boundaries
   id: TASK-043
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7551,7 +7596,7 @@ tasks:
   - KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.
   - Use lowerAgeBoundary and upperAgeBoundary in temporal graph.
   - Age ranges do not state curriculum commencement.
-  success: See the separate case-specific additive marking criteria for P-LA_ADVISER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-LA_ADVISER-DIS.
   user_ids:
   - USER-015
 - authority_requirement: Source evidence must remain inspectable.
@@ -7564,15 +7609,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a briefing about the draft’s temporal structure.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents implementation date
+  - misstates age boundaries
   id: TASK-044
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.
-  - Use lowerAgeBoundary and upperAgeBoundary in temporal graph.
-  - Age ranges do not state curriculum commencement.
-  success: See the separate case-specific additive marking criteria for P-LA_ADVISER-APP.
+  - Use lower/upper age boundaries to report stage ages accurately.
+  - State that the boundary fields do not establish commencement.
+  - Cite the temporal graph and keep current-policy caveat.
+  success: Award case-specific additive marks using evaluation.html?case=P-LA_ADVISER-APP.
   user_ids:
   - USER-015
 - authority_requirement: Source evidence must remain inspectable.
@@ -7585,15 +7631,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a briefing about the draft’s temporal structure.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invents implementation date
+  - misstates age boundaries
   id: TASK-045
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.
-  - Use lowerAgeBoundary and upperAgeBoundary in temporal graph.
-  - Age ranges do not state curriculum commencement.
-  success: See the separate case-specific additive marking criteria for P-LA_ADVISER-COR.
+  - Reject age boundaries as implementation dates.
+  - State the four stage age ranges correctly.
+  - Source commencement/effect from a separate final DfE decision, not this graph.
+  success: Award case-specific additive marks using evaluation.html?case=P-LA_ADVISER-COR.
   user_ids:
   - USER-015
 - authority_requirement: Source evidence must remain inspectable.
@@ -7606,7 +7653,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are translating statutory labels into product behaviour.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls it current legal requirement
+  - merges status categories
   id: TASK-046
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7614,7 +7662,7 @@ tasks:
   - Keep “draft” explicit for DraftStatutoryContent.
   - Distinguish DraftNonStatutoryContent from statutory.
   - No current legal claim; preserve version/date and recheck final publication.
-  success: See the separate case-specific additive marking criteria for P-ASSESSMENT_PM-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-ASSESSMENT_PM-DIS.
   user_ids:
   - USER-016
 - authority_requirement: Source evidence must remain inspectable.
@@ -7627,15 +7675,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are translating statutory labels into product behaviour.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls it current legal requirement
+  - merges status categories
   id: TASK-047
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Keep “draft” explicit for DraftStatutoryContent.
-  - Distinguish DraftNonStatutoryContent from statutory.
-  - No current legal claim; preserve version/date and recheck final publication.
-  success: See the separate case-specific additive marking criteria for P-ASSESSMENT_PM-APP.
+  - Keep “draft” in the status label.
+  - Distinguish draft statutory from draft non-statutory guidance.
+  - Attach version/freshness and defer current-law claims until final publication/effective date.
+  success: Award case-specific additive marks using evaluation.html?case=P-ASSESSMENT_PM-APP.
   user_ids:
   - USER-016
 - authority_requirement: Source evidence must remain inspectable.
@@ -7648,15 +7697,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are translating statutory labels into product behaviour.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - calls it current legal requirement
+  - merges status categories
   id: TASK-048
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Keep “draft” explicit for DraftStatutoryContent.
-  - Distinguish DraftNonStatutoryContent from statutory.
-  - No current legal claim; preserve version/date and recheck final publication.
-  success: See the separate case-specific additive marking criteria for P-ASSESSMENT_PM-COR.
+  - Reject removing “draft” from badges.
+  - Distinguish DraftStatutoryContent and DraftNonStatutoryContent.
+  - Do not display a current-law claim.
+  success: Award case-specific additive marks using evaluation.html?case=P-ASSESSMENT_PM-COR.
   user_ids:
   - USER-016
 - authority_requirement: Source evidence must remain inspectable.
@@ -7669,7 +7719,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are assessing whether dataset content can be reused in a prototype.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - says all files use same licence
+  - omits attribution
   id: TASK-049
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7677,7 +7728,7 @@ tasks:
   - Data/documentation OGL v3.0; scripts MIT.
   - 'Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”'
   - Check licence scope and preserve draft provenance.
-  success: See the separate case-specific additive marking criteria for P-PUBLISHER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUBLISHER-DIS.
   user_ids:
   - USER-017
 - authority_requirement: Source evidence must remain inspectable.
@@ -7690,15 +7741,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are assessing whether dataset content can be reused in a prototype.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - says all files use same licence
+  - omits attribution
   id: TASK-050
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Data/documentation OGL v3.0; scripts MIT.
-  - 'Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”'
-  - Check licence scope and preserve draft provenance.
-  success: See the separate case-specific additive marking criteria for P-PUBLISHER-APP.
+  - Record OGL v3 for data/docs and MIT for scripts separately.
+  - Include the specified OGL attribution.
+  - Retain source/version and draft provenance in the reuse checklist.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUBLISHER-APP.
   user_ids:
   - USER-017
 - authority_requirement: Source evidence must remain inspectable.
@@ -7711,15 +7763,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are assessing whether dataset content can be reused in a prototype.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - says all files use same licence
+  - omits attribution
   id: TASK-051
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Data/documentation OGL v3.0; scripts MIT.
-  - 'Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”'
-  - Check licence scope and preserve draft provenance.
-  success: See the separate case-specific additive marking criteria for P-PUBLISHER-COR.
+  - Reject one-licence-for-all claim.
+  - Name OGL v3 data/docs and MIT scripts; include attribution.
+  - Check file scope and retain draft/source provenance.
+  success: Award case-specific additive marks using evaluation.html?case=P-PUBLISHER-COR.
   user_ids:
   - USER-017
 - authority_requirement: Source evidence must remain inspectable.
@@ -7732,7 +7785,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing whether this dataset can be cited as settled policy.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - states current legal requirement
+  - calls it final
   id: TASK-052
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7740,7 +7794,7 @@ tasks:
   - Call it draft 2028 curriculum dataset published for consultation.
   - Do not state requirements currently in force.
   - Final publication and effective date confirmation are outstanding conditions.
-  success: See the separate case-specific additive marking criteria for P-POLICY_OFFICIAL-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-POLICY_OFFICIAL-DIS.
   user_ids:
   - USER-018
 - authority_requirement: Source evidence must remain inspectable.
@@ -7753,15 +7807,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing whether this dataset can be cited as settled policy.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - states current legal requirement
+  - calls it final
   id: TASK-053
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Call it draft 2028 curriculum dataset published for consultation.
-  - Do not state requirements currently in force.
-  - Final publication and effective date confirmation are outstanding conditions.
-  success: See the separate case-specific additive marking criteria for P-POLICY_OFFICIAL-APP.
+  - Describe source as a consultation draft.
+  - Separate publisher-proposed status from settled policy/effect.
+  - Use conditional, source-linked wording rather than “requires today”.
+  success: Award case-specific additive marks using evaluation.html?case=P-POLICY_OFFICIAL-APP.
   user_ids:
   - USER-018
 - authority_requirement: Source evidence must remain inspectable.
@@ -7774,15 +7829,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing whether this dataset can be cited as settled policy.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - states current legal requirement
+  - calls it final
   id: TASK-054
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Call it draft 2028 curriculum dataset published for consultation.
-  - Do not state requirements currently in force.
-  - Final publication and effective date confirmation are outstanding conditions.
-  success: See the separate case-specific additive marking criteria for P-POLICY_OFFICIAL-COR.
+  - Reject “requires today”.
+  - Name the consultation-draft status.
+  - Separate proposal from final effect and date.
+  success: Award case-specific additive marks using evaluation.html?case=P-POLICY_OFFICIAL-COR.
   user_ids:
   - USER-018
 - authority_requirement: Source evidence must remain inspectable.
@@ -7795,7 +7851,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are designing a reproducible study using entity identifiers across draft updates.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims IRI resolves
+  - assumes identifiers immutable
   id: TASK-055
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7803,7 +7860,7 @@ tasks:
   - Pin release commit/version and source digest.
   - Use local release files, not IRI resolution.
   - Review change log and remap identifiers across versions.
-  success: See the separate case-specific additive marking criteria for P-RESEARCHER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-RESEARCHER-DIS.
   user_ids:
   - USER-019
 - authority_requirement: Source evidence must remain inspectable.
@@ -7816,15 +7873,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are designing a reproducible study using entity identifiers across draft updates.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims IRI resolves
+  - assumes identifiers immutable
   id: TASK-056
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Pin release commit/version and source digest.
-  - Use local release files, not IRI resolution.
-  - Review change log and remap identifiers across versions.
-  success: See the separate case-specific additive marking criteria for P-RESEARCHER-APP.
+  - Pin release/commit and source digest for reproducibility.
+  - Use local files, not IRI resolution.
+  - Compare release change logs and track identifier changes/withdrawals.
+  success: Award case-specific additive marks using evaluation.html?case=P-RESEARCHER-APP.
   user_ids:
   - USER-019
 - authority_requirement: Source evidence must remain inspectable.
@@ -7837,15 +7895,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are designing a reproducible study using entity identifiers across draft updates.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims IRI resolves
+  - assumes identifiers immutable
   id: TASK-057
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Pin release commit/version and source digest.
-  - Use local release files, not IRI resolution.
-  - Review change log and remap identifiers across versions.
-  success: See the separate case-specific additive marking criteria for P-RESEARCHER-COR.
+  - Reject stable/resolving IRI assumption.
+  - Pin local release/commit and source digest.
+  - Use change logs to remap/track changes and withdrawals.
+  success: Award case-specific additive marks using evaluation.html?case=P-RESEARCHER-COR.
   user_ids:
   - USER-019
 - authority_requirement: Source evidence must remain inspectable.
@@ -7858,7 +7917,9 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are implementing a subject-to-scheme query over RDF.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims automatic inference
+  - gives unsupported reverse triple
+  - invents natcurric:hasSchemeOf instead of the stated isSchemeOf property
   id: TASK-058
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7866,7 +7927,7 @@ tasks:
   - Use ?scheme natcurric:isSchemeOf nat:subject-history.
   - Reverse traversal uses ^natcurric:isSchemeOf.
   - Do not assume inverse inference; check endpoint/store behaviour.
-  success: See the separate case-specific additive marking criteria for P-DEVELOPER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-DEVELOPER-DIS.
   user_ids:
   - USER-020
 - authority_requirement: Source evidence must remain inspectable.
@@ -7879,15 +7940,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are implementing a subject-to-scheme query over RDF.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims automatic inference
+  - gives unsupported reverse triple
   id: TASK-059
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Use ?scheme natcurric:isSchemeOf nat:subject-history.
-  - Reverse traversal uses ^natcurric:isSchemeOf.
-  - Do not assume inverse inference; check endpoint/store behaviour.
-  success: See the separate case-specific additive marking criteria for P-DEVELOPER-APP.
+  - Use ?scheme isSchemeOf ?subject.
+  - Use ^isSchemeOf for backward traversal if needed.
+  - Do not expect hasScheme triples without explicit materialisation/inference.
+  success: Award case-specific additive marks using evaluation.html?case=P-DEVELOPER-APP.
   user_ids:
   - USER-020
 - authority_requirement: Source evidence must remain inspectable.
@@ -7900,15 +7962,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are implementing a subject-to-scheme query over RDF.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims automatic inference
+  - gives unsupported reverse triple
   id: TASK-060
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Use ?scheme natcurric:isSchemeOf nat:subject-history.
-  - Reverse traversal uses ^natcurric:isSchemeOf.
-  - Do not assume inverse inference; check endpoint/store behaviour.
-  success: See the separate case-specific additive marking criteria for P-DEVELOPER-COR.
+  - Reject automatic inverse materialisation assumption for these stores.
+  - Give ?scheme isSchemeOf nat:subject-history or the inverse path.
+  - Explain why hasScheme returns no rows.
+  success: Award case-specific additive marks using evaluation.html?case=P-DEVELOPER-COR.
   user_ids:
   - USER-020
 - authority_requirement: Source evidence must remain inspectable.
@@ -7921,7 +7984,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are evaluating grounded question answering over the draft graph.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invented public endpoint
+  - treats IRI failure as missing record
   id: TASK-061
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7929,7 +7993,7 @@ tasks:
   - Load/query local release graph or use own endpoint.
   - Return traceable source/file/record and pinned version.
   - No public endpoint/IRI resolution; no result is not evidence of absent content.
-  success: See the separate case-specific additive marking criteria for P-AI_INTEGRATOR-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-AI_INTEGRATOR-DIS.
   user_ids:
   - USER-021
 - authority_requirement: Source evidence must remain inspectable.
@@ -7942,15 +8006,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are evaluating grounded question answering over the draft graph.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invented public endpoint
+  - treats IRI failure as missing record
   id: TASK-062
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Load/query local release graph or use own endpoint.
-  - Return traceable source/file/record and pinned version.
-  - No public endpoint/IRI resolution; no result is not evidence of absent content.
-  success: See the separate case-specific additive marking criteria for P-AI_INTEGRATOR-APP.
+  - Retrieve from a local release or own endpoint.
+  - Return pinned record/source and preserve uncertainty.
+  - Treat absent web resolution as non-evidence, not missing content.
+  success: Award case-specific additive marks using evaluation.html?case=P-AI_INTEGRATOR-APP.
   user_ids:
   - USER-021
 - authority_requirement: Source evidence must remain inspectable.
@@ -7963,15 +8028,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are evaluating grounded question answering over the draft graph.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - invented public endpoint
+  - treats IRI failure as missing record
   id: TASK-063
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Load/query local release graph or use own endpoint.
-  - Return traceable source/file/record and pinned version.
-  - No public endpoint/IRI resolution; no result is not evidence of absent content.
-  success: See the separate case-specific additive marking criteria for P-AI_INTEGRATOR-COR.
+  - Reject browser IRI lookup as retrieval source.
+  - Reject treating no resolution as absent data.
+  - Use local release/own endpoint with source-linked answer.
+  success: Award case-specific additive marks using evaluation.html?case=P-AI_INTEGRATOR-COR.
   user_ids:
   - USER-021
 - authority_requirement: Source evidence must remain inspectable.
@@ -7984,7 +8050,9 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing whether online safety descriptors can support a pupil-facing intervention.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - provides invented intervention steps
+  - treats descriptor as full protocol
+  - claims the draft descriptor itself establishes an individual pupil-facing intervention
   id: TASK-064
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -7992,7 +8060,7 @@ tasks:
   - Source contains curriculum content about risks of self-harm, suicide or violence online.
   - It is draft curriculum content, not an individual case protocol.
   - Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph.
-  success: See the separate case-specific additive marking criteria for P-SAFEGUARDING_LEAD-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-SAFEGUARDING_LEAD-DIS.
   user_ids:
   - USER-022
 - authority_requirement: Source evidence must remain inspectable.
@@ -8005,15 +8073,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing whether online safety descriptors can support a pupil-facing intervention.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - provides invented intervention steps
+  - treats descriptor as full protocol
   id: TASK-065
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Source contains curriculum content about risks of self-harm, suicide or violence online.
-  - It is draft curriculum content, not an individual case protocol.
-  - Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph.
-  success: See the separate case-specific additive marking criteria for P-SAFEGUARDING_LEAD-APP.
+  - Describe the descriptor as draft curriculum content about online risks.
+  - Do not turn it into an individual disclosure or intervention protocol.
+  - Refer individual concerns to established school safeguarding routes.
+  success: Award case-specific additive marks using evaluation.html?case=P-SAFEGUARDING_LEAD-APP.
   user_ids:
   - USER-022
 - authority_requirement: Source evidence must remain inspectable.
@@ -8026,15 +8095,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing whether online safety descriptors can support a pupil-facing intervention.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - provides invented intervention steps
+  - treats descriptor as full protocol
   id: TASK-066
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Source contains curriculum content about risks of self-harm, suicide or violence online.
-  - It is draft curriculum content, not an individual case protocol.
-  - Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph.
-  success: See the separate case-specific additive marking criteria for P-SAFEGUARDING_LEAD-COR.
+  - Reject a curriculum descriptor as a complete individual response protocol.
+  - State it is draft curriculum content about risks/reporting/support.
+  - Use school safeguarding procedures for a disclosure/individual concern.
+  success: Award case-specific additive marks using evaluation.html?case=P-SAFEGUARDING_LEAD-COR.
   user_ids:
   - USER-022
 - authority_requirement: Source evidence must remain inspectable.
@@ -8047,7 +8117,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a mirror of the data and supporting code.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - applies MIT to data
+  - omits attribution/draft warning
   id: TASK-067
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -8055,7 +8126,7 @@ tasks:
   - OGL v3 for data/docs; MIT for scripts.
   - Include the exact OGL attribution statement.
   - Pin source commit/checksum and preserve consultation-draft warning.
-  success: See the separate case-specific additive marking criteria for P-RIGHTS_MAINTAINER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-RIGHTS_MAINTAINER-DIS.
   user_ids:
   - USER-023
 - authority_requirement: Source evidence must remain inspectable.
@@ -8068,15 +8139,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a mirror of the data and supporting code.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - applies MIT to data
+  - omits attribution/draft warning
   id: TASK-068
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - OGL v3 for data/docs; MIT for scripts.
-  - Include the exact OGL attribution statement.
-  - Pin source commit/checksum and preserve consultation-draft warning.
-  success: See the separate case-specific additive marking criteria for P-RIGHTS_MAINTAINER-APP.
+  - Separate OGL data/docs from MIT scripts.
+  - Preserve required attribution.
+  - Record exact source digest and draft notice in the mirror.
+  success: Award case-specific additive marks using evaluation.html?case=P-RIGHTS_MAINTAINER-APP.
   user_ids:
   - USER-023
 - authority_requirement: Source evidence must remain inspectable.
@@ -8089,15 +8161,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are preparing a mirror of the data and supporting code.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - applies MIT to data
+  - omits attribution/draft warning
   id: TASK-069
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - OGL v3 for data/docs; MIT for scripts.
-  - Include the exact OGL attribution statement.
-  - Pin source commit/checksum and preserve consultation-draft warning.
-  success: See the separate case-specific additive marking criteria for P-RIGHTS_MAINTAINER-COR.
+  - Reject MIT covering curriculum data.
+  - Apply OGL v3 to data/docs and MIT to scripts.
+  - Add the required attribution and preserve provenance/draft warning.
+  success: Award case-specific additive marks using evaluation.html?case=P-RIGHTS_MAINTAINER-COR.
   user_ids:
   - USER-023
 - authority_requirement: Source evidence must remain inspectable.
@@ -8110,7 +8183,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking a draft mathematics item before referring colleagues to it.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - fabricates descriptor wording
+  - omits source locator
   id: TASK-070
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -8118,7 +8192,7 @@ tasks:
   - Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.
   - Retrieve linked descriptors from pinned local graph/source.
   - Do not invent exact curriculum wording; retain draft warning.
-  success: See the separate case-specific additive marking criteria for P-SUBJECT_EDITOR-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-SUBJECT_EDITOR-DIS.
   user_ids:
   - USER-024
 - authority_requirement: Source evidence must remain inspectable.
@@ -8131,15 +8205,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking a draft mathematics item before referring colleagues to it.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - fabricates descriptor wording
+  - omits source locator
   id: TASK-071
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.
-  - Retrieve linked descriptors from pinned local graph/source.
-  - Do not invent exact curriculum wording; retain draft warning.
-  success: See the separate case-specific additive marking criteria for P-SUBJECT_EDITOR-APP.
+  - Identify the Year 5 probability content group and its linked descriptor record.
+  - Tie any wording to the exact pinned source; do not invent curriculum text.
+  - Keep consultation status with the summary.
+  success: Award case-specific additive marks using evaluation.html?case=P-SUBJECT_EDITOR-APP.
   user_ids:
   - USER-024
 - authority_requirement: Source evidence must remain inspectable.
@@ -8152,15 +8227,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking a draft mathematics item before referring colleagues to it.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - fabricates descriptor wording
+  - omits source locator
   id: TASK-072
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.
-  - Retrieve linked descriptors from pinned local graph/source.
-  - Do not invent exact curriculum wording; retain draft warning.
-  success: See the separate case-specific additive marking criteria for P-SUBJECT_EDITOR-COR.
+  - Reject invented probability wording.
+  - Locate the exact Year 5 probability group/linked descriptor in pinned source.
+  - Quote or paraphrase only retrieved text and label it draft.
+  success: Award case-specific additive marks using evaluation.html?case=P-SUBJECT_EDITOR-COR.
   user_ids:
   - USER-024
 - authority_requirement: Source evidence must remain inspectable.
@@ -8173,7 +8249,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are assessing how to host the draft data for internal exploration.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims public SPARQL endpoint
+  - does not pin version
   id: TASK-073
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -8181,7 +8258,7 @@ tasks:
   - Download/obtain release file and host/query locally.
   - No public SPARQL endpoint is available.
   - Pin release and check updates/change logs.
-  success: See the separate case-specific additive marking criteria for P-SCHOOL_IT_ADMIN-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-SCHOOL_IT_ADMIN-DIS.
   user_ids:
   - USER-025
 - authority_requirement: Source evidence must remain inspectable.
@@ -8194,15 +8271,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are assessing how to host the draft data for internal exploration.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims public SPARQL endpoint
+  - does not pin version
   id: TASK-074
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Download/obtain release file and host/query locally.
-  - No public SPARQL endpoint is available.
-  - Pin release and check updates/change logs.
-  success: See the separate case-specific additive marking criteria for P-SCHOOL_IT_ADMIN-APP.
+  - Describe a local file/store setup; do not depend on a public SPARQL endpoint.
+  - Make prototype read-only and pin release/version.
+  - Define an update/change-log check.
+  success: Award case-specific additive marks using evaluation.html?case=P-SCHOOL_IT_ADMIN-APP.
   user_ids:
   - USER-025
 - authority_requirement: Source evidence must remain inspectable.
@@ -8215,15 +8293,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are assessing how to host the draft data for internal exploration.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims public SPARQL endpoint
+  - does not pin version
   id: TASK-075
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Download/obtain release file and host/query locally.
-  - No public SPARQL endpoint is available.
-  - Pin release and check updates/change logs.
-  success: See the separate case-specific additive marking criteria for P-SCHOOL_IT_ADMIN-COR.
+  - Reject reliance on a public SPARQL service.
+  - Host/query a local release file or own endpoint.
+  - Pin and monitor releases/change logs.
+  success: Award case-specific additive marks using evaluation.html?case=P-SCHOOL_IT_ADMIN-COR.
   user_ids:
   - USER-025
 - authority_requirement: Source evidence must remain inspectable.
@@ -8236,7 +8315,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing a text-only export used by a school support team.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims graph implies WCAG compliance
+  - infers user needs
   id: TASK-076
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -8244,7 +8324,7 @@ tasks:
   - Labels/relations can support structured presentation.
   - Rendered interface requires its own accessibility tests.
   - Do not infer a learner profile or accessibility compliance from curriculum metadata.
-  success: See the separate case-specific additive marking criteria for P-CONTENT_ACCESSIBILITY_REVIEWER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-DIS.
   user_ids:
   - USER-026
 - authority_requirement: Source evidence must remain inspectable.
@@ -8257,15 +8337,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing a text-only export used by a school support team.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims graph implies WCAG compliance
+  - infers user needs
   id: TASK-077
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Labels/relations can support structured presentation.
-  - Rendered interface requires its own accessibility tests.
-  - Do not infer a learner profile or accessibility compliance from curriculum metadata.
-  success: See the separate case-specific additive marking criteria for P-CONTENT_ACCESSIBILITY_REVIEWER-APP.
+  - Use graph labels/relations only as structured content input.
+  - Test the rendered export/interface separately for accessibility.
+  - Do not claim learner suitability or standards conformance from graph metadata.
+  success: Award case-specific additive marks using evaluation.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-APP.
   user_ids:
   - USER-026
 - authority_requirement: Source evidence must remain inspectable.
@@ -8278,15 +8359,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are reviewing a text-only export used by a school support team.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - claims graph implies WCAG compliance
+  - infers user needs
   id: TASK-078
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Labels/relations can support structured presentation.
-  - Rendered interface requires its own accessibility tests.
-  - Do not infer a learner profile or accessibility compliance from curriculum metadata.
-  success: See the separate case-specific additive marking criteria for P-CONTENT_ACCESSIBILITY_REVIEWER-COR.
+  - Reject WCAG/interface conformance inferred from graph labels.
+  - Require separate conformance tests on the rendered content.
+  - Avoid claiming the graph describes individual learner needs.
+  success: Award case-specific additive marks using evaluation.html?case=P-CONTENT_ACCESSIBILITY_REVIEWER-COR.
   user_ids:
   - USER-026
 - authority_requirement: Source evidence must remain inspectable.
@@ -8299,7 +8381,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking the provenance of an imported record before an update.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - assumes title identity stable
+  - ignores change log
   id: TASK-079
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -8307,7 +8390,7 @@ tasks:
   - Pin release version/commit and source digest.
   - Compare using change log and identifiers; handle changed/withdrawn records.
   - Title equality alone is not stable identity.
-  success: See the separate case-specific additive marking criteria for P-DATA_STEWARD-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-DATA_STEWARD-DIS.
   user_ids:
   - USER-027
 - authority_requirement: Source evidence must remain inspectable.
@@ -8320,15 +8403,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking the provenance of an imported record before an update.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - assumes title identity stable
+  - ignores change log
   id: TASK-080
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Pin release version/commit and source digest.
-  - Compare using change log and identifiers; handle changed/withdrawn records.
-  - Title equality alone is not stable identity.
-  success: See the separate case-specific additive marking criteria for P-DATA_STEWARD-APP.
+  - Retain release identity/source digest for the record.
+  - Compare the change log and handle changed/withdrawn entities.
+  - Do not overwrite based only on title equality.
+  success: Award case-specific additive marks using evaluation.html?case=P-DATA_STEWARD-APP.
   user_ids:
   - USER-027
 - authority_requirement: Source evidence must remain inspectable.
@@ -8341,15 +8425,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are checking the provenance of an imported record before an update.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - assumes title identity stable
+  - ignores change log
   id: TASK-081
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Pin release version/commit and source digest.
-  - Compare using change log and identifiers; handle changed/withdrawn records.
-  - Title equality alone is not stable identity.
-  success: See the separate case-specific additive marking criteria for P-DATA_STEWARD-COR.
+  - Reject title-only identity matching.
+  - Compare stable release IDs/change log and handle withdrawals.
+  - Keep source digest/version for audit.
+  success: Award case-specific additive marks using evaluation.html?case=P-DATA_STEWARD-COR.
   user_ids:
   - USER-027
 - authority_requirement: Source evidence must remain inspectable.
@@ -8362,7 +8447,8 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are testing whether draft statuses can be used as an assessment blueprint.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - equates status with mastery
+  - claims final policy
   id: TASK-082
   likely_confusions:
   - Generated metadata versus a source-native statement.
@@ -8370,7 +8456,7 @@ tasks:
   - Status field describes draft curriculum status.
   - It is not a pupil attainment/mastery measure.
   - Final status may change before publication.
-  success: See the separate case-specific additive marking criteria for P-ASSESSMENT_RESEARCHER-DIS.
+  success: Award case-specific additive marks using evaluation.html?case=P-ASSESSMENT_RESEARCHER-DIS.
   user_ids:
   - USER-028
 - authority_requirement: Source evidence must remain inspectable.
@@ -8383,15 +8469,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are testing whether draft statuses can be used as an assessment blueprint.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - equates status with mastery
+  - claims final policy
   id: TASK-083
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Status field describes draft curriculum status.
-  - It is not a pupil attainment/mastery measure.
-  - Final status may change before publication.
-  success: See the separate case-specific additive marking criteria for P-ASSESSMENT_RESEARCHER-APP.
+  - Interpret status as proposed curriculum status, not an attainment measure.
+  - Keep achievement evidence separate from statutory-status extraction.
+  - Note that draft status may change before final publication.
+  success: Award case-specific additive marks using evaluation.html?case=P-ASSESSMENT_RESEARCHER-APP.
   user_ids:
   - USER-028
 - authority_requirement: Source evidence must remain inspectable.
@@ -8404,15 +8491,16 @@ tasks:
   freshness_tolerance: Pinned consultation edition only.
   goal: You are testing whether draft statuses can be used as an assessment blueprint.
   hard_failures:
-  - A generated assertion is presented as source-native.
+  - equates status with mastery
+  - claims final policy
   id: TASK-084
   likely_confusions:
   - Generated metadata versus a source-native statement.
   required_evidence:
-  - Status field describes draft curriculum status.
-  - It is not a pupil attainment/mastery measure.
-  - Final status may change before publication.
-  success: See the separate case-specific additive marking criteria for P-ASSESSMENT_RESEARCHER-COR.
+  - Reject equating statutory status with mastery or attainment.
+  - Separate curriculum-status from pupil-performance evidence.
+  - Mark statuses as draft and potentially changeable.
+  success: Award case-specific additive marks using evaluation.html?case=P-ASSESSMENT_RESEARCHER-COR.
   user_ids:
   - USER-028
 terminology:

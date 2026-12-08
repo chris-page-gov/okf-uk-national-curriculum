@@ -11,6 +11,7 @@
   "checks": [
     "Atlas subject, stage and text search",
     "Published source line",
+    "Per-edge qualified assertion, native predicate, hash and source",
     "Outgoing example and separate status",
     "Unknown record",
     "Worked activity",

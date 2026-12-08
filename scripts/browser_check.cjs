@@ -26,7 +26,10 @@ async function run() {
     await expect(page.locator('#detail h2')).toHaveText(title);
     const href = await page.locator('#detail').getByRole('link',{name:/Inspect the source/}).first().getAttribute('href');
     assert(href.includes(source) && href.includes('#L'));
-    await page.locator('#detail a[href*="'+ example +'"]').first().click();
+    await page.locator('#detail a[href*="predicate=hasExample"]').first().click();
+    await expect(page.locator('#assertion')).toContainText('Relationship evidence');
+    await expect(page.locator('#assertion a')).toHaveAttribute('href',new RegExp(source));
+    await page.locator('#detail a[href*="id='+ example +'"]').first().click();
     await expect(page.locator('#detail')).toContainText('Draft non-statutory content', {ignoreCase:true});
     await page.goto(site+'?subject=Computing&stage=Key+Stage+1&q=misleading');
     await expect(page.locator('#matches')).toContainText(title);
@@ -76,7 +79,7 @@ async function run() {
     await expect(fresh.locator('#message')).toContainText('Checksum mismatch');
     await fresh.close();
     assert.deepEqual(errors,[]);
-    const receipt = {status:'passed',browser:browser.version(),scope:site.startsWith('http://127.')?'local pinned Explorer and producer':'public Pages and public Explorer',source_revision:source,overview_records:7932,overview_relationships:38918,record,example,source:href,checks:['Atlas subject, stage and text search','Published source line','Outgoing example and separate status','Unknown record','Worked activity','Browser observation and weighted export using a synthetic response','Large Explorer overview and deep link','Small Explorer fixture','Filter URL restoration, no-match and reset','Graph control','Modified search data rejected in fresh browser'],console_errors:errors};
+    const receipt = {status:'passed',browser:browser.version(),scope:site.startsWith('http://127.')?'local pinned Explorer and producer':'public Pages and public Explorer',source_revision:source,overview_records:7932,overview_relationships:38918,record,example,source:href,checks:['Atlas subject, stage and text search','Published source line','Per-edge qualified assertion, native predicate, hash and source','Outgoing example and separate status','Unknown record','Worked activity','Browser observation and weighted export using a synthetic response','Large Explorer overview and deep link','Small Explorer fixture','Filter URL restoration, no-match and reset','Graph control','Modified search data rejected in fresh browser'],console_errors:errors};
     const output=JSON.stringify(receipt,null,2)+'\n';
     if(report) fs.writeFileSync(report,output);
     process.stdout.write(output);

@@ -16,7 +16,9 @@ function human(text) { return text.replace(/([a-z])([A-Z])/g, '$1 $2'); }
 function options(row, facet) { return facet === 'type' ? row[6] : row[3][facet] || ['Unspecified']; }
 function address(params) { return location.pathname + (params.size ? '?' + params.toString() : ''); }
 function recordLink(id) {
-  const p = new URLSearchParams(location.search); p.set('id', id);
+  const p = new URLSearchParams(location.search);
+  for (const key of ['predicate','other','direction']) p.delete(key);
+  p.set('id', id);
   return link(byId.get(id)?.[1] || id, address(p));
 }
 async function getJson(path, expected) {
@@ -26,6 +28,10 @@ async function getJson(path, expected) {
   if (expected) {
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), n => n.toString(16).padStart(2,'0')).join('');
     if (hash !== expected) throw Error('Checksum mismatch for ' + path);
+  }
+  if(path.endsWith('.gz')){
+    const inflated = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(inflated).json();
   }
   return JSON.parse(new TextDecoder().decode(bytes));
 }
@@ -55,7 +61,30 @@ function button(text, action) {
 }
 function family(row) { return [human(row[2]), ...(row[3].subject||[]), ...(row[3].stage||[])].join(' · '); }
 function section(parent, title) { parent.append(el('h3',title)); }
-function renderRelations(item, pairs, incoming) {
+async function boundFile(path) {
+  if(!cache.has(path))cache.set(path,getJson(path,manifest.sha256[path]));
+  return cache.get(path);
+}
+async function showEvidence(parent,row,record,params) {
+  const direction=params.get('direction'), pred=params.get('predicate'), other=params.get('other');
+  if(!pred || !['in','out'].includes(direction) || !record[direction].some(([p,id])=>p===pred && id===other))return;
+  const targetRow=byId.get(other);
+  const neighbour=(await boundFile('data/records/'+targetRow[4]+'.json'))[other];
+  const start=direction==='out'?record:neighbour, end=direction==='out'?neighbour:record;
+  const shard=direction==='out'?row[4]:targetRow[4];
+  const graph=await boundFile('data/linked/'+shard+'.jsonld.gz');
+  const a=graph['@graph'].find(n=>n.source===start.iri && n.target===end.iri && n.predicate===predicates[pred].iri);
+  if(!a)throw Error('The selected statement has no qualified evidence.');
+  const box=el('section',undefined,'facts');box.id='assertion';
+  box.append(el('h3','Relationship evidence'),el('p',start.title+' → '+a.label+' → '+end.title),
+    el('p',a.authority.label),el('code',a.predicate));
+  for(const proof of a.evidence){
+    const cite=el('p');cite.append(link('Open the cited Turtle statement',proof.url),' · ',el('code',proof.source_sha256));box.append(cite);
+  }
+  box.append(el('p',a.rights.assertion),el('p','Assertion IRI'),el('code',a['@id']));
+  parent.append(box);
+}
+function renderRelations(item, pairs, incoming, currentId) {
   if (!pairs.length) return;
   const box=el('details'); box.open = pairs.length <= 20;
   box.append(el('summary',(incoming?'Incoming':'Outgoing') + ' relationships (' + pairs.length + ')'));
@@ -65,7 +94,11 @@ function renderRelations(item, pairs, incoming) {
     const until=Math.min(shown+75,pairs.length);
     for (;shown<until;shown++) {
       const [p,id]=pairs[shown]; const names=predicates[p];
-      const li=el('li');li.append((incoming?names?.inverse:names?.label)||p,' · ',recordLink(id));list.append(li);
+      const li=el('li');li.append((incoming?names?.inverse:names?.label)||p,' · ',recordLink(id));
+      const route=new URLSearchParams(location.search);route.set('id',currentId);
+      route.set('direction',incoming?'in':'out');route.set('predicate',p);route.set('other',id);
+      const proof=link('Evidence',address(route));proof.setAttribute('aria-label','Evidence for '+(names?.label||p)+' and '+byId.get(id)[1]);
+      li.append(' · ',proof);list.append(li);
     }
     if (shown===pairs.length) load.remove();
   }
@@ -73,11 +106,10 @@ function renderRelations(item, pairs, incoming) {
 }
 async function detail(row, ticket) {
   const path='data/records/'+row[4]+'.json';
-  if (!cache.has(path)) cache.set(path,getJson(path,manifest.sha256[path]));
-  const r=(await cache.get(path))[row[0]];
+  const r=(await boundFile(path))[row[0]];
   if (ticket!==token) return;
   const wrap=el('article',undefined,'record');
-  const p=new URLSearchParams(location.search);p.delete('id');
+  const p=new URLSearchParams(location.search);for(const key of ['id','predicate','other','direction'])p.delete(key);
   wrap.append(link('← Back to results',address(p)),el('p',family(row),'kind'),el('h2',r.title));
   const facts=el('div',undefined,'facts');
   facts.append(el('strong','England · 2028 consultation draft'),el('p','This record reproduces source edition 0.1.0. Subject, stage and year filters follow published placements where available.'));
@@ -85,6 +117,8 @@ async function detail(row, ticket) {
     const para=el('p');para.append(link('Inspect the source statement ↗',source.resource));facts.append(para);
   }
   wrap.append(facts);
+  await showEvidence(wrap,row,r,new URLSearchParams(location.search));
+  if(ticket!==token)return;
   const d=el('dl');
   for (const [name,values] of Object.entries(r.fields)) {
     for (const v of values) {
@@ -95,7 +129,7 @@ async function detail(row, ticket) {
     }
   }
   section(wrap,'Source wording');wrap.append(d);
-  renderRelations(wrap,r.out,false);renderRelations(wrap,r.in,true);
+  renderRelations(wrap,r.out,false,row[0]);renderRelations(wrap,r.in,true,row[0]);
   const info=el('details');info.append(el('summary','Identifiers and downloads'));
   const code=el('code',r.iri);info.append(code,el('p','The publisher uses this IRI as an identifier during consultation.'));
   info.append(link('Markdown record','bundle/records/'+row[0]+'.md'),' · ',link('YAML-LD shard','data/linked/'+row[4]+'.yamlld.gz'),' · ',link('JSON-LD shard','data/linked/'+row[4]+'.jsonld.gz'));

@@ -10,7 +10,7 @@
   "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
   "reproducibility": {
     "status": "passed",
-    "files_compared": 11055,
+    "files_compared": 11057,
     "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
     "edition_manifest_sha256": "93fb2d4e53ef3fe541a3695b89e51ceeb3055d780734af3f4654b9e5584fdb04",
     "explorer_manifest_sha256": "78dc41b039b8953aecca46d0c28edacd4309457925277f4c4be0e88d226fb479"
@@ -18,6 +18,7 @@
   "browser_checks": [
     "Atlas subject, stage and text search",
     "Published source line",
+    "Per-edge qualified assertion, native predicate, hash and source",
     "Outgoing example and separate status",
     "Unknown record",
     "Worked activity",
@@ -34,5 +35,5 @@
     "Incompatible filter gives no matches",
     "Corrupt search index rejected"
   ],
-  "browser_sha256": "2cb26a89003d16dc66cc79179e736c0f96e947a8ef58408b2039d4fedf8910e1"
+  "browser_sha256": "7b6821c35e2dcbd8608fa2ba92d3959e9bb1ab377bfae8de772ca89c167758ec"
 }

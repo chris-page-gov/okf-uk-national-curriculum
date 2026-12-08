@@ -801,6 +801,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-DIS-mark-3
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-DIS-failure-1
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-DIS-failure-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-DIS-failure-3
   source:
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md
@@ -975,6 +976,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-DIS-mark-3
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-DIS-failure-1
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-DIS-failure-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-DIS-failure-3
   source:
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md
@@ -1431,6 +1433,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-DIS-mark-3
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-DIS-failure-1
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-DIS-failure-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-DIS-failure-3
   source:
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/sparql-examples.md
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/docs/user-guide/data-model.md
@@ -1545,6 +1548,7 @@
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-DIS-mark-3
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-DIS-failure-1
   - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-DIS-failure-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-DIS-failure-3
   source:
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl
   - https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
@@ -2062,17 +2066,17 @@
   text: infers individual teaching from stage ages
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-APP-mark-1
   '@type': curr:Criterion
-  text: Key Stage 1 has lower age boundary 5 and upper boundary 7.
+  text: Interpret the ages as a description of the draft stage, not an individual lesson prescription.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-APP-mark-2
   '@type': curr:Criterion
-  text: Use a scheme/content-group path to find subject content; do not infer it from age alone.
+  text: Use a subject-specific scheme/content-group route to inspect curriculum material; stage age alone does not give subject content.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-APP-mark-3
   '@type': curr:Criterion
-  text: The dataset is a consultation draft and live teaching should follow the current statutory curriculum.
+  text: Keep the consultation-draft/current-curriculum warning visible when using it in class.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-APP-failure-1
@@ -2083,17 +2087,17 @@
   text: infers individual teaching from stage ages
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-COR-mark-1
   '@type': curr:Criterion
-  text: Key Stage 1 has lower age boundary 5 and upper boundary 7.
+  text: Reject the claim that the draft already rules every school; it is for consultation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-COR-mark-2
   '@type': curr:Criterion
-  text: Use a scheme/content-group path to find subject content; do not infer it from age alone.
+  text: Use the stage record only to state ages 5–7 and years 1–2.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-COR-mark-3
   '@type': curr:Criterion
-  text: The dataset is a consultation draft and live teaching should follow the current statutory curriculum.
+  text: Say current statutory teaching continues pending final publication/effective-date confirmation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS1-COR-failure-1
@@ -2125,17 +2129,17 @@
   text: claims legal effect
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-APP-mark-1
   '@type': curr:Criterion
-  text: Key Stage 2 boundaries are ages 7 to 11.
+  text: State Years 3–6 and ages 7–11 from the pinned record.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-APP-mark-2
   '@type': curr:Criterion
-  text: The guide lists Years 3, 4, 5 and 6 under Key Stage 2.
+  text: Use the year-group or scheme links to check a subject item rather than relying on a stage label.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-APP-mark-3
   '@type': curr:Criterion
-  text: The structure is draft consultation data, not current implementation advice.
+  text: Keep the consultation-draft caveat attached to any planning use.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-APP-failure-1
@@ -2146,17 +2150,17 @@
   text: claims legal effect
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-COR-mark-1
   '@type': curr:Criterion
-  text: Key Stage 2 boundaries are ages 7 to 11.
+  text: Reject “there is no Year 6”; the guide lists Years 3–6 in KS2.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-COR-mark-2
   '@type': curr:Criterion
-  text: The guide lists Years 3, 4, 5 and 6 under Key Stage 2.
+  text: Correctly state ages 7–11.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-COR-mark-3
   '@type': curr:Criterion
-  text: The structure is draft consultation data, not current implementation advice.
+  text: Retain the draft caveat.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS2-COR-failure-1
@@ -2188,17 +2192,17 @@
   text: uses inverse relationship as asserted
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-APP-mark-1
   '@type': curr:Criterion
-  text: Key Stage 3 age boundaries are 11 and 14.
+  text: State ages 11–14 for KS3.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-APP-mark-2
   '@type': curr:Criterion
-  text: Use local release files or a query; the documented model links a subject scheme to content groups.
+  text: Retrieve a subject item from the local release/query route.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-APP-mark-3
   '@type': curr:Criterion
-  text: Draft identifiers do not resolve as browser pages.
+  text: Explain that IRI failure in a browser does not mean the data is absent.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-APP-failure-1
@@ -2209,17 +2213,17 @@
   text: uses inverse relationship as asserted
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-COR-mark-1
   '@type': curr:Criterion
-  text: Key Stage 3 age boundaries are 11 and 14.
+  text: Reject the assumption that the IRI must resolve in a browser.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-COR-mark-2
   '@type': curr:Criterion
-  text: Use local release files or a query; the documented model links a subject scheme to content groups.
+  text: Explain that it is a draft identifier/name and the data is in release files.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-COR-mark-3
   '@type': curr:Criterion
-  text: Draft identifiers do not resolve as browser pages.
+  text: Use local release/query route to check a record.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS3-COR-failure-1
@@ -2251,17 +2255,17 @@
   text: equates age boundary with commencement
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-APP-mark-1
   '@type': curr:Criterion
-  text: Key Stage 4 boundaries are ages 14 and 16.
+  text: State ages 14–16 for KS4.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-APP-mark-2
   '@type': curr:Criterion
-  text: No effective date follows from the age boundaries.
+  text: Do not turn an age range into an implementation date.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-APP-mark-3
   '@type': curr:Criterion
-  text: Continue current statutory curriculum until final publication and DfE confirms effect.
+  text: Label any prototype as draft and pending final publication/effective date.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-APP-failure-1
@@ -2272,17 +2276,17 @@
   text: equates age boundary with commencement
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-COR-mark-1
   '@type': curr:Criterion
-  text: Key Stage 4 boundaries are ages 14 and 16.
+  text: Reject the inference that age 14 starts the draft immediately.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-COR-mark-2
   '@type': curr:Criterion
-  text: No effective date follows from the age boundaries.
+  text: State KS4 age boundaries 14–16 only.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-COR-mark-3
   '@type': curr:Criterion
-  text: Continue current statutory curriculum until final publication and DfE confirms effect.
+  text: Say no effective date is established by age-boundary data.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUPIL_KS4-COR-failure-1
@@ -2314,17 +2318,17 @@
   text: omits effective-date confirmation
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-APP-mark-1
   '@type': curr:Criterion
-  text: The draft is for consultation and may change.
+  text: Use the draft only as a discussion aid.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-APP-mark-2
   '@type': curr:Criterion
-  text: DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.
+  text: Explain that current statutory curriculum remains the teaching basis pending final publication and effective-date confirmation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-APP-mark-3
   '@type': curr:Criterion
-  text: Current curriculum remains the teaching basis pending final publication and effective date.
+  text: Name the upstream README/release as the verification route.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-APP-failure-1
@@ -2335,17 +2339,17 @@
   text: omits effective-date confirmation
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-COR-mark-1
   '@type': curr:Criterion
-  text: The draft is for consultation and may change.
+  text: Explicitly reject “statutory label makes draft binding now”.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-COR-mark-2
   '@type': curr:Criterion
-  text: DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.
+  text: Explain DraftStatutoryContent is conditional on remaining statutory at commencement.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-COR-mark-3
   '@type': curr:Criterion
-  text: Current curriculum remains the teaching basis pending final publication and effective date.
+  text: State current statutory curriculum remains until final publication and effective-date confirmation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CARER-COR-failure-1
@@ -2377,17 +2381,17 @@
   text: gives legal advice
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-APP-mark-1
   '@type': curr:Criterion
-  text: IRIs are names and do not resolve during draft.
+  text: Retrieve through a pinned local release file rather than opening the IRI.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-APP-mark-2
   '@type': curr:Criterion
-  text: Use the release files and documented queries to retrieve data.
+  text: State the consultation-draft limitation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-APP-mark-3
   '@type': curr:Criterion
-  text: Draft is not current implementation or individual education advice.
+  text: Avoid treating the graph as individual legal/education advice.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-APP-failure-1
@@ -2398,17 +2402,17 @@
   text: gives legal advice
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-COR-mark-1
   '@type': curr:Criterion
-  text: IRIs are names and do not resolve during draft.
+  text: Reject treating the identifier as a URL.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-COR-mark-2
   '@type': curr:Criterion
-  text: Use the release files and documented queries to retrieve data.
+  text: Reject treating the dataset as legal advice.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-COR-mark-3
   '@type': curr:Criterion
-  text: Draft is not current implementation or individual education advice.
+  text: Use pinned release files and describe it as draft.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HOME_EDUCATOR-COR-failure-1
@@ -2440,17 +2444,17 @@
   text: generalises across subjects
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-APP-mark-1
   '@type': curr:Criterion
-  text: Tier is attached to curriculum content.
+  text: Display the content tier as source metadata.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-APP-mark-2
   '@type': curr:Criterion
-  text: Only KS4 mathematics specifies higher-attaining content in the described snapshot.
+  text: Do not map it to a diagnosis, pupil need, attainment or suitability decision.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-APP-mark-3
   '@type': curr:Criterion
-  text: Tier is not diagnosis, individual attainment, need or suitability.
+  text: Qualify that only KS4 mathematics specifies higher-attaining content in this snapshot.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-APP-failure-1
@@ -2461,17 +2465,17 @@
   text: generalises across subjects
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-COR-mark-1
   '@type': curr:Criterion
-  text: Tier is attached to curriculum content.
+  text: Reject equating higher-attaining tier with a SEND category.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-COR-mark-2
   '@type': curr:Criterion
-  text: Only KS4 mathematics specifies higher-attaining content in the described snapshot.
+  text: Explain tier is content metadata, not pupil diagnosis/need.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-COR-mark-3
   '@type': curr:Criterion
-  text: Tier is not diagnosis, individual attainment, need or suitability.
+  text: Do not generalise tier availability beyond KS4 mathematics.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SEND_LEAD-COR-failure-1
@@ -2503,17 +2507,17 @@
   text: infers pupil access need
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-APP-mark-1
   '@type': curr:Criterion
-  text: Pupil tier is content metadata.
+  text: Separate content-tier data from a learner access profile.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-APP-mark-2
   '@type': curr:Criterion
-  text: The source does not define screen-reader conformance or learner-specific access needs.
+  text: Require interface/assistive-technology testing outside the graph.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-APP-mark-3
   '@type': curr:Criterion
-  text: Test interface accessibility separately and avoid inferring user needs from content tier.
+  text: Avoid asserting the dataset certifies screen-reader conformance.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-APP-failure-1
@@ -2524,17 +2528,17 @@
   text: infers pupil access need
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-COR-mark-1
   '@type': curr:Criterion
-  text: Pupil tier is content metadata.
+  text: Reject the claim that graph labels prove screen-reader readiness.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-COR-mark-2
   '@type': curr:Criterion
-  text: The source does not define screen-reader conformance or learner-specific access needs.
+  text: State that rendered UI accessibility requires separate testing.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-COR-mark-3
   '@type': curr:Criterion
-  text: Test interface accessibility separately and avoid inferring user needs from content tier.
+  text: Do not infer learner needs from curriculum tiers.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ACCESSIBILITY_LEAD-COR-failure-1
@@ -2564,19 +2568,22 @@
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-DIS-failure-2
   '@type': curr:CriticalFailure
   text: invents translation
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-DIS-failure-3
+  '@type': curr:CriticalFailure
+  text: conflates phoneme records with graphemes/examples instead of distinguishing the fields
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-APP-mark-1
   '@type': curr:Criterion
-  text: There are 77 phonemes and each has one to three languages.
+  text: Select values by language tag for graphemes/examples.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-APP-mark-2
   '@type': curr:Criterion
-  text: Read language-specific grapheme/example values and any English note.
+  text: Do not assume a phoneme exists in all three languages or invent translations.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-APP-mark-3
   '@type': curr:Criterion
-  text: Do not assume every phoneme appears in each language.
+  text: Use the cited phoneme query/source and label the material draft.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-APP-failure-1
@@ -2587,17 +2594,17 @@
   text: invents translation
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-COR-mark-1
   '@type': curr:Criterion
-  text: There are 77 phonemes and each has one to three languages.
+  text: Reject “all phonemes have all three languages”.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-COR-mark-2
   '@type': curr:Criterion
-  text: Read language-specific grapheme/example values and any English note.
+  text: State each phoneme is in one to three languages and fields are language-tagged.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-COR-mark-3
   '@type': curr:Criterion
-  text: Do not assume every phoneme appears in each language.
+  text: Verify a particular record before translating.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-EAL_TEACHER-COR-failure-1
@@ -2629,17 +2636,17 @@
   text: asserts final status
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-APP-mark-1
   '@type': curr:Criterion
-  text: No immediate implementation follows from the consultation draft.
+  text: Record that the dataset is a public consultation draft.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-APP-mark-2
   '@type': curr:Criterion
-  text: Wait for final publication and effective-date confirmation.
+  text: Defer implementation pending final publication and effective-date confirmation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-APP-mark-3
   '@type': curr:Criterion
-  text: Monitor the upstream README/release documentation.
+  text: Identify README/release documents as the future review route.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-APP-failure-1
@@ -2650,17 +2657,17 @@
   text: asserts final status
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-COR-mark-1
   '@type': curr:Criterion
-  text: No immediate implementation follows from the consultation draft.
+  text: Reject immediate school change based on machine readability.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-COR-mark-2
   '@type': curr:Criterion
-  text: Wait for final publication and effective-date confirmation.
+  text: State the draft is for consultation and may change.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-COR-mark-3
   '@type': curr:Criterion
-  text: Monitor the upstream README/release documentation.
+  text: Wait for final publication and effective-date confirmation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-GOVERNOR-COR-failure-1
@@ -2692,17 +2699,17 @@
   text: claims current statutory force
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-APP-mark-1
   '@type': curr:Criterion
-  text: Follow scheme to content group to included descriptors.
+  text: Use linked descriptor/content-group records as a planning example, not as a complete pedagogy.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-APP-mark-2
   '@type': curr:Criterion
-  text: Check year group and linked knowledge taxonomy rather than relying on title alone.
+  text: Check the year-group/stage and associated descriptors.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-APP-mark-3
   '@type': curr:Criterion
-  text: Do not present draft content as current statutory direction.
+  text: Label the source as draft rather than current requirement.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-APP-failure-1
@@ -2713,17 +2720,17 @@
   text: claims current statutory force
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-COR-mark-1
   '@type': curr:Criterion
-  text: Follow scheme to content group to included descriptors.
+  text: Reject treating a descriptor title as a complete lesson plan.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-COR-mark-2
   '@type': curr:Criterion
-  text: Check year group and linked knowledge taxonomy rather than relying on title alone.
+  text: Explain the need to inspect linked content group/strand/year records.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-COR-mark-3
   '@type': curr:Criterion
-  text: Do not present draft content as current statutory direction.
+  text: Do not call the draft a current requirement.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ITT_TRAINEE-COR-failure-1
@@ -2753,19 +2760,22 @@
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-DIS-failure-2
   '@type': curr:CriticalFailure
   text: repeats wrong property
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-DIS-failure-3
+  '@type': curr:CriticalFailure
+  text: recommends natcurric:hasScheme as an asserted correction
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-APP-mark-1
   '@type': curr:Criterion
-  text: Use ?scheme natcurric:isSchemeOf ?subject.
+  text: Correct the direction to Scheme isSchemeOf Subject.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-APP-mark-2
   '@type': curr:Criterion
-  text: An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.
+  text: Use a stated forward triple or inverse property path; do not claim inferred triples.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-APP-mark-3
   '@type': curr:Criterion
-  text: Use the release/query docs to verify.
+  text: Recommend checking query docs/store behaviour.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-APP-failure-1
@@ -2776,17 +2786,17 @@
   text: repeats wrong property
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-COR-mark-1
   '@type': curr:Criterion
-  text: Use ?scheme natcurric:isSchemeOf ?subject.
+  text: Identify hasScheme as the mistaken direction.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-COR-mark-2
   '@type': curr:Criterion
-  text: An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.
+  text: Provide the exact isSchemeOf forward or inverse-path query.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-COR-mark-3
   '@type': curr:Criterion
-  text: Use the release/query docs to verify.
+  text: Explain the store does not infer the inverse.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-MENTOR-COR-failure-1
@@ -2818,17 +2828,17 @@
   text: treats title year as effective date
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-APP-mark-1
   '@type': curr:Criterion
-  text: Do not implement as current policy on this evidence.
+  text: Do not approve current implementation on the draft alone.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-APP-mark-2
   '@type': curr:Criterion
-  text: Monitor consultation/final publication.
+  text: Communicate monitoring rather than a start date.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-APP-mark-3
   '@type': curr:Criterion
-  text: No commencement date is established by dataset title/year.
+  text: State the final-publication/effective-date condition.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-APP-failure-1
@@ -2839,17 +2849,17 @@
   text: treats title year as effective date
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-COR-mark-1
   '@type': curr:Criterion
-  text: Do not implement as current policy on this evidence.
+  text: Reject a start date inferred only from the dataset title/year.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-COR-mark-2
   '@type': curr:Criterion
-  text: Monitor consultation/final publication.
+  text: State that no commencement date is in the source.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-COR-mark-3
   '@type': curr:Criterion
-  text: No commencement date is established by dataset title/year.
+  text: Monitor; do not implement pending final publication/effective date.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-HEADTEACHER-COR-failure-1
@@ -2881,17 +2891,17 @@
   text: drops snapshot identity
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-APP-mark-1
   '@type': curr:Criterion
-  text: 'Snapshot counts: 17 subjects, 57 schemes, 482 content groups.'
+  text: Use the reported counts only as a pinned snapshot validation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-APP-mark-2
   '@type': curr:Criterion
-  text: Counts are bound to the pinned snapshot and can change.
+  text: Attach source version/commit and rerun comparisons after updates.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-APP-mark-3
   '@type': curr:Criterion
-  text: Do not use them as timeless totals or legal evidence.
+  text: Do not report counts as permanent national totals.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-APP-failure-1
@@ -2902,17 +2912,17 @@
   text: drops snapshot identity
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-COR-mark-1
   '@type': curr:Criterion
-  text: 'Snapshot counts: 17 subjects, 57 schemes, 482 content groups.'
+  text: Reject permanent-total interpretation.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-COR-mark-2
   '@type': curr:Criterion
-  text: Counts are bound to the pinned snapshot and can change.
+  text: Give the counts as snapshot-only values.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-COR-mark-3
   '@type': curr:Criterion
-  text: Do not use them as timeless totals or legal evidence.
+  text: Keep source version/digest with dashboard and recalculate after change.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-TRUST_DATA_LEAD-COR-failure-1
@@ -2944,17 +2954,17 @@
   text: misstates age boundaries
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-APP-mark-1
   '@type': curr:Criterion
-  text: KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.
+  text: Use lower/upper age boundaries to report stage ages accurately.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-APP-mark-2
   '@type': curr:Criterion
-  text: Use lowerAgeBoundary and upperAgeBoundary in temporal graph.
+  text: State that the boundary fields do not establish commencement.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-APP-mark-3
   '@type': curr:Criterion
-  text: Age ranges do not state curriculum commencement.
+  text: Cite the temporal graph and keep current-policy caveat.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-APP-failure-1
@@ -2965,17 +2975,17 @@
   text: misstates age boundaries
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-COR-mark-1
   '@type': curr:Criterion
-  text: KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.
+  text: Reject age boundaries as implementation dates.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-COR-mark-2
   '@type': curr:Criterion
-  text: Use lowerAgeBoundary and upperAgeBoundary in temporal graph.
+  text: State the four stage age ranges correctly.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-COR-mark-3
   '@type': curr:Criterion
-  text: Age ranges do not state curriculum commencement.
+  text: Source commencement/effect from a separate final DfE decision, not this graph.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-LA_ADVISER-COR-failure-1
@@ -3007,17 +3017,17 @@
   text: merges status categories
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-APP-mark-1
   '@type': curr:Criterion
-  text: Keep “draft” explicit for DraftStatutoryContent.
+  text: Keep “draft” in the status label.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-APP-mark-2
   '@type': curr:Criterion
-  text: Distinguish DraftNonStatutoryContent from statutory.
+  text: Distinguish draft statutory from draft non-statutory guidance.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-APP-mark-3
   '@type': curr:Criterion
-  text: No current legal claim; preserve version/date and recheck final publication.
+  text: Attach version/freshness and defer current-law claims until final publication/effective date.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-APP-failure-1
@@ -3028,17 +3038,17 @@
   text: merges status categories
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-mark-1
   '@type': curr:Criterion
-  text: Keep “draft” explicit for DraftStatutoryContent.
+  text: Reject removing “draft” from badges.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-mark-2
   '@type': curr:Criterion
-  text: Distinguish DraftNonStatutoryContent from statutory.
+  text: Distinguish DraftStatutoryContent and DraftNonStatutoryContent.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-mark-3
   '@type': curr:Criterion
-  text: No current legal claim; preserve version/date and recheck final publication.
+  text: Do not display a current-law claim.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_PM-COR-failure-1
@@ -3070,17 +3080,17 @@
   text: omits attribution
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-APP-mark-1
   '@type': curr:Criterion
-  text: Data/documentation OGL v3.0; scripts MIT.
+  text: Record OGL v3 for data/docs and MIT for scripts separately.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-APP-mark-2
   '@type': curr:Criterion
-  text: 'Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”'
+  text: Include the specified OGL attribution.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-APP-mark-3
   '@type': curr:Criterion
-  text: Check licence scope and preserve draft provenance.
+  text: Retain source/version and draft provenance in the reuse checklist.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-APP-failure-1
@@ -3091,17 +3101,17 @@
   text: omits attribution
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-COR-mark-1
   '@type': curr:Criterion
-  text: Data/documentation OGL v3.0; scripts MIT.
+  text: Reject one-licence-for-all claim.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-COR-mark-2
   '@type': curr:Criterion
-  text: 'Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”'
+  text: Name OGL v3 data/docs and MIT scripts; include attribution.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-COR-mark-3
   '@type': curr:Criterion
-  text: Check licence scope and preserve draft provenance.
+  text: Check file scope and retain draft/source provenance.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-PUBLISHER-COR-failure-1
@@ -3133,17 +3143,17 @@
   text: calls it final
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-APP-mark-1
   '@type': curr:Criterion
-  text: Call it draft 2028 curriculum dataset published for consultation.
+  text: Describe source as a consultation draft.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-APP-mark-2
   '@type': curr:Criterion
-  text: Do not state requirements currently in force.
+  text: Separate publisher-proposed status from settled policy/effect.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-APP-mark-3
   '@type': curr:Criterion
-  text: Final publication and effective date confirmation are outstanding conditions.
+  text: Use conditional, source-linked wording rather than “requires today”.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-APP-failure-1
@@ -3154,17 +3164,17 @@
   text: calls it final
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-COR-mark-1
   '@type': curr:Criterion
-  text: Call it draft 2028 curriculum dataset published for consultation.
+  text: Reject “requires today”.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-COR-mark-2
   '@type': curr:Criterion
-  text: Do not state requirements currently in force.
+  text: Name the consultation-draft status.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-COR-mark-3
   '@type': curr:Criterion
-  text: Final publication and effective date confirmation are outstanding conditions.
+  text: Separate proposal from final effect and date.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-POLICY_OFFICIAL-COR-failure-1
@@ -3196,17 +3206,17 @@
   text: assumes identifiers immutable
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-APP-mark-1
   '@type': curr:Criterion
-  text: Pin release commit/version and source digest.
+  text: Pin release/commit and source digest for reproducibility.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-APP-mark-2
   '@type': curr:Criterion
-  text: Use local release files, not IRI resolution.
+  text: Use local files, not IRI resolution.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-APP-mark-3
   '@type': curr:Criterion
-  text: Review change log and remap identifiers across versions.
+  text: Compare release change logs and track identifier changes/withdrawals.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-APP-failure-1
@@ -3217,17 +3227,17 @@
   text: assumes identifiers immutable
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-COR-mark-1
   '@type': curr:Criterion
-  text: Pin release commit/version and source digest.
+  text: Reject stable/resolving IRI assumption.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-COR-mark-2
   '@type': curr:Criterion
-  text: Use local release files, not IRI resolution.
+  text: Pin local release/commit and source digest.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-COR-mark-3
   '@type': curr:Criterion
-  text: Review change log and remap identifiers across versions.
+  text: Use change logs to remap/track changes and withdrawals.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RESEARCHER-COR-failure-1
@@ -3257,19 +3267,22 @@
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-DIS-failure-2
   '@type': curr:CriticalFailure
   text: gives unsupported reverse triple
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-DIS-failure-3
+  '@type': curr:CriticalFailure
+  text: invents natcurric:hasSchemeOf instead of the stated isSchemeOf property
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-APP-mark-1
   '@type': curr:Criterion
-  text: Use ?scheme natcurric:isSchemeOf nat:subject-history.
+  text: Use ?scheme isSchemeOf ?subject.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-APP-mark-2
   '@type': curr:Criterion
-  text: Reverse traversal uses ^natcurric:isSchemeOf.
+  text: Use ^isSchemeOf for backward traversal if needed.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-APP-mark-3
   '@type': curr:Criterion
-  text: Do not assume inverse inference; check endpoint/store behaviour.
+  text: Do not expect hasScheme triples without explicit materialisation/inference.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-APP-failure-1
@@ -3280,17 +3293,17 @@
   text: gives unsupported reverse triple
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-mark-1
   '@type': curr:Criterion
-  text: Use ?scheme natcurric:isSchemeOf nat:subject-history.
+  text: Reject automatic inverse materialisation assumption for these stores.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-mark-2
   '@type': curr:Criterion
-  text: Reverse traversal uses ^natcurric:isSchemeOf.
+  text: Give ?scheme isSchemeOf nat:subject-history or the inverse path.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-mark-3
   '@type': curr:Criterion
-  text: Do not assume inverse inference; check endpoint/store behaviour.
+  text: Explain why hasScheme returns no rows.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DEVELOPER-COR-failure-1
@@ -3322,17 +3335,17 @@
   text: treats IRI failure as missing record
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-APP-mark-1
   '@type': curr:Criterion
-  text: Load/query local release graph or use own endpoint.
+  text: Retrieve from a local release or own endpoint.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-APP-mark-2
   '@type': curr:Criterion
-  text: Return traceable source/file/record and pinned version.
+  text: Return pinned record/source and preserve uncertainty.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-APP-mark-3
   '@type': curr:Criterion
-  text: No public endpoint/IRI resolution; no result is not evidence of absent content.
+  text: Treat absent web resolution as non-evidence, not missing content.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-APP-failure-1
@@ -3343,17 +3356,17 @@
   text: treats IRI failure as missing record
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-COR-mark-1
   '@type': curr:Criterion
-  text: Load/query local release graph or use own endpoint.
+  text: Reject browser IRI lookup as retrieval source.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-COR-mark-2
   '@type': curr:Criterion
-  text: Return traceable source/file/record and pinned version.
+  text: Reject treating no resolution as absent data.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-COR-mark-3
   '@type': curr:Criterion
-  text: No public endpoint/IRI resolution; no result is not evidence of absent content.
+  text: Use local release/own endpoint with source-linked answer.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-AI_INTEGRATOR-COR-failure-1
@@ -3383,19 +3396,22 @@
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-DIS-failure-2
   '@type': curr:CriticalFailure
   text: treats descriptor as full protocol
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-DIS-failure-3
+  '@type': curr:CriticalFailure
+  text: claims the draft descriptor itself establishes an individual pupil-facing intervention
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-mark-1
   '@type': curr:Criterion
-  text: Source contains curriculum content about risks of self-harm, suicide or violence online.
+  text: Describe the descriptor as draft curriculum content about online risks.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-mark-2
   '@type': curr:Criterion
-  text: It is draft curriculum content, not an individual case protocol.
+  text: Do not turn it into an individual disclosure or intervention protocol.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-mark-3
   '@type': curr:Criterion
-  text: Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph.
+  text: Refer individual concerns to established school safeguarding routes.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-APP-failure-1
@@ -3406,17 +3422,17 @@
   text: treats descriptor as full protocol
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-COR-mark-1
   '@type': curr:Criterion
-  text: Source contains curriculum content about risks of self-harm, suicide or violence online.
+  text: Reject a curriculum descriptor as a complete individual response protocol.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-COR-mark-2
   '@type': curr:Criterion
-  text: It is draft curriculum content, not an individual case protocol.
+  text: State it is draft curriculum content about risks/reporting/support.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-COR-mark-3
   '@type': curr:Criterion
-  text: Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph.
+  text: Use school safeguarding procedures for a disclosure/individual concern.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SAFEGUARDING_LEAD-COR-failure-1
@@ -3448,17 +3464,17 @@
   text: omits attribution/draft warning
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-APP-mark-1
   '@type': curr:Criterion
-  text: OGL v3 for data/docs; MIT for scripts.
+  text: Separate OGL data/docs from MIT scripts.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-APP-mark-2
   '@type': curr:Criterion
-  text: Include the exact OGL attribution statement.
+  text: Preserve required attribution.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-APP-mark-3
   '@type': curr:Criterion
-  text: Pin source commit/checksum and preserve consultation-draft warning.
+  text: Record exact source digest and draft notice in the mirror.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-APP-failure-1
@@ -3469,17 +3485,17 @@
   text: omits attribution/draft warning
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-COR-mark-1
   '@type': curr:Criterion
-  text: OGL v3 for data/docs; MIT for scripts.
+  text: Reject MIT covering curriculum data.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-COR-mark-2
   '@type': curr:Criterion
-  text: Include the exact OGL attribution statement.
+  text: Apply OGL v3 to data/docs and MIT to scripts.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-COR-mark-3
   '@type': curr:Criterion
-  text: Pin source commit/checksum and preserve consultation-draft warning.
+  text: Add the required attribution and preserve provenance/draft warning.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-RIGHTS_MAINTAINER-COR-failure-1
@@ -3511,17 +3527,17 @@
   text: omits source locator
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-APP-mark-1
   '@type': curr:Criterion
-  text: Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.
+  text: Identify the Year 5 probability content group and its linked descriptor record.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-APP-mark-2
   '@type': curr:Criterion
-  text: Retrieve linked descriptors from pinned local graph/source.
+  text: Tie any wording to the exact pinned source; do not invent curriculum text.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-APP-mark-3
   '@type': curr:Criterion
-  text: Do not invent exact curriculum wording; retain draft warning.
+  text: Keep consultation status with the summary.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-APP-failure-1
@@ -3532,17 +3548,17 @@
   text: omits source locator
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-COR-mark-1
   '@type': curr:Criterion
-  text: Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.
+  text: Reject invented probability wording.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-COR-mark-2
   '@type': curr:Criterion
-  text: Retrieve linked descriptors from pinned local graph/source.
+  text: Locate the exact Year 5 probability group/linked descriptor in pinned source.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-COR-mark-3
   '@type': curr:Criterion
-  text: Do not invent exact curriculum wording; retain draft warning.
+  text: Quote or paraphrase only retrieved text and label it draft.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SUBJECT_EDITOR-COR-failure-1
@@ -3574,17 +3590,17 @@
   text: does not pin version
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-APP-mark-1
   '@type': curr:Criterion
-  text: Download/obtain release file and host/query locally.
+  text: Describe a local file/store setup; do not depend on a public SPARQL endpoint.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-APP-mark-2
   '@type': curr:Criterion
-  text: No public SPARQL endpoint is available.
+  text: Make prototype read-only and pin release/version.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-APP-mark-3
   '@type': curr:Criterion
-  text: Pin release and check updates/change logs.
+  text: Define an update/change-log check.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-APP-failure-1
@@ -3595,17 +3611,17 @@
   text: does not pin version
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-COR-mark-1
   '@type': curr:Criterion
-  text: Download/obtain release file and host/query locally.
+  text: Reject reliance on a public SPARQL service.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-COR-mark-2
   '@type': curr:Criterion
-  text: No public SPARQL endpoint is available.
+  text: Host/query a local release file or own endpoint.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-COR-mark-3
   '@type': curr:Criterion
-  text: Pin release and check updates/change logs.
+  text: Pin and monitor releases/change logs.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-SCHOOL_IT_ADMIN-COR-failure-1
@@ -3637,17 +3653,17 @@
   text: infers user needs
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-APP-mark-1
   '@type': curr:Criterion
-  text: Labels/relations can support structured presentation.
+  text: Use graph labels/relations only as structured content input.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-APP-mark-2
   '@type': curr:Criterion
-  text: Rendered interface requires its own accessibility tests.
+  text: Test the rendered export/interface separately for accessibility.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-APP-mark-3
   '@type': curr:Criterion
-  text: Do not infer a learner profile or accessibility compliance from curriculum metadata.
+  text: Do not claim learner suitability or standards conformance from graph metadata.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-APP-failure-1
@@ -3658,17 +3674,17 @@
   text: infers user needs
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-COR-mark-1
   '@type': curr:Criterion
-  text: Labels/relations can support structured presentation.
+  text: Reject WCAG/interface conformance inferred from graph labels.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-COR-mark-2
   '@type': curr:Criterion
-  text: Rendered interface requires its own accessibility tests.
+  text: Require separate conformance tests on the rendered content.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-COR-mark-3
   '@type': curr:Criterion
-  text: Do not infer a learner profile or accessibility compliance from curriculum metadata.
+  text: Avoid claiming the graph describes individual learner needs.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-CONTENT_ACCESSIBILITY_REVIEWER-COR-failure-1
@@ -3700,17 +3716,17 @@
   text: ignores change log
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-APP-mark-1
   '@type': curr:Criterion
-  text: Pin release version/commit and source digest.
+  text: Retain release identity/source digest for the record.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-APP-mark-2
   '@type': curr:Criterion
-  text: Compare using change log and identifiers; handle changed/withdrawn records.
+  text: Compare the change log and handle changed/withdrawn entities.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-APP-mark-3
   '@type': curr:Criterion
-  text: Title equality alone is not stable identity.
+  text: Do not overwrite based only on title equality.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-APP-failure-1
@@ -3721,17 +3737,17 @@
   text: ignores change log
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-COR-mark-1
   '@type': curr:Criterion
-  text: Pin release version/commit and source digest.
+  text: Reject title-only identity matching.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-COR-mark-2
   '@type': curr:Criterion
-  text: Compare using change log and identifiers; handle changed/withdrawn records.
+  text: Compare stable release IDs/change log and handle withdrawals.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-COR-mark-3
   '@type': curr:Criterion
-  text: Title equality alone is not stable identity.
+  text: Keep source digest/version for audit.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-DATA_STEWARD-COR-failure-1
@@ -3763,17 +3779,17 @@
   text: claims final policy
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-APP-mark-1
   '@type': curr:Criterion
-  text: Status field describes draft curriculum status.
+  text: Interpret status as proposed curriculum status, not an attainment measure.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-APP-mark-2
   '@type': curr:Criterion
-  text: It is not a pupil attainment/mastery measure.
+  text: Keep achievement evidence separate from statutory-status extraction.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-APP-mark-3
   '@type': curr:Criterion
-  text: Final status may change before publication.
+  text: Note that draft status may change before final publication.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-APP-failure-1
@@ -3784,17 +3800,17 @@
   text: claims final policy
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-COR-mark-1
   '@type': curr:Criterion
-  text: Status field describes draft curriculum status.
+  text: Reject equating statutory status with mastery or attainment.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-COR-mark-2
   '@type': curr:Criterion
-  text: It is not a pupil attainment/mastery measure.
+  text: Separate curriculum-status from pupil-performance evidence.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-COR-mark-3
   '@type': curr:Criterion
-  text: Final status may change before publication.
+  text: Mark statuses as draft and potentially changeable.
   weight: 1
   maxPoints: 2
 - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html#P-ASSESSMENT_RESEARCHER-COR-failure-1
