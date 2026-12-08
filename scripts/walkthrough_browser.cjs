@@ -55,6 +55,11 @@ async function check(page, site, report) {
     await expect(page.locator('#criteria li')).toHaveCount(3);
     await expect(page.locator('#sources a')).toHaveCount(c.sources.length);
     await expect(page.locator('#taskLink')).toHaveAttribute('href','evaluation.html?case=' + c.id);
+    const comparison = page.locator('#comparison');
+    if (c.id.startsWith('P-')) {
+      await expect(comparison).toBeVisible();
+      assert.equal(new URL(await comparison.getAttribute('href')).hash, '#' + c.id.toLowerCase());
+    } else await expect(comparison).toBeHidden();
     assert.equal(await page.locator('#predicate').inputValue(), c.predicate);
     const rows = page.locator('#links li');
     const size = await rows.count();

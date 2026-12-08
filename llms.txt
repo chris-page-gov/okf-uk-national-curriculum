@@ -20,3 +20,5 @@ Follow scheme → content group → descriptor placements in their published dir
 Contains public sector information licensed under the Open Government Licence v3.0.
 
 [Every question and worked answer](https://chris-page-gov.github.io/okf-uk-national-curriculum/data/walkthroughs.json) · [Question index](https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/docs/questions.md)
+
+[Paired client answers and criterion marks by case](https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/evaluation/case-comparisons.md) · [Machine-readable trial summary](https://chris-page-gov.github.io/okf-uk-national-curriculum/validation/evaluation-trials.json)

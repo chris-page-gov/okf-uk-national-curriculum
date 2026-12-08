@@ -51,6 +51,17 @@ async def check():
             assert guide["case_id"] == case["id"]
             assert guide["worked_answer"] == authored[case["id"]]
             assert guide["question"] == case["question"]
+            assert guide["story"] and guide["graph_reading"]
+            assert len(guide["task_milestones"]) == 2 and all(
+                milestone["when"] and milestone["action"]
+                for milestone in guide["task_milestones"]
+            )
+            if case["id"].startswith("P-"):
+                assert guide["paired_client_evaluation"].endswith(
+                    "#" + case["id"].lower()
+                )
+            else:
+                assert guide["paired_client_evaluation"] is None
             assert guide["source_revision"] == search["source_revision"]
             assert guide["sources"] and all(
                 search["source_revision"] in u for u in guide["sources"]

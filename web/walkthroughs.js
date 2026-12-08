@@ -86,6 +86,10 @@ function drawStory(item) {
     sources.append(li);
   }
   byId('criteria').replaceChildren(...item.criteria.map((value, index) => element('li', value + ' · up to ' + (2 * item.weights[index]) + ' points')));
+  const comparison = byId('comparison');
+  comparison.hidden = !item.id.startsWith('P-');
+  if (comparison.hidden) comparison.removeAttribute('href');
+  else comparison.href = 'https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/evaluation/case-comparisons.md#' + item.id.toLowerCase();
   byId('taskLink').href = 'evaluation.html?' + new URLSearchParams({case: item.id});
 }
 

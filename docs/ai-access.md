@@ -41,7 +41,7 @@ To replay, point `CURRICULUM_LLAMA_CLI` and `CURRICULUM_GGUF_PATH` to the local 
 
 ## Use the worked answers
 
-Call `list_curriculum_questions` to find a question and `read_curriculum_walkthrough` with its case ID to retrieve the authored answer, exact source revision, upstream documents, graph focus and line-level citations. The response labels editorial interpretation separately from publisher evidence. A client can display it verbatim. Keep the tool out of blind model evaluations.
+Call `list_curriculum_questions` to find a question and `read_curriculum_walkthrough` with its case ID to retrieve the authored answer, story, task timeline, exact source revision, upstream documents, graph focus and line-level citations. The response labels editorial interpretation separately from publisher evidence. A client can display the authored answer verbatim. Each role question also returns the reader link for its marked AI trials. Keep the tool out of blind model evaluations.
 
 ```sh
 uv run --locked python scripts/curriculum.py questions --persona governor
@@ -49,3 +49,11 @@ uv run --locked python scripts/curriculum.py walkthrough P-PUPIL_KS1-COR
 ```
 
 The second local client replayed the original computing question using seven stdio MCP calls. The revised evidence packet labels the content group, selected statement and publisher example separately. Qwen3-4B identified the statement as draft statutory, the example as draft non-statutory and the absence of a teaching week in the supplied evidence. It cited A, B and C. Both the client and prompt changed, so this observation cannot isolate their individual effects. [Prompt, source records and unedited answer](../validation/mcp-answer-retest.json)
+
+## Return a checked answer for a known question
+
+The example local client gives Qwen3 the question and the catalogue entries for the constituent. The model chooses an identifier. The client checks the selected entry against the constituent and full question. If the model supplies an incorrect identifier, the client can recover the one entry with exactly that question and constituent. It opens the verified identifier over stdio MCP and displays the source-linked editorial answer verbatim. It withholds a response when it cannot establish the match. This route serves the published question set. An open-ended question still requires its own evidence search.
+
+Across all 90 known questions, Qwen3 chose 89 identifiers correctly. The client recovered one misspelt identifier for the data steward’s correction question by matching the full question and constituent. All 90 displayed answers matched the authored text and pinned citations.
+
+Run `uv run --locked python scripts/grounded_client.py` to verify the saved observations offline. To repeat the model selection, serve the same Qwen3 GGUF with llama.cpp on loopback, using CPU inference and reasoning off. Pass `--model-file /path/to/Qwen3-4B-Q4_K_M.gguf --port 18149 --output /path/to/new-observation.json`. The client checks the running server’s model file and its SHA-256. [Observed selections, returned text and citations](../validation/grounded-client.json)

@@ -6,7 +6,8 @@
 
 - Added 90 source-linked question walkthroughs with case-specific worked answers, task timelines and a filterable graph of all 38,918 directed relationships. [Walkthroughs](docs/walkthroughs.md)
 - Linked atlas filters to graph bookmarks, added role-specific timeline milestones, and verified that all 90 editorial answers reach the MCP client with source citations.
-- Added a single-maintainer check command, locked Chrome journey tests and live publication verification. [Maintenance guide](docs/maintainer.md)
+- Marked the remaining 63 first-client answers and repeated all 84 role questions with a second local client. Every role walkthrough links to both observed answers and their marks. [Walkthrough and comparison guide](docs/walkthroughs.md)
+- Added offline contract checks, a single-maintainer branch rule, locked Chrome journey and accessibility tests, and live verification of the producer and its central Explorer registration. [Maintenance guide](docs/maintainer.md)
 
 ## Edition 0.1.0 — 8 December 2026
 

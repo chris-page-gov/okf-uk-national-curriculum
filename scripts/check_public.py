@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+from pathlib import Path
 from urllib.request import Request, urlopen
 
 from corpus import COMMIT
@@ -62,6 +63,19 @@ def check(revision):
         "examples/personas.yamlld",
         "docs/media/curriculum-atlas.en-GB.vtt",
         "validation/graph.json",
+        "evaluation/case-comparisons.md",
+        "evaluation/results-summary.md",
+        "evaluation/baseline-adjudication.jsonl",
+        "evaluation/remediation-runs.jsonl",
+        "evaluation/remediation-assessments.jsonl",
+        "evaluation/follow-up-runs.jsonl",
+        "evaluation/follow-up-assessments.jsonl",
+        "evaluation/remediation_harness.py",
+        "validation/evaluation-trials.json",
+        "validation/mcp-answer-retest.json",
+        "validation/grounded-client.json",
+        "validation/release-manifest.json",
+        "source/editorial/timelines.json",
     ]
     files = {}
     for name in selected:
@@ -94,4 +108,11 @@ def check(revision):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("revision")
-    print(json.dumps(check(parser.parse_args().revision), indent=2))
+    parser.add_argument(
+        "--output", type=Path, help="Save a copy of the public verification receipt"
+    )
+    args = parser.parse_args()
+    report = json.dumps(check(args.revision), indent=2) + "\n"
+    if args.output:
+        args.output.write_text(report)
+    print(report, end="")

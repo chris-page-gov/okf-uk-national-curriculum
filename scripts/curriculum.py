@@ -67,6 +67,15 @@ class Reader:
             "case_id": case_id,
             "question": case["question"],
             "worked_answer": case["answer"],
+            "story": case["story"],
+            "task_milestones": case["milestones"],
+            "graph_reading": case["read"],
+            "paired_client_evaluation": (
+                "https://github.com/chris-page-gov/okf-uk-national-curriculum/"
+                "blob/main/evaluation/case-comparisons.md#" + case_id.lower()
+                if case_id.startswith("P-")
+                else None
+            ),
             "authority": "Independent editorial worked answer",
             "edition": "Draft national curriculum for England, proposed for first teaching in 2028",
             "source_revision": revision,

@@ -19,14 +19,27 @@ async function run() {
     page.on('pageerror', e => errors.push(String(e)));
     const descriptor = producer + 'okf-explorer.json';
     const digest = createHash('sha256').update(await read(context,descriptor)).digest('hex');
-    const registry = JSON.parse(await read(context,explorer + 'okf-registry.json'));
+    const api = 'https://api.github.com/repos/chris-page-gov/okf-explorer';
+    const revision = process.env.EXPLORER_REVISION || JSON.parse(await read(context,api + '/commits/main')).sha;
+    assert.match(revision,/^[0-9a-f]{40}$/);
+    const deployments = JSON.parse(await read(context,api + '/deployments?environment=github-pages&per_page=20'));
+    const deployment = deployments.find(d => d.sha === revision);
+    assert(deployment,'No Explorer Pages deployment for ' + revision);
+    assert.equal(JSON.parse(await read(context,deployment.statuses_url))[0].state,'success');
+    const raw = 'https://raw.githubusercontent.com/chris-page-gov/okf-explorer/' + revision + '/';
+    async function published(name) {
+      const [live, committed] = await Promise.all([read(context,explorer + name),read(context,raw + name)]);
+      assert(live.equals(committed),'Explorer Pages differs from the deployed revision: ' + name);
+      return JSON.parse(live);
+    }
+    const registry = await published('okf-registry.json');
     const admitted = registry.bundles.filter(b => b.url === descriptor);
     assert.equal(admitted.length,1);
     assert.equal(admitted[0].semantic_url, producer + 'okf-bundle.yamlld');
-    const semantic = JSON.parse(await read(context,explorer + 'okf-registry.jsonld'));
+    const semantic = await published('okf-registry.jsonld');
     assert.equal(semantic['@graph'].flatMap(node => node.bundles || []).filter(bundle =>
       bundle['@id'] === admitted[0].id && bundle.descriptor.includes(descriptor)).length, 1);
-    const directory = JSON.parse(await read(context,explorer+'okf-public-access.json'));
+    const directory = await published('okf-public-access.json');
     const entry = directory.bundles.find(b => b.descriptor === descriptor);
     assert.equal(entry.descriptor_sha256,digest);
     assert.equal(entry.raw_descriptor_sha256,createHash('sha256').update(await read(context,entry.equivalent_raw_descriptor)).digest('hex'));
@@ -43,7 +56,7 @@ async function run() {
     await expect(page.locator('#guide')).toBeVisible();
     await expect(page.locator('#links')).toContainText('classify future outcomes');
     assert.deepEqual(errors,[]);
-    const receipt = {status:'passed',descriptor,sha256:digest,reader_registry:true,
+    const receipt = {status:'passed',explorer_revision:revision,explorer_pages_deployment:deployment.id,descriptor,sha256:digest,reader_registry:true,
       semantic_registry:true,public_directory:true,learning_catalogue_launch:true,
       records:7932,relationships:38918,walkthrough:page.url(),browser:browser.version(),page_errors:errors};
     const output=JSON.stringify(receipt,null,2)+'\n';

@@ -14,7 +14,7 @@
       "relationship_schemas_checked": 1,
       "repository": "okf-uk-national-curriculum",
       "semantic_assertions_sampled": 331,
-      "semantic_documents_checked": 11,
+      "semantic_documents_checked": 12,
       "semantic_state": "generated-yaml-ld-sharded-graph",
       "status": "conformant",
       "validation_error_count": 0,
