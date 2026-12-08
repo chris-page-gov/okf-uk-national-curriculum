@@ -6,10 +6,11 @@
   "evaluation.html": "202ee8ac43f5d84ec7c65a1466778462b829dff0138da220efd3f584bbbaff94",
   "index.html": "a021ae9e90ae0b275eb749126bfdbd10c621477358ca13552b542b9b3001ecc1",
   "walkthrough.html": "85f352112c373c4318366c63e3299f659d912a7a82fcf2643ce7cf882b909fe0",
-  "walkthroughs.html": "374a3d0b64b319f858d437393992546e01e096b7ba8123dbb8b2022e3d8a9416",
+  "walkthroughs.html": "18a7ac5829cf4b369e507b5bd73ceb971444400f34980693b32306f86979ae66",
   "web/atlas.css": "68159bf81ab2c34b452f365dfa24bf4fd2f322f57d859df61288919e1b5f4355",
-  "web/atlas.js": "d9cf24eb71d50d4a7aadb9bbc1b02a4818a8e48afad3038d14d411cec9a43b70",
+  "web/atlas.js": "ea8ca978aca26370cf69c0c46f8749c36899ccf656751b28f8249275a4f68a1a",
   "web/evaluate.js": "9ca16ba53422e1e6afe4a92080e209ac0fd57a6c209e4d5f0623b2b4e16aa30e",
-  "web/walkthroughs.css": "2261dc8062a632d9ad7743de497bed9a0c2bb66df4f5a7ef48b88b4ddcbb2015",
-  "web/walkthroughs.js": "a1ceb2ec6904982b7dd760b8507dbbbac75f5e141d99664d7d34999b9971d7bd"
+  "web/record-filters.js": "2ff59efc16438847169a52d4b484348e4a3110b834dd57d16874b748ef28caa1",
+  "web/walkthroughs.css": "4bb2bc2cb8faf0e289d9dca66c2aba0330664deb750c1c6f7860c5624c2a1b14",
+  "web/walkthroughs.js": "fc86fc3e90baf188b05682641633664917962c6609979d639670771876a2fe7a"
 }

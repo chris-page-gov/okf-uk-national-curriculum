@@ -1,5 +1,5 @@
+import {facetNames as facets, facet as options, family, human, recordFilter} from './record-filters.js';
 const find = id => document.getElementById(id);
-const facets = {subject: 'Subject', stage: 'Key stage', year: 'Year group', type: 'Record type', status: 'Source status', tier: 'Pupil tier'};
 const pageSize = 24;
 let index, byId, predicates, manifest, token = 0;
 const cache = new Map();
@@ -12,8 +12,6 @@ function el(tag, text, cls) {
 function link(text, href) {
   const a = el('a', text); a.href = href; return a;
 }
-function human(text) { return text.replace(/([a-z])([A-Z])/g, '$1 $2'); }
-function options(row, facet) { return facet === 'type' ? row[6] : row[3][facet] || ['Unspecified']; }
 function address(params) { return location.pathname + (params.size ? '?' + params.toString() : ''); }
 function recordLink(id) {
   const p = new URLSearchParams(location.search);
@@ -59,7 +57,6 @@ function submitFilters(replace) {
 function button(text, action) {
   const b = el('button',text);b.type='button';b.addEventListener('click',action);return b;
 }
-function family(row) { return [human(row[2]), ...(row[3].subject||[]), ...(row[3].stage||[])].join(' · '); }
 function section(parent, title) { parent.append(el('h3',title)); }
 async function boundFile(path) {
   if(!cache.has(path))cache.set(path,getJson(path,manifest.sha256[path]));
@@ -138,7 +135,7 @@ async function detail(row, ticket) {
 }
 async function render() {
   const ticket=++token,p=new URLSearchParams(location.search),q=p.get('q')||'';
-  const graphParams = new URLSearchParams({scope:'all',predicate:''});
+  const graphParams = new URLSearchParams({view:'atlas',scope:'all',predicate:''});
   for (const key of ['q', ...Object.keys(facets)]) for (const value of p.getAll(key)) graphParams.append(key, value);
   find('filteredGraph').href = 'walkthroughs.html?' + graphParams;
   find('filteredGraph').hidden = p.has('id');
@@ -153,12 +150,7 @@ async function render() {
     if (!row) { find('message').textContent='No record has this identifier in the pinned edition.';return; }
     return detail(row,ticket);
   }
-  const terms=q.toLocaleLowerCase('en-GB').trim().split(/\s+/).filter(Boolean);
-  const active=Object.keys(facets).filter(k=>p.has(k));
-  const matches=index.filter(row=>{
-    const text=[row[0],row[1],row[5],family(row)].join(' ').toLocaleLowerCase('en-GB');
-    return terms.every(t=>text.includes(t)) && active.every(k=>p.getAll(k).some(v=>options(row,k).includes(v)));
-  });
+  const matches=index.filter(recordFilter(p));
   const pages=Math.ceil(matches.length/pageSize);
   const page=Math.max(1,Math.min(Number.parseInt(p.get('page')||'1',10)||1,pages));
   find('message').textContent=matches.length ? matches.length.toLocaleString('en-GB')+' records · page '+page+' of '+pages : 'No matching records. Try clearing a filter or using fewer words.';

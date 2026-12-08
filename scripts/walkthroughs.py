@@ -46,6 +46,7 @@ def build(root):
         + load("evaluation/cases.json")["cases"]
     )
     steps = load("source/editorial/worked-answers.json")
+    milestones = load("source/editorial/timelines.json")
     assert set(steps) == {c["id"] for c in cases}
     catalogue = []
     for case in cases:
@@ -65,6 +66,7 @@ def build(root):
                 "story": case.get("story", view["read"]),
                 "question": question or story,
                 "answer": steps[cid],
+                "milestones": milestones[prefix.removeprefix("P-")],
                 "title": view["title"],
                 "anchor": view["anchor"],
                 "predicate": view["predicate"],

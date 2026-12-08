@@ -31,3 +31,4 @@ browser:
 verify-live:
 	$(RUN) python scripts/check_public.py "$(REVISION)"
 	$(MAKE) browser
+	node scripts/check_registration.cjs

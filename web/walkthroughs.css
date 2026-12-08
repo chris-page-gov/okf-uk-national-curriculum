@@ -13,3 +13,5 @@
 #guide{overflow-wrap:anywhere}#timeline,#graph,.worked,.story>div{min-width:0}#steps a,#sources a{word-break:normal;overflow-wrap:anywhere}
 
 .node .pivot{display:block;font-size:.76rem;margin-top:.4rem}.evidence-tree,.evidence-tree ul{list-style:none;padding-left:1em}.evidence-tree ul{border-left:2px solid var(--line);margin:.4em 0}.evidence-tree li{padding:.28em 0}.evidence-tree{padding-left:0;font-size:.9rem}.evidence-tree>li{font-weight:650}.evidence-tree ul li{font-weight:400}#focusLine{overflow-wrap:anywhere}
+
+.return-cases{display:none}.atlas-view .return-cases{display:inline}.atlas-view #chooser,.atlas-view .story,.atlas-view #timeline,.atlas-view #worked{display:none}.atlas-view .guide-layout{grid-template-columns:minmax(0,1fr);max-width:65rem;margin:1.5rem 0}.atlas-view #graphIntro:empty{display:none}

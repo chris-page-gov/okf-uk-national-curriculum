@@ -46,6 +46,7 @@ def check(revision):
         "data/walkthroughs.json",
         "data/walkthrough-edges.json.gz",
         "web/walkthroughs.js",
+        "web/record-filters.js",
         "web/walkthroughs.css",
         "okf-bundle.yamlld",
         "docs/questions.md",

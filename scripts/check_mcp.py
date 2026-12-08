@@ -42,6 +42,24 @@ async def check():
         assert value["source"][0]["x-sha256"] and "#L" in value["source"][0]["resource"]
         questions = await call("list_curriculum_questions")
         assert len({case["id"] for case in questions["cases"]}) == 90
+        authored = json.loads(
+            (server.parents[1] / "source/editorial/worked-answers.json").read_bytes()
+        )
+        checked = set()
+        for case in questions["cases"]:
+            guide = await call("read_curriculum_walkthrough", case_id=case["id"])
+            assert guide["case_id"] == case["id"]
+            assert guide["worked_answer"] == authored[case["id"]]
+            assert guide["question"] == case["question"]
+            assert guide["source_revision"] == search["source_revision"]
+            assert guide["sources"] and all(
+                search["source_revision"] in u for u in guide["sources"]
+            )
+            assert guide["graph_citations"] and all(
+                "#L" in s["resource"] for s in guide["graph_citations"]
+            )
+            checked.add(case["id"])
+        assert checked == set(authored)
         worked = await call("read_curriculum_walkthrough", case_id="P-PUPIL_KS1-COR")
         assert worked["source_revision"] == search["source_revision"]
         assert (
@@ -56,6 +74,7 @@ async def check():
         ).isError
         return {
             "walkthroughs": len(questions["cases"]),
+            "exact_editorial_answers_with_pinned_sources": len(checked),
             "worked_answer_checked": worked["case_id"],
             "status": "passed",
             "transport": "stdio",

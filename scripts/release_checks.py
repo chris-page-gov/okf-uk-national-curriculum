@@ -125,6 +125,7 @@ def digest_planes(record=False):
             "examples/personas.jsonld",
             "evaluation/cases.json",
             "source/editorial/walkthroughs.json",
+            "source/editorial/timelines.json",
             "source/editorial/worked-answers.json",
             "data/walkthroughs.json",
             "data/walkthrough-edges.json.gz",

@@ -5,6 +5,7 @@
 ## Edition 0.2.0 — 8 December 2026
 
 - Added 90 source-linked question walkthroughs with case-specific worked answers, task timelines and a filterable graph of all 38,918 directed relationships. [Walkthroughs](docs/walkthroughs.md)
+- Linked atlas filters to graph bookmarks, added role-specific timeline milestones, and verified that all 90 editorial answers reach the MCP client with source citations.
 - Added a single-maintainer check command, locked Chrome journey tests and live publication verification. [Maintenance guide](docs/maintainer.md)
 
 ## Edition 0.1.0 — 8 December 2026

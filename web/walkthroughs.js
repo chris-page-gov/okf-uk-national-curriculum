@@ -1,5 +1,5 @@
+import {facetNames, facet, human, recordFilter} from './record-filters.js';
 const byId = id => document.getElementById(id);
-const facetNames = {subject: 'Subject', stage: 'Key stage', year: 'Year group', type: 'Record type', status: 'Source status', tier: 'Pupil tier'};
 const facetKeys = Object.keys(facetNames);
 const pageSize = 5;
 let catalogue, records, graph, predicates, indices;
@@ -10,8 +10,6 @@ const element = (tag, text) => {
 };
 const link = (label, href) => Object.assign(element('a', label), {href});
 const option = (value, text) => new Option(text, value);
-const human = text => text.replace(/([a-z])([A-Z])/g, '$1 $2');
-const facet = (row, key) => key === 'type' ? row[6] : row[3][key] || ['Unspecified'];
 const sourceBase = () => 'https://github.com/chris-page-gov/national-curriculum-dataset/blob/' + catalogue.source_revision + '/';
 const recordURL = slug => './?' + new URLSearchParams({id: slug});
 const english = new Intl.Collator('en-GB', {numeric: true});
@@ -57,10 +55,10 @@ function drawStory(item) {
   byId('heading').textContent = item.question;
   byId('story').textContent = item.story;
   byId('steps').replaceChildren();
-  addStep('Find the record', item.title, 'Open the worked record', recordURL(item.anchor));
+  addStep(item.milestones[0].when, item.milestones[0].action, 'Open the worked record', recordURL(item.anchor));
   addStep('Follow the relationship', item.read, 'Inspect the directed links', '#graph');
   addStep('Check the edition', item.sources[0].split('#')[0], 'Inspect the publisher’s evidence', sourceBase() + item.sources[0]);
-  addStep('Use the evidence', item.question, 'Read the worked answer', '#worked');
+  addStep(item.milestones[1].when, item.milestones[1].action, 'Read the worked answer', '#worked');
   byId('graphIntro').textContent = item.read;
   byId('answer').textContent = item.answer;
   // These links describe our teaching activity. Curriculum assertions are rendered separately.
@@ -99,7 +97,7 @@ function endpoint(index) {
   focus.set('focus', id); focus.set('scope', 'focus'); focus.set('predicate', ''); focus.delete('page');
   const pivot = link('Explore its neighbours', 'walkthroughs.html?' + focus + '#graph');
   pivot.className = 'pivot';
-  pivot.setAttribute('aria-label', 'Explore neighbours of ' + label);
+  pivot.setAttribute('aria-label', 'Explore its neighbours · ' + label);
   node.append(element('small', human(kind)), link(label, recordURL(id)), pivot);
   return node;
 }
@@ -109,7 +107,6 @@ function drawTriple([source, property, target]) {
   const row = element('li'), flow = element('div'), rel = element('span', predicates[predicate].label);
   flow.className = 'graph-endpoints';
   rel.className = 'relation';
-  rel.setAttribute('aria-label', 'Directed relationship: ' + predicates[predicate].label);
   flow.append(endpoint(source), rel, endpoint(target));
   const params = new URLSearchParams({id: records[source][0], direction: 'out', predicate, other: records[target][0]});
   const proof = link('Inspect this assertion and its source', './?' + params + '#assertion');
@@ -143,10 +140,7 @@ function drawGraph(item, params) {
   const words = (params.get('q') || '').trim().toLocaleLowerCase('en-GB').split(/\s+/).filter(Boolean);
   byId('q').value = params.get('q') || '';
   if (filters.size || words.length) byId('more').open = true;
-  const match = filters.size || words.length ? records.map(row => {
-    const text = [row[0],row[1],row[5]].join(' ').toLocaleLowerCase('en-GB');
-    return words.every(word => text.includes(word)) && [...filters].every(([key, values]) => facet(row, key).some(value => values.has(value)));
-  }) : null;
+  const match = filters.size || words.length ? records.map(recordFilter(params)) : null;
   const selected = edges.filter(([s,p,t]) => {
     if (predicate && graph.predicates[p] !== predicate) return false;
     if (!match) return true;
@@ -172,6 +166,10 @@ function drawGraph(item, params) {
 
 function render() {
   const params = new URLSearchParams(location.search);
+  const atlasView = params.get('view') === 'atlas';
+  document.body.classList.toggle('atlas-view', atlasView);
+  byId('page-title').textContent = atlasView ? 'Explore the filtered curriculum' : 'Question walkthroughs';
+  byId('page-intro').textContent = atlasView ? 'Follow the source and target of each matching assertion. Share or bookmark this address to reopen the same view.' : 'Choose a task, follow its evidence and explore the relationships behind the answer.';
   const item = params.has('case') ? catalogue.cases.find(c => c.id === params.get('case')) : catalogue.cases[0];
   if (!item) {
     byId('guide').hidden = true;
@@ -185,6 +183,8 @@ function render() {
   fillChoice('case', catalogue.cases.filter(c => c.persona === item.persona).map(c => option(c.id, human(c.kind) + ' · ' + c.question)), item.id);
   drawStory(item);
   drawGraph(item, params);
+  if (atlasView) {byId('graphIntro').textContent = ''; byId('resetGraph').textContent = 'Clear filters';}
+  else byId('resetGraph').textContent = 'Restore worked view';
 }
 
 async function start() {
@@ -227,7 +227,8 @@ async function start() {
   byId('resetGraph').addEventListener('click', () => {
     byId('more').open = false;
     for (const key of facetKeys) byId(key).open = false;
-    selectCase(byId('case').value);
+    if (new URLSearchParams(location.search).get('view') === 'atlas') navigate(new URLSearchParams({view:'atlas',scope:'all',predicate:''}));
+    else selectCase(byId('case').value);
   });
   byId('links').addEventListener('click', event => {
     const pivot = event.target.closest('a.pivot');
