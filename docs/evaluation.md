@@ -2,7 +2,7 @@
 
 This is an owner-run, exploratory evaluation of question answering over the draft
 national curriculum in England (2028). It is not evidence of teacher, pupil,
-school or stakeholder participation. The six personas are task-design viewpoints
+school or stakeholder participation. The 28 personas are task-design viewpoints
 only. No curriculum advice should be inferred from these trials.
 
 ## Pinned evidence
@@ -62,8 +62,9 @@ of the transcript unless it is necessary and agreed. The published observations 
 
 The browser offers the same questions and criterion weights. A respondent can select a role or request a random blind task. The reviewer can export a local JSON observation after marking. [Browser evaluation](https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html) · [Linked persona and question graph](../examples/personas.yamlld)
 
-The harness uses only the Python standard library. Set the source path to the
-pinned upstream checkout:
+The harness uses only the Python standard library. The cited Markdown and
+licence files are bundled under `evaluation/references/upstream/` for portable
+verification; the curriculum Turtle files are under `source/upstream/`.
 
 ```bash
 python3 evaluation/harness.py verify-source --source-root source/upstream
@@ -89,6 +90,19 @@ and enter its answer for each displayed task. This is recorded distinctly from
 human submissions and command-line clients. Do not present that procedure as
 an independent model session.
 
+For a locally installed CPU-only llama.cpp binary and a local GGUF file, the
+included adapter accepts the paths through environment variables and removes
+the CLI banner from the stored response:
+
+```bash
+CURRICULUM_LLAMA_CLI=/path/to/llama-cli \
+CURRICULUM_GGUF_PATH=/path/to/model.gguf \
+python3 evaluation/harness.py run --source-root source/upstream --client command \
+  --command 'python3 evaluation/llama_cli_client.py' \
+  --evidence-dir evaluation/trial-evidence --label 'local CPU client' \
+  --model 'model name and SHA-256' --blind --shuffle --task-type discovery
+```
+
 ## Grading and reporting
 
 Two independent graders should score each criterion from 0 (absent or wrong), 1
@@ -112,16 +126,7 @@ case labels.
 
 ## Current trial status
 
-Six exploratory responses have been recorded from the existing Codex session
-(GPT-6.2 Sol, Medium reasoning) and scored against the six baseline task rubrics
-by the same session. All 18 criteria received 2/2 and no failure check was
-marked; this 100% self-score is not an independent quality result and must not
-be used as a performance claim.
-
-Apple Foundation Models was checked on macOS 27.2.1. `SystemLanguageModel.default.availability`
-reported `available`, but `LanguageModelSession.respond(to:)` failed with
-`ModelManagerServices.ModelManagerError error 1008`; no model answer was
-returned. The failed invocation and availability receipt are retained as
-command-client run records, with an empty answer and non-zero exit status. This
-client is therefore not a completed model trial. There are no human submissions,
-no independent human grades and no measured classroom outcomes. A separate CPU-only llama.cpp client subsequently returned answers to evidence-backed questions.
+See the [trial results](../evaluation/results-summary.md) for completed counts,
+model and source digests, sampled grading, material errors and remaining limits.
+The full run and grade receipts are in `evaluation/runs.jsonl` and
+`evaluation/grades.jsonl`.

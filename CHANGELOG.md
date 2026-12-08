@@ -19,3 +19,4 @@ Future source editions and verified changes will be recorded here.
 - Added named audience and question IRIs, linked individual criteria and critical failures, selectable browser tasks, a local observation export, an annotated research graph and an executable SPARQL version of the worked question.
 - Added a captioned 21-second recording showing the search, source, example, classroom activity and browser evaluation.
 - Added per-relationship evidence in the atlas and task-specific marking criteria for discovery, application and correction. Each task links to its sources and marking rules in the persona graph.
+- Recorded a live MCP-to-model answer that reversed the status of a statement and its example, alongside the exact source evidence and its author-side marking.

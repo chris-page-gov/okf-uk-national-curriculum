@@ -1,0 +1,37 @@
+Source: docs/user-guide/data-model.md lines 264-295; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 e26e43676573333f6df5d8f974509522b88abc7908de9fd6069ff22c858939e6.
+264: Languages content includes phonics: the speech sounds (phonemes) pupils are taught in French,
+265: Spanish and German, in the six sub-strands of the strand "Phonology and phonics". A phoneme is a
+266: content descriptor typed `natcurric:Phoneme` as well. Its label is the sound as the source
+267: writes it, in phonetic notation, sometimes with a second line such as "(explicit focus)".
+268: 
+269: Each language that has the sound gives two things, paired by their language tag:
+270: 
+271: - its **graphemes**, the letters that spell the sound in that language, in
+272:   `natcurric:graphemes`, one value per language;
+273: - its **example words**, one `natcurric:Example` per language (see
+274:   [Supporting guidance and examples](#supporting-guidance-and-examples)).
+275: 
+276: This extract shows only some of the phoneme's statements, and one of its examples:
+277: 
+278: ```turtle
+279: nat:contentdescriptor-b-0c5b22c0
+280:   a natcurric:ContentDescriptor , natcurric:Phoneme , skos:Concept ;
+281:   natcurric:graphemes "b"@fr , "b, bb"@de , "b, v"@es ;
+282:   natcurric:hasExample nat:example-27a20302 , nat:example-0fc42630 , nat:example-fe9da967 ;
+283:   skos:prefLabel "/b/"@en .
+284: 
+285: nat:example-0fc42630
+286:   a natcurric:Example ;
+287:   dcterms:description "bueno, abuelo"@es ;
+288:   natcurric:examplePosition "2"^^xsd:positiveInteger .
+289: ```
+290: 
+291: There are 77 phonemes. A phoneme has one to three languages: /b/ has all three, the German
+292: diphthongs German only. The texts are as the source writes them, not split into words, and
+293: sometimes carry a note in English, such as "Hobby (loanword)". This query lists each phoneme's
+294: Spanish spellings and example words:
+295: 
+
+Source: README.md lines 25-26; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 9bbdfe7121b10f084753593249387ed570409d2107a4a026554cef34804887c1.
+25: **The national curriculum data in this repository is a draft, published for public consultation**. The curriculum is still being finalised, and the dataset's structure, its
+26: identifiers and its data may change before the curriculum's final publication. Schools should keep teaching the [current statutory national curriculum on GOV.UK](https://www.gov.uk/government/collections/national-curriculum) until DfE publishes the final version and confirms when it takes effect. Don't align your live products to this draft.

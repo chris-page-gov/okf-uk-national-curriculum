@@ -161,6 +161,8 @@ def cmd_grade(args):
             raw = input(f"{i}. {criterion} [0/1/2]: ").strip()
             if raw in {"0", "1", "2"}:
                 scores.append(int(raw)); break
+    for i, check in enumerate(case["failure_checks"], 1):
+        print(f"Failure check {i}: {check}")
     flags = input("Failure checks observed (comma-separated numbers, or none): ").strip()
     flagged = [] if flags.lower() in {"", "none"} else [int(x.strip()) for x in flags.split(",")]
     notes = input("Grader note (optional): ").strip()

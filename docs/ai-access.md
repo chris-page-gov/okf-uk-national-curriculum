@@ -30,3 +30,11 @@ A browser-only client can fetch `data/search.json`, then the shard identified by
 The audience graph gives each persona, question, weighted criterion and critical failure its own IRI. Follow a question’s source links for the locked evidence or open its task URL to take it in the browser. The graph includes evaluator information. Use the harness’s prompt-only mode when an answerer should be blind to the marking criteria. [Persona YAML-LD](../examples/personas.yamlld) · [JSON-LD companion](../examples/personas.jsonld)
 
 You can reproduce the worked question directly against the original RDF with `uv run --locked python scripts/query_example.py`. The output retains descriptors even when their optional example is absent. [SPARQL source](../examples/ks1-computing.rq) · [Output](../validation/worked-query.json)
+
+## An observed answer from the live MCP server
+
+A local Qwen2.5 1.5B Instruct client received a compact evidence packet built with seven successful MCP calls. The packet labelled the descriptor **Draft statutory content** and its example **Draft non-statutory content**. The model accurately described the misleading-output proposal and the absence of a specified teaching week. It assigned the example’s status to the statement and omitted the requested A, B and C citations.
+
+An author-side review awarded 4 of 10 marks. It gave two marks for describing the proposed content and two for handling the teaching week. The statement status, example distinction and source citations each received zero. The status reversal is a critical failure. This single worked trial illustrates why a source-grounded answer still needs its own check. The separate role trials have their own cases and denominators. [Exact tool calls, source evidence and unedited response](../validation/mcp-answer.json) · [Role trial results](../evaluation/results-summary.md)
+
+To replay, point `CURRICULUM_LLAMA_CLI` and `CURRICULUM_GGUF_PATH` to the local CPU build and model documented in the trial results. Run `uv run --locked python scripts/mcp_answer_trial.py`. The script starts the read-only MCP server and passes the resulting source packet to the local client.

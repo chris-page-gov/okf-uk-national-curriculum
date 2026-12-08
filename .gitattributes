@@ -1,0 +1,2 @@
+# Preserve the exact line-numbered source packets seen by evaluation clients.
+evaluation/trial-evidence/*.txt -whitespace
