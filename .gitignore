@@ -3,6 +3,9 @@
 ~$*
 *.swp
 
+# Private chat attachments
+.codex-attachments/
+
 # Local environments and caches
 .venv/
 __pycache__/

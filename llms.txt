@@ -22,3 +22,5 @@ Contains public sector information licensed under the Open Government Licence v3
 [Every question and worked answer](https://chris-page-gov.github.io/okf-uk-national-curriculum/data/walkthroughs.json) · [Question index](https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/docs/questions.md)
 
 [Paired client answers and criterion marks by case](https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/evaluation/case-comparisons.md) · [Machine-readable trial summary](https://chris-page-gov.github.io/okf-uk-national-curriculum/validation/evaluation-trials.json)
+
+AI curriculum comparison: use the read-only curriculum_ai_comparison tool with overview, then select a view and page through next_offset. The source edition, interpretation and scoped omissions accompany the answer. [Worked enquiry](https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/docs/ai-comparison/walkthrough.md) · [Source-linked data](https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.json)

@@ -12,4 +12,6 @@ Assess what pupils can explain, verify, revise and apply independently. A convin
 
 Please publish a source-linked bibliography and an alignment table for the final AI provisions. Identify which outcomes are statutory, which are examples and which rely on implementation choices. This would support teacher development, scrutiny and later revision as evidence improves.
 
+Footnote 77 of the 2025 review cites a study that its publisher has since retracted. Which independent evidence now supports the relevant conclusions? Could DfE identify any affected conclusions and clarify the edition of the Giannini work cited as 2024? A published record would let teachers see how the evidence was updated. [Review and retraction evidence](evidence-review.md#development-provenance)
+
 The consultation opened on 30 November 2026 and closes on 7 February 2027. DfE states that it intends to publish the new curriculum in summer 2027 and begin first teaching from September 2028. [DfE consultation portal](https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/) · [Proposed timetable](https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child) · [Independent evaluation](curriculum-evaluation.md)

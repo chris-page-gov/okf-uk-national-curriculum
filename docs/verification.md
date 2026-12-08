@@ -25,6 +25,7 @@ uv run --locked python scripts/editorial.py
 uv run --locked python scripts/evaluation_graph.py
 uv run --locked python scripts/walkthroughs.py
 uv run --locked python scripts/case_comparisons.py
+uv run --locked python scripts/ai_comparison.py
 uv run --locked python scripts/check.py
 uv run --locked python scripts/check_mcp.py
 uv run --locked python scripts/check_evaluation.py
@@ -32,7 +33,7 @@ uv run --locked python scripts/release_checks.py
 uv run --locked python scripts/release_checks.py --compare /path/to/independent/rebuild
 ```
 
-For an independent rebuild, repeat the two build commands with `--out /path/to/independent/rebuild`. Use the same `--out` option for the editorial, evaluation graph, walkthrough and case comparison builders. The comparison reads every generated file in the second directory and checks the two edition manifests. A changed source edition requires a new inventory and reviewed change to the corpus contract.
+For an independent rebuild, repeat the two build commands with `--out /path/to/independent/rebuild`. Use the same `--out` option for the editorial, evaluation graph, walkthrough, case comparison and AI evidence builders. The comparison reads every generated file in the second directory and checks the two edition manifests. A changed source edition requires a new inventory and reviewed change to the corpus contract.
 
 The producer also runs Explorer’s `scripts/check_okf_03_source.py bundle --require-0.3`, `scripts/reconcile_okf_repositories.py --repo . --strict` and the domain profile and facet checkers from the pinned authoring kit. Run these with the dependencies and uv version in the Explorer lock. Its reconciler samples documents and relationships. The producer’s graph verifier checks the complete named graph. The semantic output contract uses the plain YAML-LD paths for cross-tool readability. Compressed copies are bound by the edition manifest.
 

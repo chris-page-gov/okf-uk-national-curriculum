@@ -4,7 +4,7 @@
   "purpose": "Verify the producer’s identity, plane digests and pinned rich relationship schema requirements.",
   "producer": {
     "name": "okf-uk-national-curriculum",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "schemas": [
     {

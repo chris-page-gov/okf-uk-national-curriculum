@@ -13,6 +13,7 @@ check:
 	$(RUN) python scripts/source_graphs.py
 	$(RUN) python scripts/ai_comparison.py --check
 	$(RUN) python scripts/check_ai_comparison.py
+	$(RUN) python evaluation/ai-comparison/check.py
 	$(RUN) python scripts/check_mcp.py
 	$(RUN) python scripts/grounded_client.py
 	$(RUN) python scripts/check_evaluation.py

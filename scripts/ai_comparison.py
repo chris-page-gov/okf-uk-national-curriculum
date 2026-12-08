@@ -8,7 +8,19 @@ from functools import cache
 from pathlib import Path
 
 from build import yaml_bytes
-from corpus import COMMIT, NS, ROOT, Corpus, N, digest, json_bytes, key
+from comparison_graph import RELATIONS, semantic
+from corpus import (
+    ATTRIBUTION,
+    COMMIT,
+    NS,
+    OGL,
+    ROOT,
+    Corpus,
+    N,
+    digest,
+    json_bytes,
+    key,
+)
 from rdflib import DCTERMS, RDF
 
 AUTHOR = ROOT / "source/editorial/ai-comparison"
@@ -95,14 +107,36 @@ def evidence():
         name: re.compile(pattern, re.IGNORECASE) for name, pattern in CATEGORIES.items()
     }
     judgements = authored("screening")
+    subject_reviews = {r["record"]: r for r in authored("subject-review")}
+    if len(subject_reviews) != len(
+        authored("subject-review")
+    ) or not subject_reviews.keys() <= {key(u) for u in eligible}:
+        raise ValueError("Duplicate or unknown subject review record")
     ledger = []
     partitions = defaultdict(
         lambda: {"records": 0, "source_checked": 0, "explicit_ai_candidates": 0}
     )
     for uri in sorted(eligible):
         editorial = judgements.get(key(uri))
-        checked = uri in reviewed or editorial is not None
+        review = subject_reviews.get(key(uri))
+        checked = uri in reviewed or editorial is not None or review is not None
         item = record(uri, "source-checked" if checked else "screened")
+        if review:
+            item["interpretation_authority"] = "Independent editorial review"
+            if review["interpretation"] not in {
+                "explicit-provision",
+                "inferred-opportunity",
+            } or review["intent"] not in {
+                "about",
+                "use",
+                "through",
+                "create",
+                "manage",
+            }:
+                raise ValueError("Unknown review classification for " + item["id"])
+            item.update(
+                {k: review[k] for k in ("interpretation", "intent", "rationale")}
+            )
         if editorial:
             item["screening_decision"] = editorial
         item["signals"] = [
@@ -115,6 +149,9 @@ def evidence():
                 group = partitions[subject, stage]
                 group["records"] += 1
                 group["source_checked"] += checked
+                group["contextual_reviews"] = group.get("contextual_reviews", 0) + int(
+                    review is not None
+                )
                 group["explicit_ai_candidates"] += "ai-explicit" in item["signals"]
         if "ai-explicit" in item["signals"] and not checked:
             raise ValueError("Unadjudicated explicit AI candidate: " + item["id"])
@@ -155,11 +192,22 @@ def build():
                     "framework": src["id"],
                     "domain": domain["title"],
                     "source": src["url"],
+                    "publisher": src["publisher"],
+                    "licence": src["licence"],
+                    "attribution": src.get("attribution")
+                    or src.get("rights_note")
+                    or src["publisher"],
                     "type": "competency",
                 }
                 count += 1
+        published = src["published_competency_count"]
+        if framework["status"] == "complete" and count != published:
+            raise ValueError(
+                "Source count differs from competency register for " + src["id"]
+            )
         counts[src["id"]] = {
-            "count": count if framework["status"] == "complete" else None,
+            "count": published,
+            "locally_identified": count,
             "status": framework["status"],
         }
     observations = authored("observations")
@@ -220,6 +268,8 @@ def build():
         )
     proposals = authored("proposals")
     for proposal in proposals:
+        if not set(proposal["related_mappings"]) <= seen:
+            raise ValueError("Unknown comparison in proposal")
         if not set(proposal["evidence"]) <= nodes.keys():
             raise ValueError("Unknown proposal evidence")
     readiness = authored("readiness")
@@ -247,6 +297,7 @@ def build():
             ),
             "covered_competencies": len(linked),
             "denominator": counts[ident]["count"],
+            "not_individually_ingested": counts[ident]["count"] - len(ids),
             "unmapped": sorted(ids - linked),
             "unmapped_status": "not-assessed",
         }
@@ -268,11 +319,16 @@ def build():
             "by_subject_stage": partitions,
             "states": no_classes,
             "confirmed_absences": [],
-            "scope": "Named descriptors, guidance, examples, aims and subject practice statements. Counts can overlap between subject and stage partitions. Signals are lexical triage. Other record types and implicit competencies remain unassessed.",
+            "absence_rule": "An empty list means no absence has been established. Records outside close reading remain unassessed for implicit provision.",
+            "scope": "Named descriptors, guidance, examples, aims and subject practice statements. Subject and stage counts overlap. All explicit lexical candidates were checked. Contextual review selected examples in each available subject and stage. Other possible implicit opportunities remain unassessed.",
         },
         "inventory_sha256": digest((ROOT / "source/inventory.json").read_bytes()),
         "framework_counts": counts,
         "mapping_coverage": coverage,
+        "gaps": authored("gaps"),
+        "subject_reviews": authored("subject-review"),
+        "source_register": authored("source-register"),
+        "timeline": authored("timeline"),
         **readiness,
         "bibliography": bibliography,
         **refs,
@@ -280,6 +336,23 @@ def build():
         "progression": progression,
         "misleading_ai_case": sample,
         "mappings": mappings,
+        "curriculum_mapping_coverage": {
+            "denominator": len(ledger),
+            "as_source": len(
+                {e["source"] for e in mappings if e["source"] in curriculum}
+            ),
+            "as_target": len(
+                {e["target"] for e in mappings if e["target"] in curriculum}
+            ),
+            "mapped": len(
+                {
+                    i
+                    for e in mappings
+                    for i in (e["source"], e["target"])
+                    if i in curriculum
+                }
+            ),
+        },
         "nodes": {
             **nodes,
             **{
@@ -294,100 +367,6 @@ def build():
     }
 
 
-def semantic(data):
-    base = NS + "data/ai-comparison.yamlld"
-    nodes = data["nodes"]
-
-    def iri(ident):
-        return nodes.get(ident, {}).get("iri") or base + "#" + ident
-
-    endpoint_nodes = [
-        {
-            "@id": iri(ident),
-            "@type": "ai:" + row.get("type", "curriculum-record"),
-            "label": row["label"],
-            "edition": row["edition"],
-            "evidence": [{"@id": row["source"]}],
-        }
-        for ident, row in nodes.items()
-    ]
-    framework_nodes = [
-        {
-            "@id": iri(source["id"]),
-            "@type": "ai:Framework",
-            "label": source["title"],
-            "edition": source["edition"],
-            "evidence": [{"@id": source["url"]}],
-            "licence": {"@id": source["licence"]},
-        }
-        for source in data["sources"]
-    ]
-    domain_nodes = []
-    for framework in data["frameworks"]:
-        for domain in framework["domains"]:
-            route = framework["source"] + "-" + domain["id"]
-            domain_nodes.append(
-                {
-                    "@id": iri(route),
-                    "@type": "ai:CompetencyDomain",
-                    "label": domain["title"],
-                    "framework": {"@id": iri(framework["source"])},
-                    "contains": [{"@id": iri(x["id"])} for x in domain["competencies"]],
-                }
-            )
-    assertions = [
-        {
-            "@id": iri(edge["id"]),
-            "@type": "ai:EditorialMapping",
-            "from": {"@id": iri(edge["source"])},
-            "to": {"@id": iri(edge["target"])},
-            "classification": edge["classification"],
-            "rationale": edge["rationale"],
-            "evidence": [{"@id": s["url"]} for s in edge["sources"]],
-        }
-        for edge in data["mappings"]
-    ]
-    proposals = [
-        {
-            "@id": iri(p["id"]),
-            "@type": "ai:IndependentProposal",
-            "label": p["title"],
-            "rationale": p["objective"],
-            "informedBy": [{"@id": iri(x)} for x in p["evidence"]],
-        }
-        for p in data["proposals"]
-    ]
-    readiness = [
-        {
-            "@id": iri(row["id"]),
-            "@type": "ai:" + kind,
-            "label": row["label"],
-            "informedBy": [{"@id": iri(endpoint)} for endpoint in row["evidence"]],
-        }
-        for group, kind in (
-            ("scenarios", "FutureScenario"),
-            ("recommendations", "ConsultationRecommendation"),
-        )
-        for row in data[group]
-    ]
-    return {
-        "@context": {
-            "ai": base + "#",
-            "label": "http://www.w3.org/2000/01/rdf-schema#label",
-            "edition": "http://purl.org/dc/terms/hasVersion",
-            "evidence": "http://purl.org/dc/terms/source",
-            "licence": "http://purl.org/dc/terms/license",
-            "@vocab": base + "#",
-        },
-        "@graph": framework_nodes
-        + domain_nodes
-        + endpoint_nodes
-        + assertions
-        + proposals
-        + readiness,
-    }
-
-
 def explorer_bundle(data):
     """Project the editorial evidence graph through the existing small-bundle reader."""
     root = NS + "data/ai-comparison.yamlld"
@@ -399,6 +378,15 @@ def explorer_bundle(data):
         for node in graph
     }
     nodes = {}
+    labels = {
+        "subject": "Subject",
+        "stage": "Key stage",
+        "domain": "Competency domain",
+        "draftStatus": "Curriculum status",
+        "classification": "Interpretation",
+        "intent": "Learning intent",
+        "publisher": "Publisher",
+    }
     for node in graph:
         iri = node["@id"]
         route = routes[iri]
@@ -423,6 +411,39 @@ def explorer_bundle(data):
             "Independent curriculum comparison. England consultation source where applicable.",
             "",
         ]
+        for field in (
+            "edition",
+            "locator",
+            "draftStatus",
+            "sourceLocator",
+            "targetLocator",
+            "publisher",
+            "rights",
+            "method",
+            "assumption",
+            "recommendation",
+            "objective",
+            "activity",
+            "safeguards",
+            "limitations",
+        ):
+            value = node.get(field)
+            if value:
+                label = {
+                    "draftStatus": "Curriculum status",
+                    "sourceLocator": "Source locator",
+                    "targetLocator": "Target locator",
+                }.get(field, field.capitalize())
+                content.extend(
+                    [
+                        label
+                        + " · "
+                        + (", ".join(value) if isinstance(value, list) else str(value)),
+                        "",
+                    ]
+                )
+        if node.get("licence"):
+            content.extend(["[Source licence](" + node["licence"]["@id"] + ")", ""])
         if node.get("rationale"):
             content.extend([node["rationale"], ""])
         if node.get("classification"):
@@ -437,6 +458,9 @@ def explorer_bundle(data):
             "id": route,
             "iri": iri,
             "semantic_iri": iri,
+            "semantic_facets": {
+                key.lower(): node[key] for key in labels if node.get(key)
+            },
             "source_path": route,
             "section": "records",
             "core_role": "concept",
@@ -444,20 +468,19 @@ def explorer_bundle(data):
             "tags": [kind],
             "body": "\n".join(content) + "\n",
         }
+    if len(set(routes.values())) != len(routes):
+        raise ValueError("Duplicate Explorer route")
+    graph_by_id = {n["@id"]: n for n in graph}
     edges = []
     for node in graph:
         subject = node["@id"]
-        pairs = (
-            ("contains", "contains competency", "belongs to domain"),
-            ("framework", "belongs to framework", "has domain"),
-            ("from", "maps from", "source of mapping"),
-            ("to", "maps to", "target of mapping"),
-            ("informedBy", "informed by", "informs"),
-        )
-        for predicate, label, inverse in pairs:
+        for predicate, (label, inverse) in RELATIONS.items():
             values = node.get(predicate, [])
             for value in values if isinstance(values, list) else [values]:
                 target = value["@id"]
+                native = predicate.startswith("nc:")
+                cited = node.get("evidence") or graph_by_id[target].get("evidence", [])
+                url = cited[0]["@id"] if cited else NS + "docs/ai-comparison/README.md"
                 edges.append(
                     {
                         "id": root
@@ -467,10 +490,29 @@ def explorer_bundle(data):
                         "source_iri": subject,
                         "target": routes[target],
                         "target_iri": target,
-                        "predicate": root + "#" + predicate,
+                        "predicate": str(N[predicate[3:]])
+                        if predicate.startswith("nc:")
+                        else root + "#" + predicate,
                         "kind": predicate,
                         "label": label,
                         "inverse_label": inverse,
+                        "assertion_status": "official" if native else "editorial",
+                        "assertion_scope": "real-world",
+                        "authority": {
+                            "class": "official" if native else "editorial",
+                            "label": "Department for Education · consultation draft"
+                            if native
+                            else "Independent curriculum comparison",
+                            "source": url,
+                        },
+                        "evidence": [{"url": r["@id"]} for r in cited]
+                        or [{"url": url}],
+                        "rights": {
+                            "source": OGL if native else NS + "LICENSE_DECISIONS.md",
+                            "assertion": ATTRIBUTION
+                            if native
+                            else "Source-specific terms and attribution are recorded for each framework.",
+                        },
                     }
                 )
     return {
@@ -482,6 +524,10 @@ def explorer_bundle(data):
         "snapshot": digest(json_bytes(data)),
         "meta": {
             "title": "AI curriculum evidence",
+            "semantic_facet_presentation": {
+                "schema": "okf-semantic-facets.v1",
+                "facets": [{"key": k.lower(), "label": v} for k, v in labels.items()],
+            },
             "description": "Independent framework comparisons and consultation proposals",
             "okf_version": "0.3",
         },
@@ -491,19 +537,49 @@ def explorer_bundle(data):
 
 
 def query(kind, identifier="", offset=0, limit=12):
-    doc = json.loads((ROOT / "data/ai-comparison.json").read_bytes())
+    path = "data/ai-comparison.json"
+    raw = (ROOT / path).read_bytes()
+    if (
+        digest(raw)
+        != json.loads((ROOT / "validation/digests/data-plane.json").read_bytes())[path]
+    ):
+        raise ValueError("Checksum mismatch: " + path)
+    doc = json.loads(raw)
+    if offset < 0 or not 1 <= limit <= 30:
+        raise ValueError("Use a non-negative offset and a limit from 1 to 30")
     if kind == "overview":
         return {
             "edition": doc["edition"],
             "framework_counts": doc["framework_counts"],
             "mapping_coverage": doc["mapping_coverage"],
+            "curriculum_mapping_coverage": doc["curriculum_mapping_coverage"],
             "consultation": doc["consultation"],
+            "unresolved_contributors": doc["unresolved_contributors"],
             "coverage": {
                 k: v for k, v in doc["coverage"].items() if k != "by_subject_stage"
             },
+            "views": [
+                "mapping",
+                "audit",
+                "partitions",
+                "subject-review",
+                "progression",
+                "statement",
+                "frameworks",
+                "competencies",
+                "timeline",
+                "source_register",
+                "gaps",
+                "sources",
+                "references",
+                "initiatives",
+                "proposals",
+                "observations",
+                "contributors",
+                "scenarios",
+                "recommendations",
+            ],
         }
-    if offset < 0 or not 1 <= limit <= 30:
-        raise ValueError("Use a non-negative offset and a limit from 1 to 30")
     if kind == "mapping":
         if (
             identifier
@@ -526,20 +602,80 @@ def query(kind, identifier="", offset=0, limit=12):
             for r in doc["bibliography"][kind]
             if not identifier or r["id"] == identifier
         ]
-    elif kind == "audit":
+    elif kind == "frameworks":
+        rows = [
+            {
+                **{
+                    k: v
+                    for k, v in r.items()
+                    if k not in ("domains", "knowledge_statements")
+                },
+                "counts": doc["framework_counts"][r["source"]],
+                "domains": [d["title"] for d in r["domains"]],
+                "next_view": "competencies",
+                "identifier": r["source"],
+            }
+            for r in doc[kind]
+            if not identifier or r["source"] == identifier
+        ]
+    elif kind == "competencies":
+        rows = [
+            r
+            for r in doc["nodes"].values()
+            if r.get("type") == "competency"
+            and (not identifier or identifier in (r["id"], r["framework"], r["domain"]))
+        ]
+    elif kind == "partitions":
+        rows = [
+            r
+            for r in doc["coverage"]["by_subject_stage"]
+            if not identifier or identifier in (r["subject"], r["stage"])
+        ]
+    elif kind == "progression":
+        rows = [
+            {
+                "group": r["group"],
+                "next_view": "statement",
+                "statements": [
+                    {k: s[k] for k in ("id", "label", "status", "source")}
+                    for s in r["statements"]
+                ],
+            }
+            for r in doc[kind]
+            if not identifier or identifier in [r["group"]["id"], *r["group"]["stage"]]
+        ]
+    elif kind == "statement":
+        rows = [
+            s
+            for r in doc["progression"]
+            for s in r["statements"]
+            if not identifier
+            or identifier == s["id"]
+            or identifier in r["group"]["stage"]
+        ]
+    elif kind in {"audit", "subject-review"}:
         rows = [
             r
             for r in doc["ledger"]
+            if (kind == "audit" or "interpretation" in r)
             if not identifier
             or identifier in r["subject"]
             or identifier in r["stage"]
-            or identifier == r["id"]
+            or identifier
+            in [
+                r["id"],
+                r.get("interpretation"),
+                r.get("intent"),
+                r.get("screening_decision"),
+            ]
         ]
     elif kind in {
-        "progression",
+        "sources",
+        "timeline",
+        "source_register",
+        "gaps",
         "proposals",
         "observations",
-        "frameworks",
         "contributors",
         "scenarios",
         "recommendations",
@@ -553,17 +689,33 @@ def query(kind, identifier="", offset=0, limit=12):
                 r.get("id"),
                 r.get("source"),
                 r.get("stage"),
+                r.get("status"),
                 r.get("group", {}).get("id"),
                 *r.get("group", {}).get("stage", []),
             }
         ]
     else:
         raise ValueError("Unknown comparison view")
-    end = offset + limit
+    # Budget for serialised records leaves space for MCP envelope and pagination.
+    page = []
+    size = 0
+    for row in rows[offset : offset + limit]:
+        length = len(json_bytes(row))
+        if size + length > 16000:
+            if not page:
+                raise ValueError(
+                    "Comparison record exceeds the retrieval budget: "
+                    + str(row.get("id"))
+                )
+            break
+        page.append(row)
+        size += length
+    end = offset + len(page)
     return {
         "edition": doc["edition"],
         "view": kind,
-        "records": rows[offset:end],
+        "records": page,
+        "record_bytes": size,
         "total": len(rows),
         "offset": offset,
         "limit": limit,

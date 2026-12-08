@@ -1,11 +1,12 @@
-# Outstanding evidence and review
+# Evidence still needed
 
-| Area | Status |
-| --- | --- |
-| Full subject and stage audit | The typed inventory and all explicit lexical hits are reviewed at their stated scope. Indirect provision, the wider semantic screen and other record types need further review. No confirmed absence is claimed. |
-| Framework detail | Individual competency entries are recorded for four published editions. The 2025 draft is metadata-only. Complete objectives, assessment guidance and scenario-level coverage are still to be extracted where permitted. The UNESCO student PDF checksum needs an accessible canonical copy. |
-| Crosswalks | Initial comparison records cover all six requested pairings. Independent review and full bidirectional coverage across every competency and stage remain open. |
-| Capability evidence | Technical agents, learning, human oversight and school data governance are covered. Further dated evaluations are needed for multimodal and accessibility outcomes, creative collaboration, energy, security, equity and condition-specific reliability. |
-| Authorship and bibliography | Computing lead appointments are recorded. The four 2025 references are identified. Statement-level provenance and any role of frontier labs or international framework authors remain open. |
-| Consultation | The four working documents are for review. The published portal deadline is 7 February 2027. Any formal submission is for Chris to decide. |
-| Release | Treat the comparison as an evidence-build candidate pending review of the incomplete analysis. The existing published curriculum edition remains available. |
+| Question | Current boundary | What would resolve it |
+| --- | --- | --- |
+| What do pupils learn independently? | The producer records an editorial alignment and an assessment proposal. It has no learner attainment data for that proposal. | Teachers and pupils could trial the subject examples and compare independent work, with suitable consent. |
+| How far does indirect provision extend? | The lexical screen covers 5,233 named records. Close reading covers all explicit candidates and selected activities in 57 subject and key-stage combinations. Seventeen further partitions contain material without an assigned stage. | A subject specialist could review the remaining records, recording the scope and evidence for any negative finding. |
+| Do framework mappings hold in practice? | The matrix has 64 directed judgements. A related concept or optional example can justify a link without satisfying the target competency. Five teacher competencies have no mapping. Historical OECD draft competencies have separate IDs and no mappings. | Independent educators could adjudicate the links under their own teaching and assessment conditions. |
+| What informed a specific draft statement? | Public sources identify the lead drafters. The reviewed evidence does not establish individual statement authorship, a full evidence bibliography or participation by the listed international experts. | DfE or the drafting team could publish a statement-to-evidence register and identify the response to the retracted reference. |
+| Whose evidence and bytes can a reader check? | The register identifies canonical works, mirrors, alternative documents and the precise representation hashed. Some publisher downloads remain unavailable. | Obtain canonical copies from the publishers and compare hashes. |
+| What happens under different future conditions? | Eleven observations cover specific tasks and settings. Transfer to English classrooms, long-term effects, equity between schools and school-level energy use remain open. | Observe suitably designed trials across settings and access conditions. |
+
+The consultation response is a working draft for Chris Page. The published deadline is 7 February 2027. [Consultation](https://consult.education.gov.uk/curriculum-strategy/education-for-all-a-national-curriculum/)

@@ -1,5 +1,6 @@
 // Both browser journeys use the producer's locked Playwright installation.
 const fs = require('node:fs');
+const {checkComparisonGraph} = require('./comparison_browser.cjs');
 const assert = require('node:assert/strict');
 const { chromium, expect } = require('@playwright/test');
 const [site = 'https://chris-page-gov.github.io/okf-uk-national-curriculum/', explorer = 'https://chris-page-gov.github.io/okf-explorer/explore/', report] = process.argv.slice(2);
@@ -74,13 +75,14 @@ async function run() {
     companion.searchParams.set('bundle',small.protocol === 'http:' && companion.origin === small.origin ? small.pathname : small.href);
     await page.goto(companion.href);
     await expect(page.locator('body')).toContainText(/artificial intelligence|AI in key stage 1/i,{timeout:25000});
+    const comparisonGraph = await checkComparisonGraph(page,explorer,new URL('data/ai-comparison-explorer.json',site));
     const fresh = await browser.newPage();
     await fresh.route('**/data/search.json', route => route.fulfill({contentType:'application/json', body:'[]'}));
     await fresh.goto(site);
     await expect(fresh.locator('#message')).toContainText('Checksum mismatch');
     await fresh.close();
     assert.deepEqual(errors,[]);
-    const receipt = {status:'passed',browser:browser.version(),scope:site.startsWith('http://127.')?'local pinned Explorer and producer':'public Pages and public Explorer',source_revision:source,overview_records:7932,overview_relationships:38918,record,example,source:href,checks:['Atlas subject, stage and text search','Published source line','Per-edge qualified assertion, native predicate, hash and source','Outgoing example and separate status','Unknown record','Worked activity','Browser observation and weighted export using a synthetic response','Large Explorer overview and deep link','Small Explorer fixture','Filter URL restoration, no-match and reset','Large graph neighbourhood with named metadata endpoints','Modified search data rejected in fresh browser'],console_errors:errors};
+    const receipt = {status:'passed',comparison_graph:comparisonGraph,browser:browser.version(),scope:site.startsWith('http://127.')?'local pinned Explorer and producer':'public Pages and public Explorer',source_revision:source,overview_records:7932,overview_relationships:38918,record,example,source:href,checks:['Atlas subject, stage and text search','Published source line','Per-edge qualified assertion, native predicate, hash and source','Outgoing example and separate status','Unknown record','Worked activity','Browser observation and weighted export using a synthetic response','Large Explorer overview and deep link','Small Explorer fixture','Filter URL restoration, no-match and reset','Large graph neighbourhood with named metadata endpoints','Modified search data rejected in fresh browser'],console_errors:errors};
     const output=JSON.stringify(receipt,null,2)+'\n';
     if(report) fs.writeFileSync(report,output);
     process.stdout.write(output);

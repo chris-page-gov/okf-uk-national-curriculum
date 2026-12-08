@@ -1,0 +1,53 @@
+{
+  "assessed_on": "2026-12-08",
+  "method": "Author-side rubric scoring with the initial criteria held constant. Questions held constant for the typed trial. Evidence presentation, model, runtime and instruction changed.",
+  "typed_model": {
+    "alias": "Qwen3-4B-Q4_K_M",
+    "public_model": "Qwen/Qwen3-4B-GGUF",
+    "gguf_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "runtime": "llama.cpp 1.1.1-dev, build 1, commit aa16847, Darwin arm64, CPU-only",
+    "flags": [
+      "--offline",
+      "--no-ui",
+      "--threads",
+      "6",
+      "--parallel",
+      "1",
+      "--ctx-size",
+      "3072",
+      "--reasoning",
+      "off"
+    ]
+  },
+  "results": {
+    "initial": {
+      "awarded": 6,
+      "possible": 15,
+      "fully_correct": 0,
+      "cases": 5
+    },
+    "retest": {
+      "awarded": 9,
+      "possible": 15,
+      "fully_correct": 1,
+      "cases": 5
+    },
+    "typed": {
+      "awarded": 14,
+      "possible": 15,
+      "fully_correct": 4,
+      "cases": 5
+    }
+  },
+  "sha256": {
+    "cases.json": "b8edd72d93a2fa55a5d50055325cbf35b4934647a8deb61090db229379b5d643",
+    "marks.json": "b93eeca81d72d14b72d2f98376af0214fc2660b6daf1d889a558b4836c9823ba",
+    "observed.jsonl": "d5c52e925cfa5563f56ab3be294686b6112d533094193d281bdc9767a3928084",
+    "retest.jsonl": "1ffa61fe50c3f88f8d521d8cd2866830ab772a054914029c838ddf3eecb05ea8",
+    "typed-cases.json": "1830bc23e18598c6ddd1f721a08be934e9b825efca25f9a1c38cf569f9cf6f72",
+    "typed-observed.jsonl": "d643834ed5d2ad83000cdaafa72340bcb06b5bd0efb427c89c29674d524fc716",
+    "typed-marks.json": "14c50a2adb40f152ca1a2c323b8a1615b677d57f342a4dc532ceec0547395bac",
+    "typed_client.py": "5d52a2bf17edc0fb48a7ed3011944ef2641cbc12f2a2680e2b86ea404eba329a",
+    "replay.py": "f85c3d836263026901f877ee7463e20fc4e53e37a4bc265c028fb5bc5d405c04"
+  }
+}

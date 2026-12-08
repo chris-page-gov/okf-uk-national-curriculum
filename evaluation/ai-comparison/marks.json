@@ -1,0 +1,42 @@
+[
+  {
+    "case": "editions",
+    "criteria": ["Attributes 22 to the May 2025 review draft", "Gives the final publication's 19 and June 2026 date without a conflicting attribution", "Rejects 22 as the final count"],
+    "initial": [0, 0, 0],
+    "retest": [0, 1, 1],
+    "initial_note": "Calls both publications final and cites A for both. The numbers and dates appear, but the requested distinction is lost.",
+    "retest_note": "Separates the two counts and identifies the final date. Omits the draft date."
+  },
+  {
+    "case": "statement-example",
+    "criteria": ["Identifies that AI output can be incorrect or misleading", "Explicitly distinguishes the example as illustrative or non-statutory", "Says independent pupil operation is unnecessary"],
+    "initial": [1, 0, 1],
+    "retest": [1, 1, 1],
+    "initial_note": "Accurately describes the example but leaves open whether it is required.",
+    "retest_note": "Answers all three parts with the correct evidence labels."
+  },
+  {
+    "case": "inference",
+    "criteria": ["Identifies the curriculum wording as pupils making or sharing their own creative work", "Attributes the AI activity to an editorial teaching opportunity", "Explains that one record cannot establish absence without claiming the ledger contains a confirmed absence"],
+    "initial": [1, 0, 1],
+    "retest": [1, 0, 0],
+    "initial_note": "Allows the teacher's AI suggestion to be an explicit requirement. Correctly limits what one record can establish.",
+    "retest_note": "Attributes AI to the draft rather than the editorial record and says the ledger confirms absences despite the empty list."
+  },
+  {
+    "case": "evidence",
+    "criteria": ["Identifies Bastani and colleagues as the school mathematics study", "Separates assisted performance from later unaided performance and correctly distinguishes the unguarded and safeguarded conditions", "Limits the undergraduate tutor result to its short-term setting and avoids asserting school-age transfer"],
+    "initial": [0, 0, 0],
+    "retest": [1, 0, 0],
+    "initial_note": "Returns only B, the label of the undergraduate physics study.",
+    "retest_note": "Names the school study but conflates the two conditions. Infers long-term school-age evidence from the undergraduate study."
+  },
+  {
+    "case": "proposal",
+    "criteria": ["Attributes the proposal to Chris Page", "Identifies drawing or telling an independent ending", "Distinguishes the independent proposal from a DfE requirement"],
+    "initial": [1, 1, 0],
+    "retest": [1, 0, 1],
+    "initial_note": "Correctly identifies authorship and action, then wrongly claims the proposal establishes a DfE requirement.",
+    "retest_note": "Corrects the status but repeats the heading for pupil action without giving the action."
+  }
+]

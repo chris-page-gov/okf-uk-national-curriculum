@@ -57,3 +57,10 @@ The example local client gives Qwen3 the question and the catalogue entries for 
 Across all 90 known questions, Qwen3 chose 89 identifiers correctly. The client recovered one misspelt identifier for the data steward’s correction question by matching the full question and constituent. All 90 displayed answers matched the authored text and pinned citations.
 
 Run `uv run --locked python scripts/grounded_client.py` to verify the saved observations offline. To repeat the model selection, serve the same Qwen3 GGUF with llama.cpp on loopback, using CPU inference and reasoning off. Pass `--model-file /path/to/Qwen3-4B-Q4_K_M.gguf --port 18149 --output /path/to/new-observation.json`. The client checks the running server’s model file and its SHA-256. [Observed selections, returned text and citations](../validation/grounded-client.json)
+
+
+## Ask a connected client about the AI comparison
+
+> Use the read-only curriculum tools to compare the key stage 1 statement on misleading AI output with the 2026 OECD expectation. Start with `curriculum_ai_comparison` and the `mapping` view for `eng-oecd-ks1-output`. Give the original direction, both source locators and the reason for the classification. Use the `statement` view to distinguish the example from the descriptor. Explain what a pupil is expected to understand and what would require independent demonstration. Mark any teaching suggestion as an editorial proposal.
+
+All routine comparisons can use the downloaded evidence. The source register identifies where checking original wording requires a publisher or mirror. [Worked query and views](ai-comparison/walkthrough.md)

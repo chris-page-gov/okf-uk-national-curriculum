@@ -6,9 +6,9 @@
     "date": "2026-11-20",
     "publisher": "METR",
     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
-    "locator": "Sections 3.B.2 and 3.C.1, Tables 1 and 3",
+    "locator": "Summary, sections 3.B.2 and 3.C.1.",
     "method": "Independent task-suite evaluation on public models through GPT-6 Astra and Claude Opus 5.5, with human baselines and task verifiability analysis.",
-    "finding": "Measured horizons rose on the combined task suite. Results for subjective judgement and sparse feedback were weaker than for tasks with clearer feedback.",
+    "finding": "On METR’s combined TH1.1 and TH2 suite the estimated 50% time horizon doubled roughly every 3.6 months over the reported recent trend. METR describes weaker judgement than human experts on some tasks, particularly where feedback is slow or tests give little evidence of generalisation.",
     "limitations": "Technical task-suite findings depend on task mix, scaffolding and the method for estimating human duration. They do not establish reliable general autonomy or educational outcomes."
   },
   {
@@ -18,8 +18,8 @@
     "date": "2025-06-25",
     "publisher": "PNAS",
     "url": "https://doi.org/10.1073/pnas.2422633122",
-    "locator": "Abstract and Results, Figure 2",
-    "method": "Classroom experiment comparing ordinary GPT-4 chat, a hint-oriented GPT-4 tutor and a comparison condition in secondary mathematics.",
+    "locator": "Abstract and table 1, assisted practice and unassisted examination regressions. An August 2025 correction updates one author affiliation.",
+    "method": "Field experiment with nearly 1,000 high-school mathematics pupils in Turkey comparing GPT Base, a GPT-4 tutor with learning safeguards and a control condition.",
     "finding": "Both AI conditions improved assisted practice. Unguarded chat use reduced later unassisted performance. The hint-oriented condition largely avoided this loss.",
     "limitations": "One school context and subject. The study does not establish effects for English schools or other AI products."
   },
@@ -27,11 +27,11 @@
     "id": "kestin-tutor",
     "type": "research-finding",
     "title": "Designed tutoring in undergraduate physics",
-    "date": "2025",
+    "date": "2025-06-03",
     "publisher": "Scientific Reports",
     "url": "https://doi.org/10.1038/s41598-025-97652-6",
-    "locator": "Abstract, Methods and Results",
-    "method": "Randomised crossover comparison of a designed AI tutor and classroom active learning in an undergraduate physics course.",
+    "locator": "Abstract, Study design and Learning gains: post-test scores.",
+    "method": "Randomised crossover study in an undergraduate physics course at Harvard University (233 enrolled, 194 eligible for inclusion). Students experienced a research-designed AI tutor and classroom active learning on different topics.",
     "finding": "The tutor condition showed higher short-term learning gains in the study.",
     "limitations": "Undergraduate population and specific lessons. Sustained classroom impact and school-aged transfer remain open."
   },
@@ -39,10 +39,10 @@
     "id": "ico-edtech",
     "type": "regulatory-observation",
     "title": "Children’s data in education technology",
-    "date": "2026",
+    "date": "2026-06-24",
     "publisher": "Information Commissioner’s Office",
     "url": "https://ico.org.uk/media2/13yfm55z/edtech-examined-key-findings-from-our-audits.pdf",
-    "locator": "Foreword and key findings",
+    "locator": "Foreword, printed pp. 2–3. ICO announcement dated 24 June 2026.",
     "method": "Consensual audits of 28 education technology providers during 2024 and 2025.",
     "finding": "Auditors found gaps in role identification, data flows, minimisation, retention and impact assessment.",
     "limitations": "Provider audit evidence. It does not estimate risk or compliance for an individual product or quantify AI-specific exposure."
@@ -63,7 +63,7 @@
     "id": "aisi-agent-tools",
     "type": "capability-observation",
     "title": "Availability of agent tools",
-    "date": "2026",
+    "date": "2026-03-26",
     "publisher": "AI Security Institute",
     "url": "https://www.aisi.gov.uk/blog/how-are-ai-agents-used-evidence-from-177000-ai-agent-tools",
     "locator": "Method and findings",
@@ -82,5 +82,53 @@
     "method": "Vendor product release notes specifying modalities and interfaces.",
     "finding": "Both listed models accept text and image input and return text through the API.",
     "limitations": "Product functionality does not validate image interpretation, accessibility, source accuracy or performance for children."
+  },
+  {
+    "id": "creative-diversity",
+    "type": "research-finding",
+    "title": "Assisted ideas and diversity in short fiction",
+    "date": "2024-07-12",
+    "publisher": "Science Advances",
+    "url": "https://doi.org/10.1126/sciadv.adn5290",
+    "locator": "Results, short-story experiment and similarity analysis",
+    "method": "Doshi and Hauser randomly allocated writers to unaided writing or access to one or up to five GPT-4 ideas. The analysis included 293 writers. Other people rated the stories.",
+    "finding": "Access to ideas increased rated creativity on average. Assisted stories resembled one another more closely.",
+    "limitations": "A short writing task with adults. Ratings of a finished story do not measure independent learning, lasting creativity or classroom effects."
+  },
+  {
+    "id": "visual-assistance",
+    "type": "research-finding",
+    "title": "Conversational visual assistance and access",
+    "date": "2026-04-13",
+    "publisher": "Proceedings of CHI 2026",
+    "url": "https://doi.org/10.1145/3772318.3793266",
+    "locator": "Author preprint v2, sections 4, 5.3 and 5.4, figure 15. The CHI publication DOI identifies the version of record.",
+    "method": "Two-week diary study with 20 blind or low-vision adults aged 19 to 75 using VisionPal and gpt-4o-2024-08-06. Researchers coded 549 answerable follow-up questions.",
+    "finding": "311 answers were fully correct. Some numerical information was misread. Participants used follow-up questions to obtain details relevant to their own goals.",
+    "limitations": "One prototype and small adult sample. Pupils need accessible alternatives and a way to verify information that matters to them."
+  },
+  {
+    "id": "search-provenance",
+    "type": "research-finding",
+    "title": "Attribution in AI-assisted news retrieval",
+    "date": "2025-03-06",
+    "publisher": "Tow Center for Digital Journalism, Columbia University",
+    "url": "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php",
+    "locator": "Methodology, findings and limitations. Companion repository README, Query Selection and Testing Process (1,600 queries).",
+    "method": "Researchers asked eight live-search products to identify the publication, title, date and URL for news excerpts.",
+    "finding": "The tools sometimes attributed material to the wrong publication, fabricated links or returned a copy of the original.",
+    "limitations": "A snapshot of news attribution for particular products and prompts. Finding a working link alone does not verify an answer."
+  },
+  {
+    "id": "science-hypotheses",
+    "type": "research-finding",
+    "title": "Generating and testing scientific hypotheses",
+    "date": "2026-05-19",
+    "publisher": "Nature",
+    "url": "https://doi.org/10.1038/s41586-026-10644-y",
+    "locator": "Abstract and three real-world validation applications, figure 1.",
+    "method": "A development team evaluated a Gemini-based system for proposing and comparing hypotheses. Collaborators tested selected proposals experimentally in two applications and compared a third hypothesis with a contemporaneous unpublished discovery.",
+    "finding": "Experimental collaborators tested selected hypotheses in two applications. In a third, the system reproduced a mechanism discovered in parallel, then unpublished. These cases show the value of expert testing and selection.",
+    "limitations": "Developer-led study in specialist settings. Selection, expert judgement and experimental tests were part of the system. The result supplies no estimate of success on an unfamiliar school investigation."
   }
 ]

@@ -63,7 +63,7 @@ def read_curriculum_walkthrough(case_id: str) -> dict:
 def curriculum_ai_comparison(
     view: str = "overview", identifier: str = "", offset: int = 0, limit: int = 12
 ) -> dict:
-    """Read AI evidence by overview, mapping, audit, progression, frameworks, proposals observations, contributors, scenarios or recommendations."""
+    """Discover AI evidence with overview. Follow the listed views using their IDs. Mapping accepts either endpoint and retains direction. Use next_offset until it is null."""
     return query(view, identifier, offset, limit)
 
 

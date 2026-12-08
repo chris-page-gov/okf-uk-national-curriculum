@@ -1,6 +1,6 @@
 [project]
 name = "okf-uk-national-curriculum"
-version = "0.2.0"
+version = "0.3.0"
 description = "Linked edition of England's draft 2028 curriculum"
 requires-python = ">=3.12,<3.13"
 dependencies = [
