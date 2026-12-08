@@ -6,6 +6,7 @@
 
 - Published 72 individually indexed competencies in five editions, 64 directional mappings and a source-checked contextual sample in all 57 available subject and key-stage combinations.
 - Added a faceted comparison graph with 582 entities and 1,030 schema-validated relationships in both YAML-LD and JSON-LD, a publication timeline, bounded MCP queries, eleven dated capability observations and four working consultation documents. [Comparison evidence](docs/ai-comparison/README.md)
+- Added a repeatable public check of both Explorer catalogue entries, the Reader selector and the key stage 1 comparison graph.
 
 ## Edition 0.2.0 — 8 December 2026
 
