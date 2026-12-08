@@ -12,6 +12,8 @@ Independent read-only adaptation of Oak National Academy’s 0.1.0 source for th
 - Read-only search, content and graph tools: scripts/mcp_server.py
 - CLI and MCP instructions: docs/ai-access.md
 - Persona questions and additive marking: docs/evaluation.md
+- Linked personas, questions, source files and individual marks: examples/personas.yamlld
+- Direct RDF query for the worked example: examples/ks1-computing.rq
 
 Follow scheme → content group → descriptor placements in their published direction, reversing a lookup only when labelled as incoming. Read the source status for each item, including examples. Where no year, week, prerequisite, attainment or cross-national alignment is stated, report the evidence gap.
 

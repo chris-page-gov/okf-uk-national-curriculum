@@ -16,7 +16,10 @@
     "authoritative_inputs": [
       "source/upstream/",
       "source/inventory.json",
-      "source/editorial/learning.yamlld"
+      "source/editorial/learning.yamlld",
+      "source/editorial/standards.yamlld",
+      "evaluation/persona-cases.json",
+      "evaluation/cases.json"
     ],
     "outputs": [
       {
@@ -108,6 +111,24 @@
         "role": "relationship-schema",
         "generated": false,
         "required": true
+      },
+      {
+        "path": "examples/personas.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "examples/personas.jsonld",
+        "role": "semantic-json-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "source/editorial/standards.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": false,
+        "required": true
       }
     ],
     "context_policy": "pinned-local-contexts-no-browser-remote-expansion",
@@ -148,7 +169,8 @@
     "build": [
       "uv run --locked python scripts/build.py",
       "uv run --locked python scripts/build_explorer.py --explorer ../okf-explorer",
-      "uv run --locked python scripts/editorial.py"
+      "uv run --locked python scripts/editorial.py",
+      "uv run --locked python scripts/evaluation_graph.py"
     ],
     "check": [
       "uv run --locked python scripts/check.py"

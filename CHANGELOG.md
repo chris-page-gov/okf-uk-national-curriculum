@@ -9,3 +9,7 @@
 ## Repository foundations — 8 December 2026
 
 - Created a disabled OKF repository bootstrap with explicit semantic and publication migration boundaries. BOOT-01 records the review in the repository status.
+
+### Evaluation and evidence access
+
+- Added named audience and question IRIs, linked individual criteria and critical failures, selectable browser tasks, a local observation export, an annotated research graph and an executable SPARQL version of the worked question.

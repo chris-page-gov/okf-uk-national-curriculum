@@ -7,7 +7,7 @@
   "artifacts": [
     {
       "path": "validation/digests/control-plane.json",
-      "sha256": "e2534fe4a03a638c88f530f1e1d17f9a8eb971c37de681d638c5f7c81f1c16c6"
+      "sha256": "3da56fcd60c1cb68cd3733682f01f93470a997294e6129f89952a98dd92d1244"
     },
     {
       "path": "validation/digests/data-plane.json",
@@ -15,7 +15,7 @@
     },
     {
       "path": "validation/digests/presentation-plane.json",
-      "sha256": "03e72d95ce9e4c680412f46989f87b1b63ca4a06e7698918d17d2185e1e5cebf"
+      "sha256": "136445ba30be6a95077f9f2fbf27af05485a1f868cac1f33300515dd1a2f2296"
     }
   ]
 }

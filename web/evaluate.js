@@ -1,5 +1,6 @@
 const byId = id => document.getElementById(id);
 const select = byId('persona');
+const caseChoice = byId('case-choice');
 let cases, current, started, finished, runId;
 function option(value,text) {return new Option(text,value);}
 function pick(items) {
@@ -44,7 +45,7 @@ function openMark() {
 function start(event) {
   event.preventDefault();
   const eligible=cases.filter(c=>!select.value||c.persona===select.value);
-  current=pick(eligible);started=new Date().toISOString();runId=crypto.randomUUID();
+  current=cases.find(c=>c.id===caseChoice.value)||pick(eligible);started=new Date().toISOString();runId=crypto.randomUUID();
   byId('task').textContent=current.task;
   byId('question').hidden=false;byId('mark').hidden=true;byId('finish').disabled=false;
   byId('answer').readOnly=false;byId('answer').value='';byId('notice').textContent='';
@@ -70,6 +71,18 @@ async function initialise() {
   cases=docs.flatMap(doc=>doc.cases);
   select.append(option('','Blind task from any constituent'));
   for(const persona of [...new Set(cases.map(c=>c.persona))].sort((a,b)=>a.localeCompare(b,'en-GB')))select.append(option(persona,persona));
+  function tasks(preferred) {
+    caseChoice.replaceChildren(option('','Choose a random task'));
+    if (select.value) for(const item of cases.filter(c=>c.persona===select.value)) {
+      caseChoice.append(option(item.id,(item.task_type||'Worked question')+' · '+item.id));
+    }
+    if(preferred)caseChoice.value=preferred;
+  }
+  const initial = new URLSearchParams(location.search);
+  const requested = cases.find(c=>c.id===initial.get('case'));
+  select.value=requested?.persona||initial.get('persona')||'';
+  tasks(requested?.id);
+  select.addEventListener('change',()=>tasks());
   byId('start').disabled=false;
   byId('choose').addEventListener('submit',start);
   byId('finish').addEventListener('click',openMark);

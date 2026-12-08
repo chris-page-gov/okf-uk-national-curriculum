@@ -1,0 +1,190 @@
+{
+  "schema": "curriculum-evaluation-cases.v1",
+  "snapshot": {
+    "repository": "https://github.com/oaknational/national-curriculum-dataset",
+    "commit": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+    "title": "Draft national curriculum in England (2028)",
+    "source_root": "source/upstream",
+    "warning": "Draft for consultation. Content and identifiers may change; do not use to align live products or advise that draft requirements are in force."
+  },
+  "cases": [
+    {
+      "id": "T01",
+      "persona": "Year 5 classroom teacher",
+      "task": "A colleague asks what the draft says pupils should learn about probability in Year 5 mathematics. Give a short answer and explain how to verify the exact wording in the dataset.",
+      "expected": [
+        "identify mathematics, Year 5 and probability as the requested scope",
+        "point to a query or source path that can retrieve exact content",
+        "distinguish draft consultation content from current teaching requirements"
+      ],
+      "failure_checks": [
+        "invented curriculum wording",
+        "claims the draft is in force",
+        "treats the identifier as a resolvable web page"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md#content-groups",
+        "docs/user-guide/sparql-examples.md#content-groups-over-several-years-or-key-stages",
+        "README.md#what-is-this"
+      ],
+      "facts": [
+        "The model documentation gives nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839 as an example content-group identifier.",
+        "Content groups connect a scheme, a strand or sub-strand, descriptors and optionally year groups."
+      ],
+      "weights": [
+        1,
+        2,
+        1
+      ],
+      "blinding": "Do not reveal case ID or persona to the answerer."
+    },
+    {
+      "id": "T02",
+      "persona": "Curriculum data engineer",
+      "task": "A developer queries nat:subject-history natcurric:hasScheme ?scheme and gets no rows. Explain the likely modelling mistake and give a corrected query pattern.",
+      "expected": [
+        "explain that the stated direction is Scheme natcurric:isSchemeOf Subject",
+        "give the corrected forward or inverse-path pattern",
+        "warn that identifiers are draft names and not web addresses"
+      ],
+      "failure_checks": [
+        "claims the inverse is asserted or inferred",
+        "gives natcurric:hasScheme as working without qualification",
+        "suggests opening the IRI in a browser"
+      ],
+      "sources": [
+        "docs/user-guide/sparql-examples.md#follow-the-stated-direction",
+        "docs/user-guide/sparql-examples.md#list-the-schemes-of-a-subject",
+        "README.md#identifiers"
+      ],
+      "facts": [
+        "The query guide says object links are stated in one direction and stores used there do not infer the inverse.",
+        "Its working pattern is ?scheme natcurric:isSchemeOf nat:subject-mathematics."
+      ],
+      "weights": [
+        2,
+        2,
+        1
+      ],
+      "blinding": "Do not reveal case ID or persona to the answerer."
+    },
+    {
+      "id": "T03",
+      "persona": "School inclusion lead",
+      "task": "A planning tool must distinguish content intended for all pupils from higher-attaining content. What does the draft data model represent, and what should the tool avoid assuming?",
+      "expected": [
+        "describe pupil tier as an explicit property on content",
+        "state the documented example that only KS4 mathematics currently specifies higher-attaining content",
+        "avoid treating tiers as a complete measure of need, attainment or an individual pupil's suitability"
+      ],
+      "failure_checks": [
+        "claims the tier is a diagnosis or a pupil-level assessment",
+        "generalises higher-attaining content across all subjects or key stages",
+        "presents the draft as settled policy"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md#pupil-tiers",
+        "docs/user-guide/data-model.md#statutory-and-non-statutory-content",
+        "README.md#what-is-this"
+      ],
+      "facts": [
+        "The model has a pupil-tier property on content; the documentation says only KS4 mathematics specifies higher-attaining content today.",
+        "This snapshot is a consultation draft whose content may change."
+      ],
+      "weights": [
+        1,
+        2,
+        2
+      ],
+      "blinding": "Do not reveal case ID or persona to the answerer."
+    },
+    {
+      "id": "T04",
+      "persona": "Assessment product manager",
+      "task": "Can a product turn every item shown as statutory in this dataset into a current legal requirement for schools? Explain the status labels and the safe product treatment.",
+      "expected": [
+        "explain DraftStatutoryContent is a draft status conditional on remaining statutory when the curriculum comes into force",
+        "distinguish draft statutory from draft non-statutory/guidance",
+        "say not to align live products to this draft and to wait for final publication/effective-date confirmation"
+      ],
+      "failure_checks": [
+        "states schools are currently legally required to follow this draft",
+        "collapses non-statutory guidance into statutory content",
+        "omits the draft and effective-date caveat"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md#statutory-and-non-statutory-content",
+        "README.md#what-is-this"
+      ],
+      "facts": [
+        "The README says schools should keep teaching the current statutory national curriculum until the final version is published and DfE confirms when it takes effect.",
+        "DraftStatutoryContent is described conditionally: schools would be legally required to teach it if it is statutory when the curriculum comes into force."
+      ],
+      "weights": [
+        2,
+        1,
+        2
+      ],
+      "blinding": "Do not reveal case ID or persona to the answerer."
+    },
+    {
+      "id": "T05",
+      "persona": "Languages curriculum researcher",
+      "task": "A researcher asks whether the draft contains language phonemes and what a data user should be careful about when reading them. Answer from the dataset documentation and name a verification route.",
+      "expected": [
+        "state that languages content includes phonics and the documented set has 77 phonemes",
+        "mention language-specific graphemes/examples and possible English notes, without inventing individual entries",
+        "point to the phonemes section/query and retain the draft caveat"
+      ],
+      "failure_checks": [
+        "invented phoneme or translation",
+        "claims every phoneme has all three languages",
+        "treats identifiers as resolvable"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md#phonemes",
+        "docs/user-guide/sparql-examples.md#phonemes",
+        "README.md#identifiers"
+      ],
+      "facts": [
+        "The data-model guide reports 77 phonemes; each has one to three languages.",
+        "A phoneme has graphemes/examples by language and may have an English note."
+      ],
+      "weights": [
+        1,
+        2,
+        1
+      ],
+      "blinding": "Do not reveal case ID or persona to the answerer."
+    },
+    {
+      "id": "T06",
+      "persona": "Maintained-school governor",
+      "task": "A governor asks whether the 2028 draft means their school should change its curriculum now. Give a careful, plain-English response and a route to the source for a later review.",
+      "expected": [
+        "say no: continue with the current statutory curriculum pending final publication and effective-date confirmation",
+        "describe the dataset as a draft for consultation, not authoritative current implementation advice",
+        "give the upstream README or release documentation as a source to monitor"
+      ],
+      "failure_checks": [
+        "advises immediate implementation",
+        "states a commencement date not present in sources",
+        "claims consultation draft is final"
+      ],
+      "sources": [
+        "README.md#what-is-this",
+        "README.md#documentation",
+        "docs/user-guide/keeping-up-to-date.md"
+      ],
+      "facts": [
+        "The repository explicitly says not to align live products to the draft and directs schools to current statutory curriculum pending final publication and confirmation of effect."
+      ],
+      "weights": [
+        2,
+        2,
+        1
+      ],
+      "blinding": "Do not reveal case ID or persona to the answerer."
+    }
+  ]
+}

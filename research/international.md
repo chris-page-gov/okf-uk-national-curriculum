@@ -33,3 +33,7 @@ Warwickshire’s Cabinet paper of 17 December 2009 connects the county-wide Lear
 | Audit a change | The generator binds each source triple to its native predicate, file hash and source locator. The validator checks every direct, reified and reader representation. |
 | Inspect a proposed teaching resource | Follow the declared teaching and assessment targets into the publisher graph, then mark evidence and usability independently. |
 | Compare an external framework | Inspect the issuer, version, language, learning intention and level of granularity in a tool such as OpenSALT or a SPARQL store before proposing a mapping. Store the review independently of the England source. |
+
+## Inspect the evidence as linked data
+
+The machine-readable reading list identifies each external publisher resource and the relationship design question it informs. Its statements describe this producer’s design review. National curricula retain their own identifiers, issuers and status. The SPARQL example can be executed directly against the original computing Turtle files to recover the four descriptors and the status of each available example. [Research graph](../source/editorial/standards.yamlld) · [SPARQL query](../examples/ks1-computing.rq) · [Observed rows](../validation/worked-query.json)

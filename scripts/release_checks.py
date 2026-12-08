@@ -32,6 +32,8 @@ def compare(other):
             "validation/explorer-files.json",
             "examples/learning.jsonld",
             "examples/learning-evidence.json",
+            "examples/personas.jsonld",
+            "examples/personas.yamlld",
             "walkthrough.html",
         }
     )
