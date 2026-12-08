@@ -1,5 +1,9 @@
 # Trial results
 
+Qwen3 4B, Qwen3.5-9B and Gemma 4 26B A4B Instruct have since answered all 84 matching blind prompts. Qwen3 4B scored 264/504 with 23 flagged answers. Qwen3.5-9B scored 325/504 with 14 flagged answers. Gemma 4 26B A4B Instruct scored 254/504 with 18 flagged answers. [Matched first answers, marks and recommendations](blind-model-comparison.md)
+
+## Historical Qwen and Gemma 12B trials
+
 Three local models answered the 84 constituent questions across 28 roles. Qwen2.5 and Gemma saw matching blind prompts. Qwen3 revised earlier answers. Codex marked the historical Qwen responses. Two separate AI reviewers marked Gemma and a third adjudicated disagreements. Human participant testing remains open. [Gemma comparison and recommendations](gemma-personas.md) · [Qwen replay checks](../validation/evaluation-trials.json) · [Marked answers by question](case-comparisons.md)
 
 | Trial | Answers | Unweighted points | Answers with a critical flag | Answers meeting all three criteria and clearing the flags |

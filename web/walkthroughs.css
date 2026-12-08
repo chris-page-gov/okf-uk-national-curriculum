@@ -16,4 +16,7 @@
 
 .return-cases{display:none}.atlas-view .return-cases{display:inline}.atlas-view #chooser,.atlas-view .story,.atlas-view #timeline,.atlas-view #worked{display:none}.atlas-view .guide-layout{grid-template-columns:minmax(0,1fr);max-width:65rem;margin:1.5rem 0}.atlas-view #graphIntro:empty{display:none}
 
-#attempts article{border-top:1px solid var(--line);padding:.75rem 0}#attempts h4,#attempts article>p{margin:.35rem 0}#attempts .recorded-answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.recorded-attempts article{border-top:1px solid var(--line);padding:.75rem 0}
+.recorded-attempts h5,.recorded-attempts article>p{margin:.35rem 0}
+.recorded-attempts h5{font-size:1rem}
+.recorded-attempts .recorded-answer{white-space:pre-wrap;overflow-wrap:anywhere}

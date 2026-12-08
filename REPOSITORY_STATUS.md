@@ -12,7 +12,7 @@ The producer maintainer owns source, graph, runtime and deployment checks. Each 
 
 ## CUR-02 — Practitioner evaluation
 
-Open. With consent, record participants’ blind responses and criterion marks. Classroom impact needs direct evidence. Three local models completed all 84 role questions. Each walkthrough includes the observed answers, scores and a recommendation. [Evaluation guide](docs/evaluation.md)
+Open. With consent, record participants’ blind responses and criterion marks. Classroom impact needs direct evidence. Five local models completed all 84 role questions. The collection includes matched first answers and separately identified Qwen3 revisions. Each walkthrough includes the observed answers, scores and a recommendation. [Evaluation guide](docs/evaluation.md)
 
 ## CUR-03 — Historical interoperability
 
