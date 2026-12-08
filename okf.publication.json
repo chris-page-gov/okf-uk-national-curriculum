@@ -441,10 +441,17 @@
       "paths": [
         "web/**",
         "index.html",
-        "walkthrough.html"
+        "walkthrough.html",
+        "walkthroughs.html",
+        "evaluation.html",
+        "source/editorial/walkthroughs.json",
+        "source/editorial/worked-answers.json",
+        "scripts/walkthroughs.py",
+        "data/walkthrough*"
       ],
       "command_ids": [
-        "build-editorial"
+        "build-editorial",
+        "build-walkthroughs"
       ]
     },
     {
@@ -453,10 +460,14 @@
         "application"
       ],
       "paths": [
-        "scripts/browser_check.cjs"
+        "scripts/browser_check.cjs",
+        "scripts/walkthrough_browser.cjs",
+        "package.json",
+        "package-lock.json"
       ],
       "command_ids": [
-        "verify-browser"
+        "verify-browser",
+        "test-walkthroughs"
       ]
     },
     {
@@ -595,6 +606,33 @@
         "network": "none",
         "mutates": "generated-only",
         "timeout_minutes": 3
+      },
+      {
+        "id": "build-walkthroughs",
+        "kind": "build",
+        "planes": [
+          "application"
+        ],
+        "command": "uv run --locked python scripts/walkthroughs.py",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "test-walkthroughs",
+        "kind": "verify",
+        "planes": [
+          "browser",
+          "application"
+        ],
+        "command": "npm test",
+        "source": "docs/maintainer.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
       }
     ]
   },
@@ -616,7 +654,11 @@
       "web/**",
       "profiles/**",
       "okf-explorer.json",
-      "okf-bundle.json"
+      "okf-bundle.json",
+      "Makefile",
+      "package*.json",
+      "walkthroughs.html",
+      "okf-bundle.yamlld"
     ],
     "documentation_paths": [
       "README.md",
@@ -639,9 +681,13 @@
     "unknown_path_policy": "full-suite",
     "browser": {
       "ordinary": {
-        "policy": "not-applicable",
-        "engines": [],
-        "command_ids": []
+        "policy": "installed-chrome",
+        "engines": [
+          "chrome"
+        ],
+        "command_ids": [
+          "test-walkthroughs"
+        ]
       },
       "cross_engine": {
         "policy": "not-applicable",
@@ -704,6 +750,16 @@
           "Filter to computing at key stage 1.",
           "Open the misleading information descriptor.",
           "Inspect the example and its evidence citation."
+        ]
+      },
+      {
+        "id": "persona-walkthroughs",
+        "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html",
+        "expected_identity": "90 persona and baseline questions",
+        "steps": [
+          "Open each story and its worked relationship in desktop and mobile Chrome.",
+          "Narrow the whole graph and follow one assertion to its pinned source.",
+          "Reload the bookmark and check the selected facets, pagination and empty state."
         ]
       }
     ],

@@ -40,7 +40,23 @@ async def check():
         )
         assert trail["path"][0]["direction"] == "in"
         assert value["source"][0]["x-sha256"] and "#L" in value["source"][0]["resource"]
+        questions = await call("list_curriculum_questions")
+        assert len({case["id"] for case in questions["cases"]}) == 90
+        worked = await call("read_curriculum_walkthrough", case_id="P-PUPIL_KS1-COR")
+        assert worked["source_revision"] == search["source_revision"]
+        assert (
+            "5 to 7" in worked["worked_answer"]
+            and worked["graph_record"] == "key-stage-1"
+        )
+        assert all(search["source_revision"] in url for url in worked["sources"])
+        assert (
+            await client.call_tool(
+                "read_curriculum_walkthrough", {"case_id": "missing"}
+            )
+        ).isError
         return {
+            "walkthroughs": len(questions["cases"]),
+            "worked_answer_checked": worked["case_id"],
             "status": "passed",
             "transport": "stdio",
             "tools": names,

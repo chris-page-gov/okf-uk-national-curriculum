@@ -2,6 +2,8 @@
 
 | Task | Where to start |
 | --- | --- |
+| Run the project as a single maintainer | [Local checks, PR and Pages verification](maintainer.md) |
+| Explore every constituent story, question and filtered graph | [Walkthrough guide](walkthroughs.md) |
 | Decide the next action and confirm its evidence | [Repository status](../REPOSITORY_STATUS.md) |
 | Find a change or release decision | [Changelog](../CHANGELOG.md) |
 | Reproduce the producer and inspect the acceptance evidence | [Verification](verification.md) |

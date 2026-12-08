@@ -1,0 +1,243 @@
+const byId = id => document.getElementById(id);
+const facetNames = {subject: 'Subject', stage: 'Key stage', year: 'Year group', type: 'Record type', status: 'Source status', tier: 'Pupil tier'};
+const facetKeys = Object.keys(facetNames);
+const pageSize = 5;
+let catalogue, records, graph, predicates, indices;
+const element = (tag, text) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const link = (label, href) => Object.assign(element('a', label), {href});
+const option = (value, text) => new Option(text, value);
+const human = text => text.replace(/([a-z])([A-Z])/g, '$1 $2');
+const facet = (row, key) => key === 'type' ? row[6] : row[3][key] || ['Unspecified'];
+const sourceBase = () => 'https://github.com/chris-page-gov/national-curriculum-dataset/blob/' + catalogue.source_revision + '/';
+const recordURL = slug => './?' + new URLSearchParams({id: slug});
+const english = new Intl.Collator('en-GB', {numeric: true});
+const count = value => value.toLocaleString('en-GB');
+
+async function load(path, sha) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error('Could not open ' + path);
+  const bytes = await response.arrayBuffer();
+  if (sha) {
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), byte => byte.toString(16).padStart(2, '0')).join('');
+    if (hash !== sha) throw Error('The edition checksum changed for ' + path);
+  }
+  if (path.endsWith('.gz')) return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function navigate(params) {
+  const url = new URL(location.href);
+  url.search = params.toString();
+  history.pushState(null, '', url);
+  render();
+}
+
+function selectCase(id) {
+  navigate(new URLSearchParams({case: id}));
+}
+
+function fillChoice(id, options, selected) {
+  const select = byId(id);
+  select.replaceChildren(...options);
+  select.value = selected;
+}
+
+function addStep(title, text, action, target) {
+  const li = element('li');
+  li.append(element('strong', title), element('p', text), link(action, target));
+  byId('steps').append(li);
+}
+
+function drawStory(item) {
+  byId('kind').textContent = item.persona + ' · ' + human(item.kind);
+  byId('heading').textContent = item.question;
+  byId('story').textContent = item.story;
+  byId('steps').replaceChildren();
+  addStep('Find the record', item.title, 'Open the worked record', recordURL(item.anchor));
+  addStep('Follow the relationship', item.read, 'Inspect the directed links', '#graph');
+  addStep('Check the edition', item.sources[0].split('#')[0], 'Inspect the publisher’s evidence', sourceBase() + item.sources[0]);
+  addStep('Use the evidence', item.question, 'Read the worked answer', '#worked');
+  byId('graphIntro').textContent = item.read;
+  byId('answer').textContent = item.answer;
+  // These links describe our teaching activity. Curriculum assertions are rendered separately.
+  const tree = element('ul');
+  tree.className = 'evidence-tree';
+  const root = element('li', item.persona), stories = element('ul'), story = element('li', item.story);
+  const questions = element('ul'), question = element('li', item.question), branches = element('ul');
+  for (const [label, href] of [
+    ['Worked record · ' + records[indices.get(item.anchor)][1], recordURL(item.anchor)],
+    ...item.sources.map(path => ['Cited source · ' + path, sourceBase() + path]),
+    ['Marking criteria', '#criteria'],
+  ]) {
+    const branch = element('li');
+    branch.append(link(label, href));
+    branches.append(branch);
+  }
+  question.append(branches); questions.append(question); story.append(questions);
+  stories.append(story); root.append(stories); tree.append(root);
+  byId('argument').replaceChildren(tree);
+  const sources = byId('sources');
+  sources.replaceChildren();
+  for (const path of item.sources) {
+    const li = element('li');
+    li.append(link(path, sourceBase() + path));
+    sources.append(li);
+  }
+  byId('criteria').replaceChildren(...item.criteria.map((value, index) => element('li', value + ' · up to ' + (2 * item.weights[index]) + ' points')));
+  byId('taskLink').href = 'evaluation.html?' + new URLSearchParams({case: item.id});
+}
+
+function endpoint(index) {
+  const [id, label, kind] = records[index];
+  const node = element('span');
+  node.className = 'node';
+  const focus = new URLSearchParams(location.search);
+  focus.set('focus', id); focus.set('scope', 'focus'); focus.set('predicate', ''); focus.delete('page');
+  const pivot = link('Explore its neighbours', 'walkthroughs.html?' + focus + '#graph');
+  pivot.className = 'pivot';
+  pivot.setAttribute('aria-label', 'Explore neighbours of ' + label);
+  node.append(element('small', human(kind)), link(label, recordURL(id)), pivot);
+  return node;
+}
+
+function drawTriple([source, property, target]) {
+  const predicate = graph.predicates[property];
+  const row = element('li'), flow = element('div'), rel = element('span', predicates[predicate].label);
+  flow.className = 'graph-endpoints';
+  rel.className = 'relation';
+  rel.setAttribute('aria-label', 'Directed relationship: ' + predicates[predicate].label);
+  flow.append(endpoint(source), rel, endpoint(target));
+  const params = new URLSearchParams({id: records[source][0], direction: 'out', predicate, other: records[target][0]});
+  const proof = link('Inspect this assertion and its source', './?' + params + '#assertion');
+  proof.className = 'proof';
+  row.append(flow, proof);
+  return row;
+}
+
+function drawGraph(item, params) {
+  const scope = params.get('scope') === 'all' ? 'all' : 'focus';
+  const focus = indices.has(params.get('focus')) ? params.get('focus') : item.anchor;
+  const anchor = indices.get(focus);
+  byId('focusLine').replaceChildren();
+  if (scope === 'focus') byId('focusLine').append('Focus record · ', link(records[anchor][1], recordURL(focus)));
+  const edges = scope === 'all' ? graph.edges : graph.edges.filter(([s, , t]) => s === anchor || t === anchor);
+  const available = new Set(edges.map(edge => graph.predicates[edge[1]]));
+  const chosen = params.has('predicate') ? params.get('predicate') : item.predicate;
+  const predicate = available.has(chosen) ? chosen : '';
+  fillChoice('predicate', [option('', 'All relationships'), ...[...available].sort().map(key => option(key, predicates[key].label))], predicate);
+  byId('scope').value = scope;
+  const rule = ['source','target','both','either'].includes(params.get('edgeRule')) ? params.get('edgeRule') : 'either';
+  byId('edgeRule').value = rule;
+  const filters = new Map();
+  for (const key of facetKeys) {
+    const values = new Set(params.getAll(key));
+    const group = byId(key);
+    for (const input of group.querySelectorAll('input')) input.checked = values.has(input.value);
+    if (values.size) { filters.set(key, values); group.open = true; }
+    group.querySelector('summary').textContent = facetNames[key] + (values.size ? ' (' + values.size + ')' : '');
+  }
+  const words = (params.get('q') || '').trim().toLocaleLowerCase('en-GB').split(/\s+/).filter(Boolean);
+  byId('q').value = params.get('q') || '';
+  if (filters.size || words.length) byId('more').open = true;
+  const match = filters.size || words.length ? records.map(row => {
+    const text = [row[0],row[1],row[5]].join(' ').toLocaleLowerCase('en-GB');
+    return words.every(word => text.includes(word)) && [...filters].every(([key, values]) => facet(row, key).some(value => values.has(value)));
+  }) : null;
+  const selected = edges.filter(([s,p,t]) => {
+    if (predicate && graph.predicates[p] !== predicate) return false;
+    if (!match) return true;
+    if (rule === 'source') return match[s];
+    if (rule === 'target') return match[t];
+    return rule === 'both' ? match[s] && match[t] : match[s] || match[t];
+  });
+  const pages = Math.ceil(selected.length / pageSize);
+  const number = Math.max(1, Math.min(Number.parseInt(params.get('page'), 10) || 1, pages));
+  const shown = selected.slice((number - 1) * pageSize, number * pageSize);
+  byId('count').textContent = selected.length ? count(selected.length) + ' ' + (selected.length === 1 ? 'relationship' : 'relationships') + ' · page ' + count(number) + ' of ' + count(pages) : 'No relationships match these filters.';
+  byId('links').replaceChildren(...shown.map(drawTriple));
+  const pager = byId('pages');
+  pager.replaceChildren();
+  for (const [label, next] of [['Previous', number - 1], ['Next', number + 1]]) {
+    if (next < 1 || next > pages) continue;
+    const button = element('button', label);
+    button.type = 'button';
+    button.addEventListener('click', () => {params.set('page', next); navigate(params); byId('count').focus();});
+    pager.append(button);
+  }
+}
+
+function render() {
+  const params = new URLSearchParams(location.search);
+  const item = params.has('case') ? catalogue.cases.find(c => c.id === params.get('case')) : catalogue.cases[0];
+  if (!item) {
+    byId('guide').hidden = true;
+    byId('load').replaceChildren('Unknown question. ',link('Open the first walkthrough','walkthroughs.html'));
+    byId('load').hidden = false;
+    return;
+  }
+  byId('load').hidden = true;
+  byId('guide').hidden = false;
+  byId('role').value = item.persona;
+  fillChoice('case', catalogue.cases.filter(c => c.persona === item.persona).map(c => option(c.id, human(c.kind) + ' · ' + c.question)), item.id);
+  drawStory(item);
+  drawGraph(item, params);
+}
+
+async function start() {
+  catalogue = await load('data/walkthroughs.json');
+  [records, graph, predicates] = await Promise.all([load('data/search.json', catalogue.search_sha256), load(catalogue.edges, catalogue.sha256), load('data/predicates.json')]);
+  indices = new Map(records.map((r, i) => [r[0], i]));
+  const roles = [...new Set(catalogue.cases.map(c => c.persona))].sort(english.compare);
+  fillChoice('role', roles.map(r => option(r, r)), roles[0]);
+  for (const key of facetKeys) {
+    const values = [...new Set(records.flatMap(row => facet(row, key)))].sort(english.compare);
+    const group = element('details');
+    group.id = key;
+    group.append(element('summary', facetNames[key]));
+    const box = element('fieldset');
+    box.setAttribute('aria-label', facetNames[key]);
+    for (const value of values) {
+      const label = element('label');
+      const input = element('input');
+      Object.assign(input, {type: 'checkbox', name: key, value});
+      label.append(input, document.createTextNode(human(value)));
+      box.append(label);
+    }
+    group.append(box);
+    byId('dimensions').append(group);
+  }
+  byId('role').addEventListener('change', e => selectCase(catalogue.cases.find(c => c.persona === e.target.value).id));
+  byId('case').addEventListener('change', e => selectCase(e.target.value));
+  byId('graph-filters').addEventListener('submit', event => event.preventDefault());
+  byId('graph-filters').addEventListener('change', e => {
+    const params = new URLSearchParams(location.search);
+    params.set('case', byId('case').value);
+    if (e.target.type === 'checkbox') {
+      params.delete(e.target.name);
+      for (const input of byId(e.target.name).querySelectorAll('input:checked')) params.append(input.name, input.value);
+    } else params.set(e.target.id, e.target.value);
+    if (e.target.id === 'scope') params.set('predicate', '');
+    params.delete('page');
+    navigate(params);
+  });
+  byId('resetGraph').addEventListener('click', () => {
+    byId('more').open = false;
+    for (const key of facetKeys) byId(key).open = false;
+    selectCase(byId('case').value);
+  });
+  byId('links').addEventListener('click', event => {
+    const pivot = event.target.closest('a.pivot');
+    if (!pivot || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(new URL(pivot.href).searchParams);
+    byId('graph-heading').tabIndex = -1; byId('graph-heading').focus();
+  });
+  byId('count').tabIndex = -1;
+  window.addEventListener('popstate', render);
+  render();
+}
+start().catch(error => {byId('load').hidden = false; byId('load').textContent = error.message;});

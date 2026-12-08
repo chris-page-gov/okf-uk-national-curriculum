@@ -1,0 +1,17 @@
+# Maintain the curriculum producer
+
+Use Python 3.12 and uv 0.13.4. The default check uses the locked Python and browser packages and installed Chrome. It needs no account, model or API key. Run it from the repository root.
+
+```sh
+uv sync --locked
+npm ci --ignore-scripts --no-audit --no-fund
+make check
+```
+
+Edit authored inputs in `source/` or `evaluation/`. The case IDs join upstream evidence, questions, worked answers, grades and public walkthrough URLs. Keep those identifiers stable. To add a case, supply its rubric, worked answer and graph focus. The builder rejects a missing case, unknown record or unsupported relationship. Historical answer receipts stay bound to the source revision that was put to the model. [Evaluation](evaluation.md)
+
+Build the generated projections with `make build EXPLORER_ROOT=/path/to/pinned/okf-explorer`. The Explorer revision and its dependency setup are in the verification guide. Open a feature branch and pull request. Update the changelog and relevant guides, inspect the diff and require the curriculum validation workflow to pass. A sole maintainer can perform the merge. [Reproduction guide](verification.md)
+
+Serve the producer with `python3 -m http.server 8765 --bind 127.0.0.1` and open `http://127.0.0.1:8765/walkthroughs.html`. Run the 90-case Chrome test with `node scripts/walkthrough_browser.cjs http://127.0.0.1:8765/`. The producer’s locked npm dependencies supply the browser library.
+
+GitHub Pages serves the committed default branch. After merging, wait for the deployment to report success and run `make verify-live REVISION=FULL_MERGE_SHA`. This compares served bytes against the exact Git commit and exercises both the producer and the public Explorer. Keep the results as release assets. [Verification details](verification.md)

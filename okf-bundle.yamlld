@@ -1,0 +1,31 @@
+'@context':
+  dcat: http://www.w3.org/ns/dcat#
+  dct: http://purl.org/dc/terms/
+  schema: https://schema.org/
+'@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-bundle.yamlld
+'@type': dcat:Dataset
+dct:title:
+  '@value': Draft national curriculum for England
+  '@language': en-GB
+dct:spatial:
+  '@id': https://www.wikidata.org/entity/Q21
+dct:source:
+  '@id': https://github.com/chris-page-gov/national-curriculum-dataset/tree/bbeadfe17683104f1cefe6bbd226fbb6de5a6870
+dct:conformsTo:
+  - '@id': https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md
+  - '@id': https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/
+dct:rights:
+  '@id': https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/LICENSE_DECISIONS.md
+dcat:landingPage:
+  '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/
+dcat:distribution:
+  - '@type': dcat:Distribution
+    dct:title: Complete Explorer projection
+    dcat:accessURL:
+      '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json
+  - '@type': dcat:Distribution
+    dct:title: Source-faithful RDF distributions
+    dcat:accessURL:
+      '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/data/rdf-sources.json
+schema:subjectOf:
+  '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html

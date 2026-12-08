@@ -1,0 +1,124 @@
+// Run all registered questions through installed Chrome using local or public bytes.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { once } = require('node:events');
+const { chromium, expect } = require('@playwright/test');
+
+async function localServer() {
+  const code = [
+    'from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer',
+    'server = ThreadingHTTPServer(("127.0.0.1", 0), SimpleHTTPRequestHandler)',
+    'print(server.server_port, flush=True)',
+    'server.serve_forever()',
+  ].join('\n');
+  const process = spawn('python3', ['-c', code], {cwd: path.resolve(__dirname, '..'), stdio: ['ignore','pipe','ignore']});
+  const [data] = await once(process.stdout, 'data');
+  const port = Number(String(data).trim());
+  assert(Number.isInteger(port) && port > 0);
+  return {url: 'http://127.0.0.1:' + port + '/', close: () => process.kill()};
+}
+
+async function check(page, site, report) {
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  const url = new URL('walkthroughs.html', site);
+  const response = await page.request.get(new URL('data/walkthroughs.json', site).href);
+  assert.equal(response.status(), 200);
+  const {cases} = await response.json();
+  assert.equal(cases.length, 90);
+  await page.goto(url.href);
+  await expect(page.locator('#guide')).toBeVisible();
+  const observed = [];
+  for (const c of cases) {
+    if (await page.locator('#role').inputValue() !== c.persona) await page.locator('#role').selectOption(c.persona);
+    await page.locator('#case').selectOption(c.id);
+    await expect(page.locator('#heading')).toHaveText(c.question);
+    await expect(page.locator('#answer')).toHaveText(c.answer);
+    await expect(page.locator('#story')).toHaveText(c.story);
+    await expect(page.locator('#steps li')).toHaveCount(4);
+    await expect(page.locator('#argument a')).toHaveCount(c.sources.length + 2);
+    await expect(page.locator('#criteria li')).toHaveCount(3);
+    await expect(page.locator('#sources a')).toHaveCount(c.sources.length);
+    await expect(page.locator('#taskLink')).toHaveAttribute('href','evaluation.html?case=' + c.id);
+    assert.equal(await page.locator('#predicate').inputValue(), c.predicate);
+    const rows = page.locator('#links li');
+    const size = await rows.count();
+    assert(size > 0 && size <= 5);
+    const proofs = await rows.locator('a.proof').evaluateAll(anchors => anchors.map(a => a.href));
+    assert(proofs.every(href => {
+      const p = new URL(href).searchParams;
+      return p.get('predicate') === c.predicate && [p.get('id'), p.get('other')].includes(c.anchor);
+    }));
+    observed.push(c.id);
+  }
+  const selection = 'P-SUBJECT_EDITOR-APP';
+  await page.goto(url.href + '?case=' + selection);
+  await expect(page.locator('#count')).toContainText('1 relationship');
+  await page.locator('#links li .pivot').last().click();
+  assert(new URL(page.url()).searchParams.has('focus'));
+  await expect(page.locator('#focusLine')).toContainText('classify future outcomes');
+  await page.goBack();
+  await page.locator('#links .proof').first().click();
+  await expect(page.locator('#assertion a').first()).toHaveAttribute('href', /bbeadfe17683104f1cefe6bbd226fbb6de5a6870.*#L/);
+  await page.goBack();
+  await expect(page.locator('#case')).toHaveValue(selection);
+  await page.locator('#scope').selectOption('all');
+  await expect(page.locator('#count')).toContainText('38,918 relationships');
+  await page.getByRole('button', {name: 'Next', exact:true}).click();
+  await expect(page.locator('#count')).toContainText('page 2');
+  await page.locator('#more summary').first().click();
+  for (const [dimension, value] of [['subject','Mathematics'], ['year','Year 5']]) {
+    await page.locator('#' + dimension + ' summary').click();
+    await page.getByRole('checkbox', {name: value, exact:true}).check();
+  }
+  await page.locator('#predicate').selectOption('includesContentDescriptor');
+  await page.locator('#edgeRule').selectOption('both');
+  const filtered = await page.locator('#count').innerText();
+  assert(/^[1-9]/.test(filtered));
+  const bookmark = page.url();
+  await page.reload();
+  await expect(page.locator('#count')).toHaveText(filtered);
+  await expect(page.getByRole('checkbox', {name: 'Year 5', exact:true})).toBeChecked();
+  await page.getByRole('checkbox', {name: 'Year 6', exact:true}).check();
+  assert.deepEqual(new URL(page.url()).searchParams.getAll('year'), ['Year 5', 'Year 6']);
+  await page.locator('#q').fill('unmatched-record-zz99');
+  await page.locator('#q').press('Tab');
+  await expect(page.locator('#count')).toContainText('No relationships');
+  await page.getByRole('button', {name:'Restore worked view'}).click();
+  await expect(page.locator('#count')).toContainText('1 relationship');
+  await page.locator('#graph').scrollIntoViewIfNeeded();
+  const desktop = await page.locator('#links li').first().locator('.node').evaluateAll(nodes => nodes.map(node => ({x:node.offsetLeft,y:node.offsetTop})));
+  assert(desktop[1].x > desktop[0].x);
+  if (report) await page.locator('#graph').screenshot({path: path.join(path.dirname(report),'walkthrough-desktop.png')});
+  await page.setViewportSize({width:390, height:844});
+  const mobile = await page.locator('#links li').first().locator('.node').evaluateAll(nodes => nodes.map(node => ({x:node.offsetLeft,y:node.offsetTop})));
+  assert(mobile[1].y > mobile[0].y);
+  for (const c of cases) {
+    await page.locator('#role').selectOption(c.persona);
+    await page.locator('#case').selectOption(c.id);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile overflow ' + c.id);
+  }
+  if (report) await page.locator('#graph').screenshot({path: path.join(path.dirname(report),'walkthrough-mobile.png')});
+  await page.goto(url.href + '?case=does-not-exist');
+  await expect(page.locator('#load')).toContainText('Unknown question');
+  assert.deepEqual(errors, []);
+  return {status:'passed', source:site, questions:observed, checked:observed.length, mobile_width:390,
+    cases_without_horizontal_overflow:cases.length, complete_graph_edges:38918, sample_bookmark:bookmark,
+    filtered_result:filtered, assertion_verified:true, console_errors:errors};
+}
+async function main() {
+  const [target='--local', report] = process.argv.slice(2);
+  const server = target === '--local' ? await localServer() : null;
+  let browser;
+  try {
+    browser = await chromium.launch({channel:'chrome'});
+    const page = await browser.newPage({viewport:{width:1280,height:900}});
+    const result = await check(page, server?.url || target, report);
+    if (report) fs.writeFileSync(report, JSON.stringify(result, null, 2) + '\n');
+    console.log(result.checked + ' question journeys passed on desktop and mobile; ' + result.filtered_result);
+  } finally {try { await browser?.close(); } finally { server?.close(); }}
+}
+main().catch(error => {console.error(error); process.exitCode=1;});

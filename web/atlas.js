@@ -138,6 +138,10 @@ async function detail(row, ticket) {
 }
 async function render() {
   const ticket=++token,p=new URLSearchParams(location.search),q=p.get('q')||'';
+  const graphParams = new URLSearchParams({scope:'all',predicate:''});
+  for (const key of ['q', ...Object.keys(facets)]) for (const value of p.getAll(key)) graphParams.append(key, value);
+  find('filteredGraph').href = 'walkthroughs.html?' + graphParams;
+  find('filteredGraph').hidden = p.has('id');
   find('query').value=q;
   for (const input of document.querySelectorAll('input[type=checkbox]')) {
     input.checked=p.getAll(input.name).includes(input.value);

@@ -2,7 +2,7 @@
   "schema": "okf-release-evidence-compatibility-result.v1",
   "producer": {
     "name": "okf-uk-national-curriculum",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "compatibility": "compatible",
   "release_readiness": "not-assessed",

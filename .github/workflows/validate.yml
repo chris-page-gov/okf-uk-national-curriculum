@@ -20,12 +20,7 @@ jobs:
         run: uv run --locked --script scripts/check_producer_tracking.py
       - name: Install the locked producer environment
         run: uv sync --locked --python 3.12
-      - name: Check the producer code
-        run: uv run --locked ruff check scripts --exclude check_producer_tracking.py
-      - name: Verify the graph, every source RDF file and both reader projections
-        run: |
-          uv run --locked python scripts/check.py
-          uv run --locked python scripts/source_graphs.py
-          uv run --locked python scripts/check_mcp.py
-          uv run --locked python scripts/check_evaluation.py
-          uv run --locked python scripts/release_checks.py
+      - name: Install the locked browser libraries
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run the same checks as the maintainer
+        run: make check

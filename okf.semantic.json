@@ -19,7 +19,9 @@
       "source/editorial/learning.yamlld",
       "source/editorial/standards.yamlld",
       "evaluation/persona-cases.json",
-      "evaluation/cases.json"
+      "evaluation/cases.json",
+      "source/editorial/walkthroughs.json",
+      "source/editorial/worked-answers.json"
     ],
     "outputs": [
       {
@@ -129,6 +131,12 @@
         "role": "semantic-yaml-ld",
         "generated": false,
         "required": true
+      },
+      {
+        "path": "okf-bundle.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": false,
+        "required": true
       }
     ],
     "context_policy": "pinned-local-contexts-no-browser-remote-expansion",
@@ -170,10 +178,12 @@
       "uv run --locked python scripts/build.py",
       "uv run --locked python scripts/build_explorer.py --explorer ../okf-explorer",
       "uv run --locked python scripts/editorial.py",
-      "uv run --locked python scripts/evaluation_graph.py"
+      "uv run --locked python scripts/evaluation_graph.py",
+      "uv run --locked python scripts/walkthroughs.py"
     ],
     "check": [
-      "uv run --locked python scripts/check.py"
+      "uv run --locked python scripts/check.py",
+      "uv run --locked python scripts/walkthroughs.py --check"
     ]
   },
   "reader": {

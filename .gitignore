@@ -17,3 +17,5 @@ release-assurance/tmp/
 
 # Trial keys stay with the evaluator until marking and adjudication are complete.
 evaluation/blind-key-*.json
+
+node_modules/

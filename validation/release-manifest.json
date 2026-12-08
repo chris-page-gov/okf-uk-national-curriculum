@@ -1,21 +1,21 @@
 {
   "producer": {
     "name": "okf-uk-national-curriculum",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
   "artifacts": [
     {
       "path": "validation/digests/control-plane.json",
-      "sha256": "3e71edce7ff28ce83c578db5f0858765e3a57876a4f5ccb1853d4b4e3a8882eb"
+      "sha256": "a8e04eea667fb93899da1261f48ca1b0ca7041ed4eb335da0358deda0443faca"
     },
     {
       "path": "validation/digests/data-plane.json",
-      "sha256": "f1b579a974ee17e5a53dbee46b08e8ee6712b0b23350e533e739f8a5a16a345e"
+      "sha256": "e649f0880cb015cd6fa7db88983d26cb5b33593ba2735ad4da796e6a8765852c"
     },
     {
       "path": "validation/digests/presentation-plane.json",
-      "sha256": "e8dbf72f65fda55c287f866f232822f89a6c189d2332c097e303707c41c96950"
+      "sha256": "9f3d873e1d7c0499fdf31ec7fd6596da05d52058ebaf35337588b7aa16783892"
     }
   ]
 }

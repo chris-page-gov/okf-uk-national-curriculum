@@ -23,6 +23,7 @@ uv run --locked python scripts/build.py
 uv run --locked python scripts/build_explorer.py --explorer ../okf-explorer
 uv run --locked python scripts/editorial.py
 uv run --locked python scripts/evaluation_graph.py
+uv run --locked python scripts/walkthroughs.py
 uv run --locked python scripts/check.py
 uv run --locked python scripts/check_mcp.py
 uv run --locked python scripts/check_evaluation.py
@@ -30,13 +31,13 @@ uv run --locked python scripts/release_checks.py
 uv run --locked python scripts/release_checks.py --compare /path/to/independent/rebuild
 ```
 
-For an independent rebuild, repeat the two build commands with `--out /path/to/independent/rebuild`. Use the same `--out` option for the editorial and evaluation graph builders. The comparison reads every generated file in the second directory and checks the two edition manifests. A changed source edition requires a new inventory and reviewed change to the corpus contract.
+For an independent rebuild, repeat the two build commands with `--out /path/to/independent/rebuild`. Use the same `--out` option for the editorial, evaluation graph and walkthrough builders. The comparison reads every generated file in the second directory and checks the two edition manifests. A changed source edition requires a new inventory and reviewed change to the corpus contract.
 
 The producer also runs Explorer’s `scripts/check_okf_03_source.py bundle --require-0.3`, `scripts/reconcile_okf_repositories.py --repo . --strict` and the domain profile and facet checkers from the pinned authoring kit. Run these with the dependencies and uv version in the Explorer lock. Its reconciler samples documents and relationships. The producer’s graph verifier checks the complete named graph. The semantic output contract uses the plain YAML-LD paths for cross-tool readability. Compressed copies are bound by the edition manifest.
 
 ## Browser and publication
 
-Install the pinned Explorer app dependencies with `pnpm --dir ../okf-explorer/apps/okf-explorer install --frozen-lockfile`. Use installed Chrome. Run `node scripts/browser_check.cjs` against the public atlas and Explorer, or supply the producer and Explorer base URLs and an optional receipt filename. Set `EXPLORER_ROOT` if the pinned Explorer is elsewhere. The checks inspect the full descriptor, follow an individual relationship to its source, open the compact fixture, exercise the weighted human observation export and collect browser errors.
+Install the producer’s locked browser libraries with `npm ci --ignore-scripts`. Use installed Chrome. Run `node scripts/browser_check.cjs` against the public atlas and Explorer, or supply the producer and Explorer base URLs and an optional receipt filename. The checks inspect the full descriptor, follow an individual relationship to its source, open the compact fixture, exercise the weighted human observation export and collect browser errors.
 
 Promote the exact committed files to the public default branch. GitHub Pages serves its root, with Jekyll disabled. Compare the Pages build revision with GitHub’s default-branch revision and compare the served descriptor and manifest SHA-256 values with the same Git objects. Exercise the public overview and record routes in a fresh browser. Run `uv run --locked python scripts/check_public.py FULL_GIT_REVISION` to verify the public branch, successful Pages deployment and served files including semantic shards. Keep observations with the release so a future change in the shared Explorer remains detectable.
 
