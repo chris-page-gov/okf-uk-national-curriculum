@@ -1,14 +1,14 @@
 {
   "schema": "okf-repository-publication-contract.v1",
-  "modified": "2026-11-29",
+  "modified": "2026-12-08",
   "locale": "en-GB",
   "time_zone": "Europe/London",
   "repository": {
-    "name": "okf-bundle",
-    "url": "https://example.invalid/replace-after-repository-review",
-    "role": "governed-producer",
-    "root_index": "README.md",
-    "lifecycle": "bootstrap"
+    "name": "okf-uk-national-curriculum",
+    "url": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+    "role": "large-corpus-producer",
+    "root_index": "bundle/index.md",
+    "lifecycle": "active"
   },
   "semantic_contract": {
     "path": "okf.semantic.json",
@@ -16,71 +16,180 @@
   },
   "source_families": [
     {
-      "id": "repository-foundations",
-      "label": "Repository foundations",
-      "description": "Authored bootstrap documentation awaiting domain review.",
-      "kind": "markdown-tree",
+      "id": "england-draft",
+      "label": "Draft national curriculum in England",
+      "description": "Department for Education consultation curriculum published as linked data by Oak National Academy.",
+      "kind": "rdf",
       "paths": [
-        "source/**",
-        "README.md",
-        "REPOSITORY_STATUS.md"
+        "source/upstream/**",
+        "source/inventory.json"
       ],
       "formats": [
+        "text/turtle",
+        "text/plain",
         "text/markdown"
       ],
+      "origin": "acquired",
+      "authority": "official",
+      "snapshot_policy": "immutable-checksummed",
+      "inventory": {
+        "method": "deterministic-file-inventory",
+        "manifest_path": "source/inventory.json",
+        "identity": [
+          "relative-path",
+          "sha256",
+          "bytes",
+          "source-version"
+        ]
+      },
+      "rights": {
+        "status": "mixed",
+        "evidence": [
+          "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/LICENSE_DECISIONS.md"
+        ]
+      },
+      "sensitivity": {
+        "status": "public-no-personal-data",
+        "assessment": "The pinned distribution describes proposed curricula and supporting vocabulary.",
+        "evidence": [
+          "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/source/inventory.json"
+        ]
+      },
+      "extraction": {
+        "mode": "deterministic-local",
+        "network_access": "prohibited",
+        "command_ids": [
+          "build-core"
+        ]
+      },
+      "invalidates": [
+        "source",
+        "semantic",
+        "runtime",
+        "documentation",
+        "application",
+        "browser",
+        "release",
+        "deployment"
+      ],
+      "limitations": [
+        "England consultation edition 0.1.0."
+      ]
+    },
+    {
+      "id": "editorial",
+      "label": "Independent teaching and evaluation material",
+      "description": "Authored learning activity, standards research and evaluation cases.",
+      "kind": "mixed",
+      "paths": [
+        "source/editorial/**",
+        "research/**",
+        "evaluation/**"
+      ],
+      "formats": [
+        "application/ld+yaml",
+        "text/markdown",
+        "application/json"
+      ],
       "origin": "authored",
-      "authority": "not-assessed",
-      "snapshot_policy": "pinned-revision",
+      "authority": "editorial",
+      "snapshot_policy": "immutable-checksummed",
       "inventory": {
         "method": "pinned-source-register",
         "manifest_path": "source/README.md",
         "identity": [
           "relative-path",
-          "source-identifier"
+          "source-version"
         ]
       },
       "rights": {
-        "status": "not-evaluated",
-        "evidence": []
+        "status": "restricted",
+        "evidence": [
+          "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/LICENSE_DECISIONS.md"
+        ]
       },
       "sensitivity": {
-        "status": "not-assessed",
-        "assessment": "Domain content has not been admitted to the bootstrap.",
-        "evidence": []
+        "status": "public-no-personal-data",
+        "assessment": "The evaluation contains synthetic roles, public source material and labelled client responses.",
+        "evidence": [
+          "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/docs/evaluation.md"
+        ]
       },
       "extraction": {
-        "mode": "none",
+        "mode": "deterministic-local",
         "network_access": "prohibited",
-        "command_ids": [],
-        "limitations": [
-          "Acquisition and generation remain disabled."
+        "command_ids": [
+          "build-editorial"
         ]
       },
       "invalidates": [
         "source",
-        "documentation"
+        "semantic",
+        "runtime",
+        "documentation",
+        "application",
+        "browser",
+        "release",
+        "deployment"
       ],
       "limitations": [
-        "Replace this family with reviewed domain inputs before enabling CI or publication."
+        "Teacher and learner review is open."
       ]
     }
   ],
   "boundaries": {
     "authored": [
       {
-        "path": "source/**",
-        "role": "content",
-        "source_family_id": "repository-foundations"
+        "path": "source/upstream/**",
+        "role": "source-envelope"
+      },
+      {
+        "path": "source/inventory.json",
+        "role": "source-register"
+      },
+      {
+        "path": "source/explorer-lock.json",
+        "role": "source-register"
+      },
+      {
+        "path": "source/editorial/**",
+        "role": "content"
+      },
+      {
+        "path": "research/**",
+        "role": "content"
+      },
+      {
+        "path": "evaluation/**",
+        "role": "content"
+      },
+      {
+        "path": "web/**",
+        "role": "content"
+      },
+      {
+        "path": "index.html",
+        "role": "content"
+      },
+      {
+        "path": "domain-profile/**",
+        "role": "profile"
+      },
+      {
+        "path": "profiles/**",
+        "role": "schema"
+      },
+      {
+        "path": "scripts/**",
+        "role": "generator"
+      },
+      {
+        "path": "docs/**",
+        "role": "documentation"
       },
       {
         "path": "README.md",
-        "role": "documentation",
-        "source_family_id": "repository-foundations"
-      },
-      {
-        "path": "REPOSITORY_STATUS.md",
-        "role": "documentation",
-        "source_family_id": "repository-foundations"
+        "role": "documentation"
       },
       {
         "path": "CHANGELOG.md",
@@ -99,19 +208,168 @@
         "role": "workflow"
       },
       {
-        "path": "docs/**",
-        "role": "documentation"
-      },
-      {
-        "path": "scripts/check_producer_tracking.py",
-        "role": "test"
-      },
-      {
-        "path": "scripts/check_producer_tracking.py.lock",
-        "role": "test"
+        "path": "LICENSE_DECISIONS.md",
+        "role": "policy"
       }
     ],
-    "generated": []
+    "generated": [
+      {
+        "path": "bundle/**",
+        "role": "other",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-core"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "data/linked/**",
+        "role": "semantic-shards",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-core"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "data/rdf/**",
+        "role": "semantic-shards",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-core"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "data/manifest.json",
+        "role": "checksum-manifest",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-core"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "data/records/**",
+        "role": "explorer-runtime",
+        "plane": "runtime",
+        "required": true,
+        "build_command_ids": [
+          "build-core"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "data/search/**",
+        "role": "search-index",
+        "plane": "runtime",
+        "required": true,
+        "build_command_ids": [
+          "build-explorer"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "data/explorer/**",
+        "role": "explorer-runtime",
+        "plane": "runtime",
+        "required": true,
+        "build_command_ids": [
+          "build-explorer"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "okf-explorer.json",
+        "role": "explorer-runtime",
+        "plane": "runtime",
+        "required": true,
+        "build_command_ids": [
+          "build-explorer"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "okf-bundle.json",
+        "role": "explorer-runtime",
+        "plane": "runtime",
+        "required": true,
+        "build_command_ids": [
+          "build-core"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "walkthrough.html",
+        "role": "site",
+        "plane": "application",
+        "required": true,
+        "build_command_ids": [
+          "build-editorial"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "examples/learning.jsonld",
+        "role": "semantic-json-ld",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-editorial"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "examples/personas.yamlld",
+        "role": "semantic-yaml-ld",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-evaluation"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      },
+      {
+        "path": "examples/personas.jsonld",
+        "role": "semantic-json-ld",
+        "plane": "semantic",
+        "required": true,
+        "build_command_ids": [
+          "build-evaluation"
+        ],
+        "check_command_ids": [
+          "check-graph"
+        ]
+      }
+    ]
   },
   "planes": [
     {
@@ -143,6 +401,89 @@
         "check-scaffold",
         "check-tracking"
       ]
+    },
+    {
+      "id": "semantic",
+      "depends_on": [
+        "source"
+      ],
+      "paths": [
+        "bundle/**",
+        "data/linked/**",
+        "data/rdf/**"
+      ],
+      "command_ids": [
+        "build-core",
+        "check-graph",
+        "build-evaluation"
+      ]
+    },
+    {
+      "id": "runtime",
+      "depends_on": [
+        "semantic"
+      ],
+      "paths": [
+        "data/explorer/**",
+        "data/search/**",
+        "okf-explorer.json"
+      ],
+      "command_ids": [
+        "build-explorer",
+        "check-graph"
+      ]
+    },
+    {
+      "id": "application",
+      "depends_on": [
+        "runtime"
+      ],
+      "paths": [
+        "web/**",
+        "index.html",
+        "walkthrough.html"
+      ],
+      "command_ids": [
+        "build-editorial"
+      ]
+    },
+    {
+      "id": "browser",
+      "depends_on": [
+        "application"
+      ],
+      "paths": [
+        "scripts/browser_check.cjs"
+      ],
+      "command_ids": [
+        "verify-browser"
+      ]
+    },
+    {
+      "id": "release",
+      "depends_on": [
+        "runtime",
+        "browser"
+      ],
+      "paths": [
+        "validation/**"
+      ],
+      "command_ids": [
+        "verify-browser"
+      ]
+    },
+    {
+      "id": "deployment",
+      "depends_on": [
+        "release"
+      ],
+      "paths": [
+        ".nojekyll",
+        "index.html"
+      ],
+      "command_ids": [
+        "verify-browser"
+      ]
     }
   ],
   "tooling": {
@@ -173,6 +514,87 @@
         "network": "dependency-install",
         "mutates": "none",
         "timeout_minutes": 5
+      },
+      {
+        "id": "build-core",
+        "kind": "build",
+        "planes": [
+          "semantic"
+        ],
+        "command": "uv run --locked python scripts/build.py",
+        "source": "docs/verification.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 20
+      },
+      {
+        "id": "build-explorer",
+        "kind": "build",
+        "planes": [
+          "runtime"
+        ],
+        "command": "uv run --locked python scripts/build_explorer.py --explorer ../okf-explorer",
+        "source": "docs/verification.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 20
+      },
+      {
+        "id": "build-editorial",
+        "kind": "build",
+        "planes": [
+          "application"
+        ],
+        "command": "uv run --locked python scripts/editorial.py",
+        "source": "docs/verification.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 20
+      },
+      {
+        "id": "check-graph",
+        "kind": "check",
+        "planes": [
+          "semantic",
+          "runtime"
+        ],
+        "command": "uv run --locked python scripts/check.py",
+        "source": "docs/verification.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 20
+      },
+      {
+        "id": "verify-browser",
+        "kind": "verify",
+        "planes": [
+          "browser",
+          "deployment",
+          "release"
+        ],
+        "command": "node scripts/browser_check.cjs",
+        "source": "docs/verification.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "bounded-read",
+        "mutates": "none",
+        "timeout_minutes": 20
+      },
+      {
+        "id": "build-evaluation",
+        "kind": "build",
+        "planes": [
+          "semantic"
+        ],
+        "command": "uv run --locked python scripts/evaluation_graph.py",
+        "source": "docs/verification.md",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "generated-only",
+        "timeout_minutes": 3
       }
     ]
   },
@@ -185,7 +607,16 @@
       "okf.publication.json",
       "docs/**",
       "scripts/check_producer_tracking.py",
-      "scripts/check_producer_tracking.py.lock"
+      "scripts/check_producer_tracking.py.lock",
+      "bundle/**",
+      "data/**",
+      "scripts/**",
+      "domain-profile/**",
+      "evaluation/**",
+      "web/**",
+      "profiles/**",
+      "okf-explorer.json",
+      "okf-bundle.json"
     ],
     "documentation_paths": [
       "README.md",
@@ -199,11 +630,13 @@
     "unknown_path_policy": "fail-closed"
   },
   "ci": {
-    "provider": "none",
-    "workflow_paths": [],
-    "impact_routing": "not-applicable",
-    "parallelism": "not-applicable",
-    "unknown_path_policy": "not-applicable",
+    "provider": "github-actions",
+    "workflow_paths": [
+      ".github/workflows/validate.yml"
+    ],
+    "impact_routing": "full-suite",
+    "parallelism": "serial",
+    "unknown_path_policy": "full-suite",
     "browser": {
       "ordinary": {
         "policy": "not-applicable",
@@ -222,28 +655,56 @@
     }
   },
   "publication": {
-    "mode": "none",
-    "scope": "unpublished",
+    "mode": "manual",
+    "scope": "public-release",
     "authority": {
-      "decision": "Publication is disabled until repository and domain review.",
+      "decision": "The repository owner requested public publication of this independent first edition.",
       "evidence_paths": [
         "REPOSITORY_STATUS.md"
       ]
     },
     "candidate_policy": "promote-exact-assured-bytes-without-rebuild",
-    "targets": []
+    "targets": [
+      {
+        "id": "pages",
+        "kind": "github-pages",
+        "workflow_path": "docs/verification.md",
+        "public_base_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/",
+        "exact_commit_required": true,
+        "promote_without_rebuild": true
+      }
+    ]
   },
   "verification": {
-    "required": false,
-    "browser": "not-applicable",
-    "exact_commit_required": false,
-    "identity_checks": [],
-    "journeys": [],
-    "console_policy": "not-applicable",
-    "command_ids": []
+    "required": true,
+    "browser": "real-browser",
+    "exact_commit_required": true,
+    "identity_checks": [
+      "commit",
+      "descriptor",
+      "snapshot",
+      "sha256",
+      "record-count",
+      "route"
+    ],
+    "journeys": [
+      {
+        "id": "ks1-computing",
+        "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/",
+        "expected_identity": "England consultation draft, 7,932 curriculum records",
+        "steps": [
+          "Filter to computing at key stage 1.",
+          "Open the misleading information descriptor.",
+          "Inspect the example and its evidence citation."
+        ]
+      }
+    ],
+    "console_policy": "no-errors",
+    "command_ids": [
+      "verify-browser"
+    ]
   },
   "limitations": [
-    "The placeholder repository URL, source family and command set must be replaced during review.",
-    "A schema-valid bootstrap does not authorise acquisition, generation, CI or publication."
+    "Deployment serves the checked static files from the default branch. Domain specialist and classroom trials use the separate evaluation harness."
   ]
 }

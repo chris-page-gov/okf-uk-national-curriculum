@@ -1,0 +1,14 @@
+PREFIX nat: <https://nationalcurriculum.uk/id/2028/>
+PREFIX curriculum: <https://nationalcurriculum.uk/def/natcurric/>
+SELECT ?descriptor ?descriptorStatus ?example ?exampleStatus
+WHERE {
+  nat:contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+    curriculum:isContentGroupOf nat:scheme-ks1-computing ;
+    curriculum:includesContentDescriptor ?descriptor .
+  ?descriptor curriculum:hasStatutoryStatus ?descriptorStatus .
+  OPTIONAL {
+    ?descriptor curriculum:hasExample ?example .
+    ?example curriculum:hasStatutoryStatus ?exampleStatus .
+  }
+}
+ORDER BY ?descriptor ?example

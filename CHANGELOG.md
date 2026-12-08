@@ -2,5 +2,22 @@
 
 ## Unreleased
 
-- Created a disabled OKF repository bootstrap with explicit semantic and
-  publication migration boundaries.
+Future source editions and verified changes will be recorded here.
+
+## Edition 0.1.0 — 8 December 2026
+
+- Published the complete named-record graph for the England 2028 consultation draft, with original Turtle, source-faithful YAML-LD and JSON-LD, OKF 0.3 Markdown and qualified evidence-bearing relationships.
+- Added the atlas, large-corpus Explorer delivery, worked key stage 1 computing activity, command-line and read-only MCP interfaces.
+- Added the persona inventory, blind questions, additive marking harness, international research and repeatable producer and consumer checks. [Coverage and evidence](docs/verification.md)
+
+## Repository foundations — 8 December 2026
+
+- Created a disabled OKF repository bootstrap with explicit semantic and publication migration boundaries. BOOT-01 records the review in the repository status.
+
+### Evaluation and evidence access
+
+- Added named audience and question IRIs, linked individual criteria and critical failures, selectable browser tasks, a local observation export, an annotated research graph and an executable SPARQL version of the worked question.
+- Added a captioned 21-second recording showing the search, source, example, classroom activity and browser evaluation.
+- Added per-relationship evidence in the atlas and task-specific marking criteria for discovery, application and correction. Each task links to its sources and marking rules in the persona graph.
+- Recorded a live MCP-to-model answer that reversed the status of a statement and its example, alongside the exact source evidence and its author-side marking.
+- Added labels for the Explorer’s synthetic format, topic and tag endpoints and checked the selected descriptor’s visible graph neighbourhood.

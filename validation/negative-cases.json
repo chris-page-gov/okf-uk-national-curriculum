@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+  "cases": [
+    "Verified source citation",
+    "Unknown record rejected",
+    "Incompatible filter gives no matches",
+    "Corrupt search index rejected"
+  ]
+}

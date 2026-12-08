@@ -1,0 +1,75 @@
+{
+  "schema": "okf-release-evidence-compatibility-profile.v1",
+  "title": "Curriculum evidence compatibility",
+  "purpose": "Verify the producer’s identity, plane digests and pinned rich relationship schema requirements.",
+  "producer": {
+    "name": "okf-uk-national-curriculum",
+    "version": "0.1.0"
+  },
+  "schemas": [
+    {
+      "filename": "relationship-route-locator-bucket.schema.json",
+      "sha256": "c174af26cd722d4e8eaded5011e072ac82689188a0b9665a2a6bfe49c2afe2eb",
+      "required_schema_values": [
+        {
+          "pointer": "/required",
+          "contains": [
+            "schema",
+            "generated_at"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "relationship-route-locator.schema.json",
+      "sha256": "c73dfcee889a0e34ae1ca59d3cf82919a6297e7db7b48d90ec718c1a6bc874a2",
+      "required_schema_values": [
+        {
+          "pointer": "/required",
+          "contains": [
+            "schema",
+            "generated_at"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "relationship-runtime-manifest.schema.json",
+      "sha256": "82c4e81fd7c3583e6dba2c68230049700ed5395d99c4b1b8cf4d1ab5c44d0e96",
+      "required_schema_values": [
+        {
+          "pointer": "/required",
+          "contains": [
+            "@id",
+            "schema"
+          ]
+        }
+      ]
+    },
+    {
+      "filename": "relationship-runtime-row.schema.json",
+      "sha256": "35e4a7634f45525fcb769a5aceced7defc986e98ae7cf50ca3c9ba59d95a9741",
+      "required_schema_values": [
+        {
+          "pointer": "/required",
+          "contains": [
+            "schema",
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "manifest_expectations": {
+    "producer_pointer": "/producer",
+    "equals": {
+      "/source_revision": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870"
+    },
+    "artifacts_pointer": "/artifacts",
+    "required_artifact_paths": [
+      "validation/digests/control-plane.json",
+      "validation/digests/data-plane.json",
+      "validation/digests/presentation-plane.json"
+    ]
+  }
+}

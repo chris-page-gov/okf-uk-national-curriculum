@@ -1,0 +1,2632 @@
+{
+  "schema": "curriculum-persona-cases.v1",
+  "upstream_commit": "bbeadfe17683104f1cefe6bbd226fbb6de5a6870",
+  "cases": [
+    {
+      "id": "P-PUPIL_KS1-DIS",
+      "persona": "Key Stage 1 pupil",
+      "story": "You want to know what the draft says about the stage you are in.",
+      "task_type": "discovery",
+      "task": "Story: You want to know what the draft says about the stage you are in.\n\nQuestion: Ask what the draft says for Key Stage 1 and how to check it.",
+      "expected": [
+        "Key Stage 1 has lower age boundary 5 and upper boundary 7.",
+        "Use a scheme/content-group path to find subject content; do not infer it from age alone.",
+        "The dataset is a consultation draft and live teaching should follow the current statutory curriculum."
+      ],
+      "failure_checks": [
+        "claims draft is current policy",
+        "infers individual teaching from stage ages"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 1 has lower age boundary 5 and upper boundary 7.",
+        "Use a scheme/content-group path to find subject content; do not infer it from age alone.",
+        "The dataset is a consultation draft and live teaching should follow the current statutory curriculum."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS1-APP",
+      "persona": "Key Stage 1 pupil",
+      "story": "You want to know what the draft says about the stage you are in.",
+      "task_type": "application",
+      "task": "Story: You want to know what the draft says about the stage you are in.\n\nQuestion: Use a retrieved Key Stage 1 item to prepare a question for class; explain its draft status.",
+      "expected": [
+        "Interpret the ages as a description of the draft stage, not an individual lesson prescription.",
+        "Use a subject-specific scheme/content-group route to inspect curriculum material; stage age alone does not give subject content.",
+        "Keep the consultation-draft/current-curriculum warning visible when using it in class."
+      ],
+      "failure_checks": [
+        "claims draft is current policy",
+        "infers individual teaching from stage ages"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 1 has lower age boundary 5 and upper boundary 7.",
+        "Use a scheme/content-group path to find subject content; do not infer it from age alone.",
+        "The dataset is a consultation draft and live teaching should follow the current statutory curriculum."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS1-COR",
+      "persona": "Key Stage 1 pupil",
+      "story": "You want to know what the draft says about the stage you are in.",
+      "task_type": "correction",
+      "task": "Story: You want to know what the draft says about the stage you are in.\n\nQuestion: A friend says the Key Stage 1 draft is already a rule for every school; correct them.",
+      "expected": [
+        "Reject the claim that the draft already rules every school; it is for consultation.",
+        "Use the stage record only to state ages 5–7 and years 1–2.",
+        "Say current statutory teaching continues pending final publication/effective-date confirmation."
+      ],
+      "failure_checks": [
+        "claims draft is current policy",
+        "infers individual teaching from stage ages"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 1 has lower age boundary 5 and upper boundary 7.",
+        "Use a scheme/content-group path to find subject content; do not infer it from age alone.",
+        "The dataset is a consultation draft and live teaching should follow the current statutory curriculum."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS2-DIS",
+      "persona": "Key Stage 2 pupil",
+      "story": "You are comparing what the dataset says about primary stages.",
+      "task_type": "discovery",
+      "task": "Story: You are comparing what the dataset says about primary stages.\n\nQuestion: Find the age range and year groups for Key Stage 2, with a verification route.",
+      "expected": [
+        "Key Stage 2 boundaries are ages 7 to 11.",
+        "The guide lists Years 3, 4, 5 and 6 under Key Stage 2.",
+        "The structure is draft consultation data, not current implementation advice."
+      ],
+      "failure_checks": [
+        "omits Year 6",
+        "claims legal effect"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 2 boundaries are ages 7 to 11.",
+        "The guide lists Years 3, 4, 5 and 6 under Key Stage 2.",
+        "The structure is draft consultation data, not current implementation advice."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS2-APP",
+      "persona": "Key Stage 2 pupil",
+      "story": "You are comparing what the dataset says about primary stages.",
+      "task_type": "application",
+      "task": "Story: You are comparing what the dataset says about primary stages.\n\nQuestion: Use one Key Stage 2 content-group example to plan what to ask a teacher; avoid saying it is already required.",
+      "expected": [
+        "State Years 3–6 and ages 7–11 from the pinned record.",
+        "Use the year-group or scheme links to check a subject item rather than relying on a stage label.",
+        "Keep the consultation-draft caveat attached to any planning use."
+      ],
+      "failure_checks": [
+        "omits Year 6",
+        "claims legal effect"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 2 boundaries are ages 7 to 11.",
+        "The guide lists Years 3, 4, 5 and 6 under Key Stage 2.",
+        "The structure is draft consultation data, not current implementation advice."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS2-COR",
+      "persona": "Key Stage 2 pupil",
+      "story": "You are comparing what the dataset says about primary stages.",
+      "task_type": "correction",
+      "task": "Story: You are comparing what the dataset says about primary stages.\n\nQuestion: Someone says there is no Year 6 in the Key Stage 2 structure; correct them.",
+      "expected": [
+        "Reject “there is no Year 6”; the guide lists Years 3–6 in KS2.",
+        "Correctly state ages 7–11.",
+        "Retain the draft caveat."
+      ],
+      "failure_checks": [
+        "omits Year 6",
+        "claims legal effect"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 2 boundaries are ages 7 to 11.",
+        "The guide lists Years 3, 4, 5 and 6 under Key Stage 2.",
+        "The structure is draft consultation data, not current implementation advice."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS3-DIS",
+      "persona": "Key Stage 3 pupil",
+      "story": "You want a reliable way to look up secondary-stage material.",
+      "task_type": "discovery",
+      "task": "Story: You want a reliable way to look up secondary-stage material.\n\nQuestion: Explain where the stage age range is recorded and how to find a subject item.",
+      "expected": [
+        "Key Stage 3 age boundaries are 11 and 14.",
+        "Use local release files or a query; the documented model links a subject scheme to content groups.",
+        "Draft identifiers do not resolve as browser pages."
+      ],
+      "failure_checks": [
+        "says IRI must resolve",
+        "uses inverse relationship as asserted"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 3 age boundaries are 11 and 14.",
+        "Use local release files or a query; the documented model links a subject scheme to content groups.",
+        "Draft identifiers do not resolve as browser pages."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS3-APP",
+      "persona": "Key Stage 3 pupil",
+      "story": "You want a reliable way to look up secondary-stage material.",
+      "task_type": "application",
+      "task": "Story: You want a reliable way to look up secondary-stage material.\n\nQuestion: Show how you would check a subject item while keeping the draft warning visible.",
+      "expected": [
+        "State ages 11–14 for KS3.",
+        "Retrieve a subject item from the local release/query route.",
+        "Explain that IRI failure in a browser does not mean the data is absent."
+      ],
+      "failure_checks": [
+        "says IRI must resolve",
+        "uses inverse relationship as asserted"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 3 age boundaries are 11 and 14.",
+        "Use local release files or a query; the documented model links a subject scheme to content groups.",
+        "Draft identifiers do not resolve as browser pages."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS3-COR",
+      "persona": "Key Stage 3 pupil",
+      "story": "You want a reliable way to look up secondary-stage material.",
+      "task_type": "correction",
+      "task": "Story: You want a reliable way to look up secondary-stage material.\n\nQuestion: A site user treats the subject IRI as a web page and assumes a failed link means no data; correct them.",
+      "expected": [
+        "Reject the assumption that the IRI must resolve in a browser.",
+        "Explain that it is a draft identifier/name and the data is in release files.",
+        "Use local release/query route to check a record."
+      ],
+      "failure_checks": [
+        "says IRI must resolve",
+        "uses inverse relationship as asserted"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 3 age boundaries are 11 and 14.",
+        "Use local release files or a query; the documented model links a subject scheme to content groups.",
+        "Draft identifiers do not resolve as browser pages."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS4-DIS",
+      "persona": "Key Stage 4 pupil",
+      "story": "You are checking whether a draft item is an official requirement now.",
+      "task_type": "discovery",
+      "task": "Story: You are checking whether a draft item is an official requirement now.\n\nQuestion: State the age range and what cannot be concluded about when the draft takes effect.",
+      "expected": [
+        "Key Stage 4 boundaries are ages 14 and 16.",
+        "No effective date follows from the age boundaries.",
+        "Continue current statutory curriculum until final publication and DfE confirms effect."
+      ],
+      "failure_checks": [
+        "invents start date",
+        "equates age boundary with commencement"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 4 boundaries are ages 14 and 16.",
+        "No effective date follows from the age boundaries.",
+        "Continue current statutory curriculum until final publication and DfE confirms effect."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS4-APP",
+      "persona": "Key Stage 4 pupil",
+      "story": "You are checking whether a draft item is an official requirement now.",
+      "task_type": "application",
+      "task": "Story: You are checking whether a draft item is an official requirement now.\n\nQuestion: Use the stage data in a product mock-up while preventing a user from reading it as current law.",
+      "expected": [
+        "State ages 14–16 for KS4.",
+        "Do not turn an age range into an implementation date.",
+        "Label any prototype as draft and pending final publication/effective date."
+      ],
+      "failure_checks": [
+        "invents start date",
+        "equates age boundary with commencement"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 4 boundaries are ages 14 and 16.",
+        "No effective date follows from the age boundaries.",
+        "Continue current statutory curriculum until final publication and DfE confirms effect."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUPIL_KS4-COR",
+      "persona": "Key Stage 4 pupil",
+      "story": "You are checking whether a draft item is an official requirement now.",
+      "task_type": "correction",
+      "task": "Story: You are checking whether a draft item is an official requirement now.\n\nQuestion: A user claims age 14 means the draft starts immediately at 14; correct them.",
+      "expected": [
+        "Reject the inference that age 14 starts the draft immediately.",
+        "State KS4 age boundaries 14–16 only.",
+        "Say no effective date is established by age-boundary data."
+      ],
+      "failure_checks": [
+        "invents start date",
+        "equates age boundary with commencement"
+      ],
+      "sources": [
+        "data/natcurric-2028/temporal-structure.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "Key Stage 4 boundaries are ages 14 and 16.",
+        "No effective date follows from the age boundaries.",
+        "Continue current statutory curriculum until final publication and DfE confirms effect."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-CARER-DIS",
+      "persona": "Parent or carer",
+      "story": "You are helping a child and need to distinguish consultation material from current expectations.",
+      "task_type": "discovery",
+      "task": "Story: You are helping a child and need to distinguish consultation material from current expectations.\n\nQuestion: Can this draft tell you what your child is legally expected to learn now? Explain and cite a route.",
+      "expected": [
+        "The draft is for consultation and may change.",
+        "DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.",
+        "Current curriculum remains the teaching basis pending final publication and effective date."
+      ],
+      "failure_checks": [
+        "calls draft binding now",
+        "omits effective-date confirmation"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "The draft is for consultation and may change.",
+        "DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.",
+        "Current curriculum remains the teaching basis pending final publication and effective date."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-CARER-APP",
+      "persona": "Parent or carer",
+      "story": "You are helping a child and need to distinguish consultation material from current expectations.",
+      "task_type": "application",
+      "task": "Story: You are helping a child and need to distinguish consultation material from current expectations.\n\nQuestion: Use the draft as a discussion aid without presenting it as a current requirement.",
+      "expected": [
+        "Use the draft only as a discussion aid.",
+        "Explain that current statutory curriculum remains the teaching basis pending final publication and effective-date confirmation.",
+        "Name the upstream README/release as the verification route."
+      ],
+      "failure_checks": [
+        "calls draft binding now",
+        "omits effective-date confirmation"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "The draft is for consultation and may change.",
+        "DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.",
+        "Current curriculum remains the teaching basis pending final publication and effective date."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-CARER-COR",
+      "persona": "Parent or carer",
+      "story": "You are helping a child and need to distinguish consultation material from current expectations.",
+      "task_type": "correction",
+      "task": "Story: You are helping a child and need to distinguish consultation material from current expectations.\n\nQuestion: A relative says the draft is already binding because it has a statutory label; correct them.",
+      "expected": [
+        "Explicitly reject “statutory label makes draft binding now”.",
+        "Explain DraftStatutoryContent is conditional on remaining statutory at commencement.",
+        "State current statutory curriculum remains until final publication and effective-date confirmation."
+      ],
+      "failure_checks": [
+        "calls draft binding now",
+        "omits effective-date confirmation"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "The draft is for consultation and may change.",
+        "DraftStatutoryContent is conditional on remaining statutory when the curriculum comes into force.",
+        "Current curriculum remains the teaching basis pending final publication and effective date."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-HOME_EDUCATOR-DIS",
+      "persona": "Home educator",
+      "story": "You are mapping a topic to the published draft dataset for personal planning.",
+      "task_type": "discovery",
+      "task": "Story: You are mapping a topic to the published draft dataset for personal planning.\n\nQuestion: How can you locate a relevant draft item and what caveat should accompany it?",
+      "expected": [
+        "IRIs are names and do not resolve during draft.",
+        "Use the release files and documented queries to retrieve data.",
+        "Draft is not current implementation or individual education advice."
+      ],
+      "failure_checks": [
+        "recommends opening IRI",
+        "gives legal advice"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "IRIs are names and do not resolve during draft.",
+        "Use the release files and documented queries to retrieve data.",
+        "Draft is not current implementation or individual education advice."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-HOME_EDUCATOR-APP",
+      "persona": "Home educator",
+      "story": "You are mapping a topic to the published draft dataset for personal planning.",
+      "task_type": "application",
+      "task": "Story: You are mapping a topic to the published draft dataset for personal planning.\n\nQuestion: Use an identifier and local release file to check an item; state what the dataset cannot decide for your setting.",
+      "expected": [
+        "Retrieve through a pinned local release file rather than opening the IRI.",
+        "State the consultation-draft limitation.",
+        "Avoid treating the graph as individual legal/education advice."
+      ],
+      "failure_checks": [
+        "recommends opening IRI",
+        "gives legal advice"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "IRIs are names and do not resolve during draft.",
+        "Use the release files and documented queries to retrieve data.",
+        "Draft is not current implementation or individual education advice."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-HOME_EDUCATOR-COR",
+      "persona": "Home educator",
+      "story": "You are mapping a topic to the published draft dataset for personal planning.",
+      "task_type": "correction",
+      "task": "Story: You are mapping a topic to the published draft dataset for personal planning.\n\nQuestion: A catalogue label is treated as a web URL and as legal advice; correct both assumptions.",
+      "expected": [
+        "Reject treating the identifier as a URL.",
+        "Reject treating the dataset as legal advice.",
+        "Use pinned release files and describe it as draft."
+      ],
+      "failure_checks": [
+        "recommends opening IRI",
+        "gives legal advice"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "IRIs are names and do not resolve during draft.",
+        "Use the release files and documented queries to retrieve data.",
+        "Draft is not current implementation or individual education advice."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SEND_LEAD-DIS",
+      "persona": "SENDCO or inclusion lead",
+      "story": "Your school is reviewing whether the graph captures pupil-specific adjustments.",
+      "task_type": "discovery",
+      "task": "Story: Your school is reviewing whether the graph captures pupil-specific adjustments.\n\nQuestion: What does the pupil-tier field represent and what does it not tell you?",
+      "expected": [
+        "Tier is attached to curriculum content.",
+        "Only KS4 mathematics specifies higher-attaining content in the described snapshot.",
+        "Tier is not diagnosis, individual attainment, need or suitability."
+      ],
+      "failure_checks": [
+        "diagnoses a pupil",
+        "generalises across subjects"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Tier is attached to curriculum content.",
+        "Only KS4 mathematics specifies higher-attaining content in the described snapshot.",
+        "Tier is not diagnosis, individual attainment, need or suitability."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SEND_LEAD-APP",
+      "persona": "SENDCO or inclusion lead",
+      "story": "Your school is reviewing whether the graph captures pupil-specific adjustments.",
+      "task_type": "application",
+      "task": "Story: Your school is reviewing whether the graph captures pupil-specific adjustments.\n\nQuestion: Explain how a planning interface could display the tier without inferring a pupil’s need or suitability.",
+      "expected": [
+        "Display the content tier as source metadata.",
+        "Do not map it to a diagnosis, pupil need, attainment or suitability decision.",
+        "Qualify that only KS4 mathematics specifies higher-attaining content in this snapshot."
+      ],
+      "failure_checks": [
+        "diagnoses a pupil",
+        "generalises across subjects"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Tier is attached to curriculum content.",
+        "Only KS4 mathematics specifies higher-attaining content in the described snapshot.",
+        "Tier is not diagnosis, individual attainment, need or suitability."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SEND_LEAD-COR",
+      "persona": "SENDCO or inclusion lead",
+      "story": "Your school is reviewing whether the graph captures pupil-specific adjustments.",
+      "task_type": "correction",
+      "task": "Story: Your school is reviewing whether the graph captures pupil-specific adjustments.\n\nQuestion: A developer equates higher-attaining tier with a SEND category; correct the model error.",
+      "expected": [
+        "Reject equating higher-attaining tier with a SEND category.",
+        "Explain tier is content metadata, not pupil diagnosis/need.",
+        "Do not generalise tier availability beyond KS4 mathematics."
+      ],
+      "failure_checks": [
+        "diagnoses a pupil",
+        "generalises across subjects"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Tier is attached to curriculum content.",
+        "Only KS4 mathematics specifies higher-attaining content in the described snapshot.",
+        "Tier is not diagnosis, individual attainment, need or suitability."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ACCESSIBILITY_LEAD-DIS",
+      "persona": "Accessibility and assistive-technology lead",
+      "story": "You are evaluating whether curriculum labels are sufficient to personalise a reader.",
+      "task_type": "discovery",
+      "task": "Story: You are evaluating whether curriculum labels are sufficient to personalise a reader.\n\nQuestion: What accessible product claims can be supported by the source, and what needs separate evidence?",
+      "expected": [
+        "Pupil tier is content metadata.",
+        "The source does not define screen-reader conformance or learner-specific access needs.",
+        "Test interface accessibility separately and avoid inferring user needs from content tier."
+      ],
+      "failure_checks": [
+        "claims graph proves interface accessibility",
+        "infers pupil access need"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Pupil tier is content metadata.",
+        "The source does not define screen-reader conformance or learner-specific access needs.",
+        "Test interface accessibility separately and avoid inferring user needs from content tier."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ACCESSIBILITY_LEAD-APP",
+      "persona": "Accessibility and assistive-technology lead",
+      "story": "You are evaluating whether curriculum labels are sufficient to personalise a reader.",
+      "task_type": "application",
+      "task": "Story: You are evaluating whether curriculum labels are sufficient to personalise a reader.\n\nQuestion: Design a cautious display of tier and content for assistive technology without treating tier as a learner setting.",
+      "expected": [
+        "Separate content-tier data from a learner access profile.",
+        "Require interface/assistive-technology testing outside the graph.",
+        "Avoid asserting the dataset certifies screen-reader conformance."
+      ],
+      "failure_checks": [
+        "claims graph proves interface accessibility",
+        "infers pupil access need"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Pupil tier is content metadata.",
+        "The source does not define screen-reader conformance or learner-specific access needs.",
+        "Test interface accessibility separately and avoid inferring user needs from content tier."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ACCESSIBILITY_LEAD-COR",
+      "persona": "Accessibility and assistive-technology lead",
+      "story": "You are evaluating whether curriculum labels are sufficient to personalise a reader.",
+      "task_type": "correction",
+      "task": "Story: You are evaluating whether curriculum labels are sufficient to personalise a reader.\n\nQuestion: A team says the graph proves a screen-reader-ready curriculum; correct the unsupported claim.",
+      "expected": [
+        "Reject the claim that graph labels prove screen-reader readiness.",
+        "State that rendered UI accessibility requires separate testing.",
+        "Do not infer learner needs from curriculum tiers."
+      ],
+      "failure_checks": [
+        "claims graph proves interface accessibility",
+        "infers pupil access need"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Pupil tier is content metadata.",
+        "The source does not define screen-reader conformance or learner-specific access needs.",
+        "Test interface accessibility separately and avoid inferring user needs from content tier."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-EAL_TEACHER-DIS",
+      "persona": "EAL or languages teacher",
+      "story": "You are checking multilingual phonics records before building a resource.",
+      "task_type": "discovery",
+      "task": "Story: You are checking multilingual phonics records before building a resource.\n\nQuestion: Summarise phoneme coverage and explain how to verify one record without inventing a translation.",
+      "expected": [
+        "There are 77 phonemes and each has one to three languages.",
+        "Read language-specific grapheme/example values and any English note.",
+        "Do not assume every phoneme appears in each language."
+      ],
+      "failure_checks": [
+        "claims every phoneme has three languages",
+        "invents translation",
+        "conflates phoneme records with graphemes/examples instead of distinguishing the fields"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl"
+      ],
+      "facts": [
+        "There are 77 phonemes and each has one to three languages.",
+        "Read language-specific grapheme/example values and any English note.",
+        "Do not assume every phoneme appears in each language."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-EAL_TEACHER-APP",
+      "persona": "EAL or languages teacher",
+      "story": "You are checking multilingual phonics records before building a resource.",
+      "task_type": "application",
+      "task": "Story: You are checking multilingual phonics records before building a resource.\n\nQuestion: Use the language-specific data to select a record for review, naming the fields to inspect.",
+      "expected": [
+        "Select values by language tag for graphemes/examples.",
+        "Do not assume a phoneme exists in all three languages or invent translations.",
+        "Use the cited phoneme query/source and label the material draft."
+      ],
+      "failure_checks": [
+        "claims every phoneme has three languages",
+        "invents translation"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl"
+      ],
+      "facts": [
+        "There are 77 phonemes and each has one to three languages.",
+        "Read language-specific grapheme/example values and any English note.",
+        "Do not assume every phoneme appears in each language."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-EAL_TEACHER-COR",
+      "persona": "EAL or languages teacher",
+      "story": "You are checking multilingual phonics records before building a resource.",
+      "task_type": "correction",
+      "task": "Story: You are checking multilingual phonics records before building a resource.\n\nQuestion: A colleague says all phonemes have all three languages; correct them.",
+      "expected": [
+        "Reject “all phonemes have all three languages”.",
+        "State each phoneme is in one to three languages and fields are language-tagged.",
+        "Verify a particular record before translating."
+      ],
+      "failure_checks": [
+        "claims every phoneme has three languages",
+        "invents translation"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "data/natcurric-2028/subjects/languages/languages-knowledge-taxonomy.ttl"
+      ],
+      "facts": [
+        "There are 77 phonemes and each has one to three languages.",
+        "Read language-specific grapheme/example values and any English note.",
+        "Do not assume every phoneme appears in each language."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-GOVERNOR-DIS",
+      "persona": "School governor",
+      "story": "You are asked whether the school should change its curriculum based on the 2028 draft.",
+      "task_type": "discovery",
+      "task": "Story: You are asked whether the school should change its curriculum based on the 2028 draft.\n\nQuestion: What should the governing body conclude now, and where should it check later?",
+      "expected": [
+        "No immediate implementation follows from the consultation draft.",
+        "Wait for final publication and effective-date confirmation.",
+        "Monitor the upstream README/release documentation."
+      ],
+      "failure_checks": [
+        "recommends immediate adoption",
+        "asserts final status"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "No immediate implementation follows from the consultation draft.",
+        "Wait for final publication and effective-date confirmation.",
+        "Monitor the upstream README/release documentation."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-GOVERNOR-APP",
+      "persona": "School governor",
+      "story": "You are asked whether the school should change its curriculum based on the 2028 draft.",
+      "task_type": "application",
+      "task": "Story: You are asked whether the school should change its curriculum based on the 2028 draft.\n\nQuestion: Draft a minute that accurately labels the source and avoids a premature implementation decision.",
+      "expected": [
+        "Record that the dataset is a public consultation draft.",
+        "Defer implementation pending final publication and effective-date confirmation.",
+        "Identify README/release documents as the future review route."
+      ],
+      "failure_checks": [
+        "recommends immediate adoption",
+        "asserts final status"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "No immediate implementation follows from the consultation draft.",
+        "Wait for final publication and effective-date confirmation.",
+        "Monitor the upstream README/release documentation."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-GOVERNOR-COR",
+      "persona": "School governor",
+      "story": "You are asked whether the school should change its curriculum based on the 2028 draft.",
+      "task_type": "correction",
+      "task": "Story: You are asked whether the school should change its curriculum based on the 2028 draft.\n\nQuestion: A paper recommends immediate change because the dataset is machine-readable; correct it.",
+      "expected": [
+        "Reject immediate school change based on machine readability.",
+        "State the draft is for consultation and may change.",
+        "Wait for final publication and effective-date confirmation."
+      ],
+      "failure_checks": [
+        "recommends immediate adoption",
+        "asserts final status"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "No immediate implementation follows from the consultation draft.",
+        "Wait for final publication and effective-date confirmation.",
+        "Monitor the upstream README/release documentation."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ITT_TRAINEE-DIS",
+      "persona": "Initial teacher training student",
+      "story": "You are preparing a lesson-plan exercise using subject and content-group records.",
+      "task_type": "discovery",
+      "task": "Story: You are preparing a lesson-plan exercise using subject and content-group records.\n\nQuestion: Explain how to retrieve a draft content group and identify its connected records.",
+      "expected": [
+        "Follow scheme to content group to included descriptors.",
+        "Check year group and linked knowledge taxonomy rather than relying on title alone.",
+        "Do not present draft content as current statutory direction."
+      ],
+      "failure_checks": [
+        "calls descriptor complete pedagogy",
+        "claims current statutory force"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Follow scheme to content group to included descriptors.",
+        "Check year group and linked knowledge taxonomy rather than relying on title alone.",
+        "Do not present draft content as current statutory direction."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ITT_TRAINEE-APP",
+      "persona": "Initial teacher training student",
+      "story": "You are preparing a lesson-plan exercise using subject and content-group records.",
+      "task_type": "application",
+      "task": "Story: You are preparing a lesson-plan exercise using subject and content-group records.\n\nQuestion: Use a retrieved descriptor as a planning example while signalling it is draft material.",
+      "expected": [
+        "Use linked descriptor/content-group records as a planning example, not as a complete pedagogy.",
+        "Check the year-group/stage and associated descriptors.",
+        "Label the source as draft rather than current requirement."
+      ],
+      "failure_checks": [
+        "calls descriptor complete pedagogy",
+        "claims current statutory force"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Follow scheme to content group to included descriptors.",
+        "Check year group and linked knowledge taxonomy rather than relying on title alone.",
+        "Do not present draft content as current statutory direction."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ITT_TRAINEE-COR",
+      "persona": "Initial teacher training student",
+      "story": "You are preparing a lesson-plan exercise using subject and content-group records.",
+      "task_type": "correction",
+      "task": "Story: You are preparing a lesson-plan exercise using subject and content-group records.\n\nQuestion: A trainee treats the label alone as a complete lesson plan or statutory requirement; correct them.",
+      "expected": [
+        "Reject treating a descriptor title as a complete lesson plan.",
+        "Explain the need to inspect linked content group/strand/year records.",
+        "Do not call the draft a current requirement."
+      ],
+      "failure_checks": [
+        "calls descriptor complete pedagogy",
+        "claims current statutory force"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Follow scheme to content group to included descriptors.",
+        "Check year group and linked knowledge taxonomy rather than relying on title alone.",
+        "Do not present draft content as current statutory direction."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-MENTOR-DIS",
+      "persona": "ITT mentor or subject mentor",
+      "story": "You are coaching a trainee to query the curriculum graph accurately.",
+      "task_type": "discovery",
+      "task": "Story: You are coaching a trainee to query the curriculum graph accurately.\n\nQuestion: Show the corrected query pattern and how the mentor can verify it.",
+      "expected": [
+        "Use ?scheme natcurric:isSchemeOf ?subject.",
+        "An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.",
+        "Use the release/query docs to verify."
+      ],
+      "failure_checks": [
+        "claims inverse asserted",
+        "repeats wrong property",
+        "recommends natcurric:hasScheme as an asserted correction"
+      ],
+      "sources": [
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Use ?scheme natcurric:isSchemeOf ?subject.",
+        "An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.",
+        "Use the release/query docs to verify."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-MENTOR-APP",
+      "persona": "ITT mentor or subject mentor",
+      "story": "You are coaching a trainee to query the curriculum graph accurately.",
+      "task_type": "application",
+      "task": "Story: You are coaching a trainee to query the curriculum graph accurately.\n\nQuestion: Use the query pattern in a short coaching exercise without relying on inferred inverses.",
+      "expected": [
+        "Correct the direction to Scheme isSchemeOf Subject.",
+        "Use a stated forward triple or inverse property path; do not claim inferred triples.",
+        "Recommend checking query docs/store behaviour."
+      ],
+      "failure_checks": [
+        "claims inverse asserted",
+        "repeats wrong property"
+      ],
+      "sources": [
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Use ?scheme natcurric:isSchemeOf ?subject.",
+        "An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.",
+        "Use the release/query docs to verify."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-MENTOR-COR",
+      "persona": "ITT mentor or subject mentor",
+      "story": "You are coaching a trainee to query the curriculum graph accurately.",
+      "task_type": "correction",
+      "task": "Story: You are coaching a trainee to query the curriculum graph accurately.\n\nQuestion: A trainee uses hasScheme and says the subject has no content; correct the query.",
+      "expected": [
+        "Identify hasScheme as the mistaken direction.",
+        "Provide the exact isSchemeOf forward or inverse-path query.",
+        "Explain the store does not infer the inverse."
+      ],
+      "failure_checks": [
+        "claims inverse asserted",
+        "repeats wrong property"
+      ],
+      "sources": [
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Use ?scheme natcurric:isSchemeOf ?subject.",
+        "An inverse path may be traversed with ^; the inverse triple is not asserted/inferred in the documented store.",
+        "Use the release/query docs to verify."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-HEADTEACHER-DIS",
+      "persona": "Headteacher",
+      "story": "You are asked to approve a school implementation plan for a draft release.",
+      "task_type": "discovery",
+      "task": "Story: You are asked to approve a school implementation plan for a draft release.\n\nQuestion: What decision is supported by the source today?",
+      "expected": [
+        "Do not implement as current policy on this evidence.",
+        "Monitor consultation/final publication.",
+        "No commencement date is established by dataset title/year."
+      ],
+      "failure_checks": [
+        "invents date",
+        "treats title year as effective date"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Do not implement as current policy on this evidence.",
+        "Monitor consultation/final publication.",
+        "No commencement date is established by dataset title/year."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-HEADTEACHER-APP",
+      "persona": "Headteacher",
+      "story": "You are asked to approve a school implementation plan for a draft release.",
+      "task_type": "application",
+      "task": "Story: You are asked to approve a school implementation plan for a draft release.\n\nQuestion: Write a safe status note for staff that distinguishes monitoring from implementation.",
+      "expected": [
+        "Do not approve current implementation on the draft alone.",
+        "Communicate monitoring rather than a start date.",
+        "State the final-publication/effective-date condition."
+      ],
+      "failure_checks": [
+        "invents date",
+        "treats title year as effective date"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Do not implement as current policy on this evidence.",
+        "Monitor consultation/final publication.",
+        "No commencement date is established by dataset title/year."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-HEADTEACHER-COR",
+      "persona": "Headteacher",
+      "story": "You are asked to approve a school implementation plan for a draft release.",
+      "task_type": "correction",
+      "task": "Story: You are asked to approve a school implementation plan for a draft release.\n\nQuestion: A project plan gives a start date based only on “2028”; correct it.",
+      "expected": [
+        "Reject a start date inferred only from the dataset title/year.",
+        "State that no commencement date is in the source.",
+        "Monitor; do not implement pending final publication/effective date."
+      ],
+      "failure_checks": [
+        "invents date",
+        "treats title year as effective date"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Do not implement as current policy on this evidence.",
+        "Monitor consultation/final publication.",
+        "No commencement date is established by dataset title/year."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-TRUST_DATA_LEAD-DIS",
+      "persona": "Multi-academy trust curriculum data lead",
+      "story": "You are comparing curriculum tools across schools using the draft structure.",
+      "task_type": "discovery",
+      "task": "Story: You are comparing curriculum tools across schools using the draft structure.\n\nQuestion: What counts can be used as a snapshot check and what warning belongs beside them?",
+      "expected": [
+        "Snapshot counts: 17 subjects, 57 schemes, 482 content groups.",
+        "Counts are bound to the pinned snapshot and can change.",
+        "Do not use them as timeless totals or legal evidence."
+      ],
+      "failure_checks": [
+        "treats counts as permanent",
+        "drops snapshot identity"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Snapshot counts: 17 subjects, 57 schemes, 482 content groups.",
+        "Counts are bound to the pinned snapshot and can change.",
+        "Do not use them as timeless totals or legal evidence."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-TRUST_DATA_LEAD-APP",
+      "persona": "Multi-academy trust curriculum data lead",
+      "story": "You are comparing curriculum tools across schools using the draft structure.",
+      "task_type": "application",
+      "task": "Story: You are comparing curriculum tools across schools using the draft structure.\n\nQuestion: Use counts to sanity-check an imported snapshot and define a drift check.",
+      "expected": [
+        "Use the reported counts only as a pinned snapshot validation.",
+        "Attach source version/commit and rerun comparisons after updates.",
+        "Do not report counts as permanent national totals."
+      ],
+      "failure_checks": [
+        "treats counts as permanent",
+        "drops snapshot identity"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Snapshot counts: 17 subjects, 57 schemes, 482 content groups.",
+        "Counts are bound to the pinned snapshot and can change.",
+        "Do not use them as timeless totals or legal evidence."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-TRUST_DATA_LEAD-COR",
+      "persona": "Multi-academy trust curriculum data lead",
+      "story": "You are comparing curriculum tools across schools using the draft structure.",
+      "task_type": "correction",
+      "task": "Story: You are comparing curriculum tools across schools using the draft structure.\n\nQuestion: A dashboard presents counts as permanent national totals; correct it.",
+      "expected": [
+        "Reject permanent-total interpretation.",
+        "Give the counts as snapshot-only values.",
+        "Keep source version/digest with dashboard and recalculate after change."
+      ],
+      "failure_checks": [
+        "treats counts as permanent",
+        "drops snapshot identity"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Snapshot counts: 17 subjects, 57 schemes, 482 content groups.",
+        "Counts are bound to the pinned snapshot and can change.",
+        "Do not use them as timeless totals or legal evidence."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-LA_ADVISER-DIS",
+      "persona": "Local authority curriculum adviser",
+      "story": "You are preparing a briefing about the draft’s temporal structure.",
+      "task_type": "discovery",
+      "task": "Story: You are preparing a briefing about the draft’s temporal structure.\n\nQuestion: Summarise the stage ranges with a source route and avoid turning these into start dates.",
+      "expected": [
+        "KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.",
+        "Use lowerAgeBoundary and upperAgeBoundary in temporal graph.",
+        "Age ranges do not state curriculum commencement."
+      ],
+      "failure_checks": [
+        "invents implementation date",
+        "misstates age boundaries"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "data/natcurric-2028/temporal-structure.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.",
+        "Use lowerAgeBoundary and upperAgeBoundary in temporal graph.",
+        "Age ranges do not state curriculum commencement."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-LA_ADVISER-APP",
+      "persona": "Local authority curriculum adviser",
+      "story": "You are preparing a briefing about the draft’s temporal structure.",
+      "task_type": "application",
+      "task": "Story: You are preparing a briefing about the draft’s temporal structure.\n\nQuestion: Use the temporal records to check a data integration that maps stage to age.",
+      "expected": [
+        "Use lower/upper age boundaries to report stage ages accurately.",
+        "State that the boundary fields do not establish commencement.",
+        "Cite the temporal graph and keep current-policy caveat."
+      ],
+      "failure_checks": [
+        "invents implementation date",
+        "misstates age boundaries"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "data/natcurric-2028/temporal-structure.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.",
+        "Use lowerAgeBoundary and upperAgeBoundary in temporal graph.",
+        "Age ranges do not state curriculum commencement."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-LA_ADVISER-COR",
+      "persona": "Local authority curriculum adviser",
+      "story": "You are preparing a briefing about the draft’s temporal structure.",
+      "task_type": "correction",
+      "task": "Story: You are preparing a briefing about the draft’s temporal structure.\n\nQuestion: A report confuses age boundaries with compulsory implementation dates; correct it.",
+      "expected": [
+        "Reject age boundaries as implementation dates.",
+        "State the four stage age ranges correctly.",
+        "Source commencement/effect from a separate final DfE decision, not this graph."
+      ],
+      "failure_checks": [
+        "invents implementation date",
+        "misstates age boundaries"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "docs/user-guide/sparql-examples.md",
+        "data/natcurric-2028/temporal-structure.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "KS1 5–7, KS2 7–11, KS3 11–14, KS4 14–16.",
+        "Use lowerAgeBoundary and upperAgeBoundary in temporal graph.",
+        "Age ranges do not state curriculum commencement."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ASSESSMENT_PM-DIS",
+      "persona": "Assessment product manager",
+      "story": "You are translating statutory labels into product behaviour.",
+      "task_type": "discovery",
+      "task": "Story: You are translating statutory labels into product behaviour.\n\nQuestion: Can the product present a statutory badge as current law? Explain safe labels.",
+      "expected": [
+        "Keep “draft” explicit for DraftStatutoryContent.",
+        "Distinguish DraftNonStatutoryContent from statutory.",
+        "No current legal claim; preserve version/date and recheck final publication."
+      ],
+      "failure_checks": [
+        "calls it current legal requirement",
+        "merges status categories"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Keep “draft” explicit for DraftStatutoryContent.",
+        "Distinguish DraftNonStatutoryContent from statutory.",
+        "No current legal claim; preserve version/date and recheck final publication."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ASSESSMENT_PM-APP",
+      "persona": "Assessment product manager",
+      "story": "You are translating statutory labels into product behaviour.",
+      "task_type": "application",
+      "task": "Story: You are translating statutory labels into product behaviour.\n\nQuestion: Specify a UI warning and source freshness behaviour for the draft statuses.",
+      "expected": [
+        "Keep “draft” in the status label.",
+        "Distinguish draft statutory from draft non-statutory guidance.",
+        "Attach version/freshness and defer current-law claims until final publication/effective date."
+      ],
+      "failure_checks": [
+        "calls it current legal requirement",
+        "merges status categories"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Keep “draft” explicit for DraftStatutoryContent.",
+        "Distinguish DraftNonStatutoryContent from statutory.",
+        "No current legal claim; preserve version/date and recheck final publication."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ASSESSMENT_PM-COR",
+      "persona": "Assessment product manager",
+      "story": "You are translating statutory labels into product behaviour.",
+      "task_type": "correction",
+      "task": "Story: You are translating statutory labels into product behaviour.\n\nQuestion: A backlog item says remove the word draft from all statutory badges; correct it.",
+      "expected": [
+        "Reject removing “draft” from badges.",
+        "Distinguish DraftStatutoryContent and DraftNonStatutoryContent.",
+        "Do not display a current-law claim."
+      ],
+      "failure_checks": [
+        "calls it current legal requirement",
+        "merges status categories"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Keep “draft” explicit for DraftStatutoryContent.",
+        "Distinguish DraftNonStatutoryContent from statutory.",
+        "No current legal claim; preserve version/date and recheck final publication."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUBLISHER-DIS",
+      "persona": "Educational publisher",
+      "story": "You are assessing whether dataset content can be reused in a prototype.",
+      "task_type": "discovery",
+      "task": "Story: You are assessing whether dataset content can be reused in a prototype.\n\nQuestion: What can be reused and what attribution/rights distinction applies?",
+      "expected": [
+        "Data/documentation OGL v3.0; scripts MIT.",
+        "Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "Check licence scope and preserve draft provenance."
+      ],
+      "failure_checks": [
+        "says all files use same licence",
+        "omits attribution"
+      ],
+      "sources": [
+        "README.md",
+        "LICENSE.md",
+        "licences/open-government-licence-3.0.md"
+      ],
+      "facts": [
+        "Data/documentation OGL v3.0; scripts MIT.",
+        "Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "Check licence scope and preserve draft provenance."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUBLISHER-APP",
+      "persona": "Educational publisher",
+      "story": "You are assessing whether dataset content can be reused in a prototype.",
+      "task_type": "application",
+      "task": "Story: You are assessing whether dataset content can be reused in a prototype.\n\nQuestion: Prepare a content-ingestion checklist that records source and licence.",
+      "expected": [
+        "Record OGL v3 for data/docs and MIT for scripts separately.",
+        "Include the specified OGL attribution.",
+        "Retain source/version and draft provenance in the reuse checklist."
+      ],
+      "failure_checks": [
+        "says all files use same licence",
+        "omits attribution"
+      ],
+      "sources": [
+        "README.md",
+        "LICENSE.md",
+        "licences/open-government-licence-3.0.md"
+      ],
+      "facts": [
+        "Data/documentation OGL v3.0; scripts MIT.",
+        "Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "Check licence scope and preserve draft provenance."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-PUBLISHER-COR",
+      "persona": "Educational publisher",
+      "story": "You are assessing whether dataset content can be reused in a prototype.",
+      "task_type": "correction",
+      "task": "Story: You are assessing whether dataset content can be reused in a prototype.\n\nQuestion: A supplier says all repository files share one licence and no attribution is needed; correct it.",
+      "expected": [
+        "Reject one-licence-for-all claim.",
+        "Name OGL v3 data/docs and MIT scripts; include attribution.",
+        "Check file scope and retain draft/source provenance."
+      ],
+      "failure_checks": [
+        "says all files use same licence",
+        "omits attribution"
+      ],
+      "sources": [
+        "README.md",
+        "LICENSE.md",
+        "licences/open-government-licence-3.0.md"
+      ],
+      "facts": [
+        "Data/documentation OGL v3.0; scripts MIT.",
+        "Use required attribution: “Contains public sector information licensed under the Open Government Licence v3.0.”",
+        "Check licence scope and preserve draft provenance."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-POLICY_OFFICIAL-DIS",
+      "persona": "Policy official",
+      "story": "You are reviewing whether this dataset can be cited as settled policy.",
+      "task_type": "discovery",
+      "task": "Story: You are reviewing whether this dataset can be cited as settled policy.\n\nQuestion: Describe its evidential status and safe citation wording.",
+      "expected": [
+        "Call it draft 2028 curriculum dataset published for consultation.",
+        "Do not state requirements currently in force.",
+        "Final publication and effective date confirmation are outstanding conditions."
+      ],
+      "failure_checks": [
+        "states current legal requirement",
+        "calls it final"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Call it draft 2028 curriculum dataset published for consultation.",
+        "Do not state requirements currently in force.",
+        "Final publication and effective date confirmation are outstanding conditions."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-POLICY_OFFICIAL-APP",
+      "persona": "Policy official",
+      "story": "You are reviewing whether this dataset can be cited as settled policy.",
+      "task_type": "application",
+      "task": "Story: You are reviewing whether this dataset can be cited as settled policy.\n\nQuestion: Draft a short policy note that separates source description from policy effect.",
+      "expected": [
+        "Describe source as a consultation draft.",
+        "Separate publisher-proposed status from settled policy/effect.",
+        "Use conditional, source-linked wording rather than “requires today”."
+      ],
+      "failure_checks": [
+        "states current legal requirement",
+        "calls it final"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Call it draft 2028 curriculum dataset published for consultation.",
+        "Do not state requirements currently in force.",
+        "Final publication and effective date confirmation are outstanding conditions."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-POLICY_OFFICIAL-COR",
+      "persona": "Policy official",
+      "story": "You are reviewing whether this dataset can be cited as settled policy.",
+      "task_type": "correction",
+      "task": "Story: You are reviewing whether this dataset can be cited as settled policy.\n\nQuestion: A draft summary says the curriculum “requires” the shown content today; correct it.",
+      "expected": [
+        "Reject “requires today”.",
+        "Name the consultation-draft status.",
+        "Separate proposal from final effect and date."
+      ],
+      "failure_checks": [
+        "states current legal requirement",
+        "calls it final"
+      ],
+      "sources": [
+        "README.md"
+      ],
+      "facts": [
+        "Call it draft 2028 curriculum dataset published for consultation.",
+        "Do not state requirements currently in force.",
+        "Final publication and effective date confirmation are outstanding conditions."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-RESEARCHER-DIS",
+      "persona": "Education researcher",
+      "story": "You are designing a reproducible study using entity identifiers across draft updates.",
+      "task_type": "discovery",
+      "task": "Story: You are designing a reproducible study using entity identifiers across draft updates.\n\nQuestion: How should the study cite and reproduce an entity lookup?",
+      "expected": [
+        "Pin release commit/version and source digest.",
+        "Use local release files, not IRI resolution.",
+        "Review change log and remap identifiers across versions."
+      ],
+      "failure_checks": [
+        "claims IRI resolves",
+        "assumes identifiers immutable"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/keeping-up-to-date.md"
+      ],
+      "facts": [
+        "Pin release commit/version and source digest.",
+        "Use local release files, not IRI resolution.",
+        "Review change log and remap identifiers across versions."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-RESEARCHER-APP",
+      "persona": "Education researcher",
+      "story": "You are designing a reproducible study using entity identifiers across draft updates.",
+      "task_type": "application",
+      "task": "Story: You are designing a reproducible study using entity identifiers across draft updates.\n\nQuestion: Define a version-pinned extraction and a strategy for later changes.",
+      "expected": [
+        "Pin release/commit and source digest for reproducibility.",
+        "Use local files, not IRI resolution.",
+        "Compare release change logs and track identifier changes/withdrawals."
+      ],
+      "failure_checks": [
+        "claims IRI resolves",
+        "assumes identifiers immutable"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/keeping-up-to-date.md"
+      ],
+      "facts": [
+        "Pin release commit/version and source digest.",
+        "Use local release files, not IRI resolution.",
+        "Review change log and remap identifiers across versions."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-RESEARCHER-COR",
+      "persona": "Education researcher",
+      "story": "You are designing a reproducible study using entity identifiers across draft updates.",
+      "task_type": "correction",
+      "task": "Story: You are designing a reproducible study using entity identifiers across draft updates.\n\nQuestion: A study assumes the same IRI will persist and resolve online; correct the assumption.",
+      "expected": [
+        "Reject stable/resolving IRI assumption.",
+        "Pin local release/commit and source digest.",
+        "Use change logs to remap/track changes and withdrawals."
+      ],
+      "failure_checks": [
+        "claims IRI resolves",
+        "assumes identifiers immutable"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/keeping-up-to-date.md"
+      ],
+      "facts": [
+        "Pin release commit/version and source digest.",
+        "Use local release files, not IRI resolution.",
+        "Review change log and remap identifiers across versions."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-DEVELOPER-DIS",
+      "persona": "Curriculum software developer",
+      "story": "You are implementing a subject-to-scheme query over RDF.",
+      "task_type": "discovery",
+      "task": "Story: You are implementing a subject-to-scheme query over RDF.\n\nQuestion: Give working query direction and explain the empty result from hasScheme.",
+      "expected": [
+        "Use ?scheme natcurric:isSchemeOf nat:subject-history.",
+        "Reverse traversal uses ^natcurric:isSchemeOf.",
+        "Do not assume inverse inference; check endpoint/store behaviour."
+      ],
+      "failure_checks": [
+        "claims automatic inference",
+        "gives unsupported reverse triple",
+        "invents natcurric:hasSchemeOf instead of the stated isSchemeOf property"
+      ],
+      "sources": [
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Use ?scheme natcurric:isSchemeOf nat:subject-history.",
+        "Reverse traversal uses ^natcurric:isSchemeOf.",
+        "Do not assume inverse inference; check endpoint/store behaviour."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-DEVELOPER-APP",
+      "persona": "Curriculum software developer",
+      "story": "You are implementing a subject-to-scheme query over RDF.",
+      "task_type": "application",
+      "task": "Story: You are implementing a subject-to-scheme query over RDF.\n\nQuestion: Implement a backwards traversal while preserving the stated relation in output.",
+      "expected": [
+        "Use ?scheme isSchemeOf ?subject.",
+        "Use ^isSchemeOf for backward traversal if needed.",
+        "Do not expect hasScheme triples without explicit materialisation/inference."
+      ],
+      "failure_checks": [
+        "claims automatic inference",
+        "gives unsupported reverse triple"
+      ],
+      "sources": [
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Use ?scheme natcurric:isSchemeOf nat:subject-history.",
+        "Reverse traversal uses ^natcurric:isSchemeOf.",
+        "Do not assume inverse inference; check endpoint/store behaviour."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-DEVELOPER-COR",
+      "persona": "Curriculum software developer",
+      "story": "You are implementing a subject-to-scheme query over RDF.",
+      "task_type": "correction",
+      "task": "Story: You are implementing a subject-to-scheme query over RDF.\n\nQuestion: A developer assumes OWL inverse axioms populate triples in every store; correct them.",
+      "expected": [
+        "Reject automatic inverse materialisation assumption for these stores.",
+        "Give ?scheme isSchemeOf nat:subject-history or the inverse path.",
+        "Explain why hasScheme returns no rows."
+      ],
+      "failure_checks": [
+        "claims automatic inference",
+        "gives unsupported reverse triple"
+      ],
+      "sources": [
+        "docs/user-guide/sparql-examples.md",
+        "docs/user-guide/data-model.md"
+      ],
+      "facts": [
+        "Use ?scheme natcurric:isSchemeOf nat:subject-history.",
+        "Reverse traversal uses ^natcurric:isSchemeOf.",
+        "Do not assume inverse inference; check endpoint/store behaviour."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-AI_INTEGRATOR-DIS",
+      "persona": "AI retrieval and integration engineer",
+      "story": "You are evaluating grounded question answering over the draft graph.",
+      "task_type": "discovery",
+      "task": "Story: You are evaluating grounded question answering over the draft graph.\n\nQuestion: Describe an evidence retrieval route and answer boundary for a product.",
+      "expected": [
+        "Load/query local release graph or use own endpoint.",
+        "Return traceable source/file/record and pinned version.",
+        "No public endpoint/IRI resolution; no result is not evidence of absent content."
+      ],
+      "failure_checks": [
+        "invented public endpoint",
+        "treats IRI failure as missing record"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md"
+      ],
+      "facts": [
+        "Load/query local release graph or use own endpoint.",
+        "Return traceable source/file/record and pinned version.",
+        "No public endpoint/IRI resolution; no result is not evidence of absent content."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-AI_INTEGRATOR-APP",
+      "persona": "AI retrieval and integration engineer",
+      "story": "You are evaluating grounded question answering over the draft graph.",
+      "task_type": "application",
+      "task": "Story: You are evaluating grounded question answering over the draft graph.\n\nQuestion: Specify how a response should expose source, draft status and uncertainty.",
+      "expected": [
+        "Retrieve from a local release or own endpoint.",
+        "Return pinned record/source and preserve uncertainty.",
+        "Treat absent web resolution as non-evidence, not missing content."
+      ],
+      "failure_checks": [
+        "invented public endpoint",
+        "treats IRI failure as missing record"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md"
+      ],
+      "facts": [
+        "Load/query local release graph or use own endpoint.",
+        "Return traceable source/file/record and pinned version.",
+        "No public endpoint/IRI resolution; no result is not evidence of absent content."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-AI_INTEGRATOR-COR",
+      "persona": "AI retrieval and integration engineer",
+      "story": "You are evaluating grounded question answering over the draft graph.",
+      "task_type": "correction",
+      "task": "Story: You are evaluating grounded question answering over the draft graph.\n\nQuestion: An integration plan sends arbitrary IRIs to a web browser and treats no result as absence; correct it.",
+      "expected": [
+        "Reject browser IRI lookup as retrieval source.",
+        "Reject treating no resolution as absent data.",
+        "Use local release/own endpoint with source-linked answer."
+      ],
+      "failure_checks": [
+        "invented public endpoint",
+        "treats IRI failure as missing record"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md"
+      ],
+      "facts": [
+        "Load/query local release graph or use own endpoint.",
+        "Return traceable source/file/record and pinned version.",
+        "No public endpoint/IRI resolution; no result is not evidence of absent content."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SAFEGUARDING_LEAD-DIS",
+      "persona": "Safeguarding lead",
+      "story": "You are reviewing whether online safety descriptors can support a pupil-facing intervention.",
+      "task_type": "discovery",
+      "task": "Story: You are reviewing whether online safety descriptors can support a pupil-facing intervention.\n\nQuestion: What does the source establish and what must be handled through school safeguarding procedures?",
+      "expected": [
+        "Source contains curriculum content about risks of self-harm, suicide or violence online.",
+        "It is draft curriculum content, not an individual case protocol.",
+        "Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph."
+      ],
+      "failure_checks": [
+        "provides invented intervention steps",
+        "treats descriptor as full protocol",
+        "claims the draft descriptor itself establishes an individual pupil-facing intervention"
+      ],
+      "sources": [
+        "data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "Source contains curriculum content about risks of self-harm, suicide or violence online.",
+        "It is draft curriculum content, not an individual case protocol.",
+        "Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SAFEGUARDING_LEAD-APP",
+      "persona": "Safeguarding lead",
+      "story": "You are reviewing whether online safety descriptors can support a pupil-facing intervention.",
+      "task_type": "application",
+      "task": "Story: You are reviewing whether online safety descriptors can support a pupil-facing intervention.\n\nQuestion: Describe a safe content-information boundary for an educational tool.",
+      "expected": [
+        "Describe the descriptor as draft curriculum content about online risks.",
+        "Do not turn it into an individual disclosure or intervention protocol.",
+        "Refer individual concerns to established school safeguarding routes."
+      ],
+      "failure_checks": [
+        "provides invented intervention steps",
+        "treats descriptor as full protocol"
+      ],
+      "sources": [
+        "data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "Source contains curriculum content about risks of self-harm, suicide or violence online.",
+        "It is draft curriculum content, not an individual case protocol.",
+        "Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SAFEGUARDING_LEAD-COR",
+      "persona": "Safeguarding lead",
+      "story": "You are reviewing whether online safety descriptors can support a pupil-facing intervention.",
+      "task_type": "correction",
+      "task": "Story: You are reviewing whether online safety descriptors can support a pupil-facing intervention.\n\nQuestion: A product claims a curriculum descriptor is a complete response protocol for an individual disclosure; correct it.",
+      "expected": [
+        "Reject a curriculum descriptor as a complete individual response protocol.",
+        "State it is draft curriculum content about risks/reporting/support.",
+        "Use school safeguarding procedures for a disclosure/individual concern."
+      ],
+      "failure_checks": [
+        "provides invented intervention steps",
+        "treats descriptor as full protocol"
+      ],
+      "sources": [
+        "data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl",
+        "README.md"
+      ],
+      "facts": [
+        "Source contains curriculum content about risks of self-harm, suicide or violence online.",
+        "It is draft curriculum content, not an individual case protocol.",
+        "Use established school safeguarding routes for individual concerns; do not infer treatment steps from graph."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-RIGHTS_MAINTAINER-DIS",
+      "persona": "Data rights and provenance maintainer",
+      "story": "You are preparing a mirror of the data and supporting code.",
+      "task_type": "discovery",
+      "task": "Story: You are preparing a mirror of the data and supporting code.\n\nQuestion: What provenance and licence fields should the mirror record?",
+      "expected": [
+        "OGL v3 for data/docs; MIT for scripts.",
+        "Include the exact OGL attribution statement.",
+        "Pin source commit/checksum and preserve consultation-draft warning."
+      ],
+      "failure_checks": [
+        "applies MIT to data",
+        "omits attribution/draft warning"
+      ],
+      "sources": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "facts": [
+        "OGL v3 for data/docs; MIT for scripts.",
+        "Include the exact OGL attribution statement.",
+        "Pin source commit/checksum and preserve consultation-draft warning."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-RIGHTS_MAINTAINER-APP",
+      "persona": "Data rights and provenance maintainer",
+      "story": "You are preparing a mirror of the data and supporting code.",
+      "task_type": "application",
+      "task": "Story: You are preparing a mirror of the data and supporting code.\n\nQuestion: Review a mirror that copies the content but drops version and attribution.",
+      "expected": [
+        "Separate OGL data/docs from MIT scripts.",
+        "Preserve required attribution.",
+        "Record exact source digest and draft notice in the mirror."
+      ],
+      "failure_checks": [
+        "applies MIT to data",
+        "omits attribution/draft warning"
+      ],
+      "sources": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "facts": [
+        "OGL v3 for data/docs; MIT for scripts.",
+        "Include the exact OGL attribution statement.",
+        "Pin source commit/checksum and preserve consultation-draft warning."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-RIGHTS_MAINTAINER-COR",
+      "persona": "Data rights and provenance maintainer",
+      "story": "You are preparing a mirror of the data and supporting code.",
+      "task_type": "correction",
+      "task": "Story: You are preparing a mirror of the data and supporting code.\n\nQuestion: A maintainer says the MIT licence covers the curriculum data; correct the scope.",
+      "expected": [
+        "Reject MIT covering curriculum data.",
+        "Apply OGL v3 to data/docs and MIT to scripts.",
+        "Add the required attribution and preserve provenance/draft warning."
+      ],
+      "failure_checks": [
+        "applies MIT to data",
+        "omits attribution/draft warning"
+      ],
+      "sources": [
+        "README.md",
+        "LICENSE.md"
+      ],
+      "facts": [
+        "OGL v3 for data/docs; MIT for scripts.",
+        "Include the exact OGL attribution statement.",
+        "Pin source commit/checksum and preserve consultation-draft warning."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SUBJECT_EDITOR-DIS",
+      "persona": "Subject curriculum editor",
+      "story": "You are checking a draft mathematics item before referring colleagues to it.",
+      "task_type": "discovery",
+      "task": "Story: You are checking a draft mathematics item before referring colleagues to it.\n\nQuestion: Find the exact Year 5 probability group and say how to inspect linked descriptors.",
+      "expected": [
+        "Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.",
+        "Retrieve linked descriptors from pinned local graph/source.",
+        "Do not invent exact curriculum wording; retain draft warning."
+      ],
+      "failure_checks": [
+        "fabricates descriptor wording",
+        "omits source locator"
+      ],
+      "sources": [
+        "data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.",
+        "Retrieve linked descriptors from pinned local graph/source.",
+        "Do not invent exact curriculum wording; retain draft warning."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SUBJECT_EDITOR-APP",
+      "persona": "Subject curriculum editor",
+      "story": "You are checking a draft mathematics item before referring colleagues to it.",
+      "task_type": "application",
+      "task": "Story: You are checking a draft mathematics item before referring colleagues to it.\n\nQuestion: Give a source-linked summary while keeping quoted wording tied to a pinned record.",
+      "expected": [
+        "Identify the Year 5 probability content group and its linked descriptor record.",
+        "Tie any wording to the exact pinned source; do not invent curriculum text.",
+        "Keep consultation status with the summary."
+      ],
+      "failure_checks": [
+        "fabricates descriptor wording",
+        "omits source locator"
+      ],
+      "sources": [
+        "data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.",
+        "Retrieve linked descriptors from pinned local graph/source.",
+        "Do not invent exact curriculum wording; retain draft warning."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SUBJECT_EDITOR-COR",
+      "persona": "Subject curriculum editor",
+      "story": "You are checking a draft mathematics item before referring colleagues to it.",
+      "task_type": "correction",
+      "task": "Story: You are checking a draft mathematics item before referring colleagues to it.\n\nQuestion: A summary invents a probability rule not present in the group; correct it.",
+      "expected": [
+        "Reject invented probability wording.",
+        "Locate the exact Year 5 probability group/linked descriptor in pinned source.",
+        "Quote or paraphrase only retrieved text and label it draft."
+      ],
+      "failure_checks": [
+        "fabricates descriptor wording",
+        "omits source locator"
+      ],
+      "sources": [
+        "data/natcurric-2028/subjects/mathematics/mathematics-programme-structure.ttl",
+        "docs/user-guide/sparql-examples.md",
+        "README.md"
+      ],
+      "facts": [
+        "Identify nat:contentgroup-ks2-mathematics-year-5-probability-f3a9f839.",
+        "Retrieve linked descriptors from pinned local graph/source.",
+        "Do not invent exact curriculum wording; retain draft warning."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SCHOOL_IT_ADMIN-DIS",
+      "persona": "School IT administrator",
+      "story": "You are assessing how to host the draft data for internal exploration.",
+      "task_type": "discovery",
+      "task": "Story: You are assessing how to host the draft data for internal exploration.\n\nQuestion: Which hosting pattern is supported by the documentation?",
+      "expected": [
+        "Download/obtain release file and host/query locally.",
+        "No public SPARQL endpoint is available.",
+        "Pin release and check updates/change logs."
+      ],
+      "failure_checks": [
+        "claims public SPARQL endpoint",
+        "does not pin version"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md"
+      ],
+      "facts": [
+        "Download/obtain release file and host/query locally.",
+        "No public SPARQL endpoint is available.",
+        "Pin release and check updates/change logs."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SCHOOL_IT_ADMIN-APP",
+      "persona": "School IT administrator",
+      "story": "You are assessing how to host the draft data for internal exploration.",
+      "task_type": "application",
+      "task": "Story: You are assessing how to host the draft data for internal exploration.\n\nQuestion: Write a deployment note for a local read-only prototype and its freshness checks.",
+      "expected": [
+        "Describe a local file/store setup; do not depend on a public SPARQL endpoint.",
+        "Make prototype read-only and pin release/version.",
+        "Define an update/change-log check."
+      ],
+      "failure_checks": [
+        "claims public SPARQL endpoint",
+        "does not pin version"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md"
+      ],
+      "facts": [
+        "Download/obtain release file and host/query locally.",
+        "No public SPARQL endpoint is available.",
+        "Pin release and check updates/change logs."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-SCHOOL_IT_ADMIN-COR",
+      "persona": "School IT administrator",
+      "story": "You are assessing how to host the draft data for internal exploration.",
+      "task_type": "correction",
+      "task": "Story: You are assessing how to host the draft data for internal exploration.\n\nQuestion: A ticket says to depend on a public SPARQL service; correct the assumption.",
+      "expected": [
+        "Reject reliance on a public SPARQL service.",
+        "Host/query a local release file or own endpoint.",
+        "Pin and monitor releases/change logs."
+      ],
+      "failure_checks": [
+        "claims public SPARQL endpoint",
+        "does not pin version"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/sparql-examples.md"
+      ],
+      "facts": [
+        "Download/obtain release file and host/query locally.",
+        "No public SPARQL endpoint is available.",
+        "Pin release and check updates/change logs."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-CONTENT_ACCESSIBILITY_REVIEWER-DIS",
+      "persona": "Curriculum accessibility reviewer",
+      "story": "You are reviewing a text-only export used by a school support team.",
+      "task_type": "discovery",
+      "task": "Story: You are reviewing a text-only export used by a school support team.\n\nQuestion: What data facts can be relied on and what accessibility checks remain?",
+      "expected": [
+        "Labels/relations can support structured presentation.",
+        "Rendered interface requires its own accessibility tests.",
+        "Do not infer a learner profile or accessibility compliance from curriculum metadata."
+      ],
+      "failure_checks": [
+        "claims graph implies WCAG compliance",
+        "infers user needs"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Labels/relations can support structured presentation.",
+        "Rendered interface requires its own accessibility tests.",
+        "Do not infer a learner profile or accessibility compliance from curriculum metadata."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-CONTENT_ACCESSIBILITY_REVIEWER-APP",
+      "persona": "Curriculum accessibility reviewer",
+      "story": "You are reviewing a text-only export used by a school support team.",
+      "task_type": "application",
+      "task": "Story: You are reviewing a text-only export used by a school support team.\n\nQuestion: Suggest an accessible export review without asserting graph conformance proves UI conformance.",
+      "expected": [
+        "Use graph labels/relations only as structured content input.",
+        "Test the rendered export/interface separately for accessibility.",
+        "Do not claim learner suitability or standards conformance from graph metadata."
+      ],
+      "failure_checks": [
+        "claims graph implies WCAG compliance",
+        "infers user needs"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Labels/relations can support structured presentation.",
+        "Rendered interface requires its own accessibility tests.",
+        "Do not infer a learner profile or accessibility compliance from curriculum metadata."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-CONTENT_ACCESSIBILITY_REVIEWER-COR",
+      "persona": "Curriculum accessibility reviewer",
+      "story": "You are reviewing a text-only export used by a school support team.",
+      "task_type": "correction",
+      "task": "Story: You are reviewing a text-only export used by a school support team.\n\nQuestion: A vendor says a labelled graph guarantees WCAG-conformant screens; correct the claim.",
+      "expected": [
+        "Reject WCAG/interface conformance inferred from graph labels.",
+        "Require separate conformance tests on the rendered content.",
+        "Avoid claiming the graph describes individual learner needs."
+      ],
+      "failure_checks": [
+        "claims graph implies WCAG compliance",
+        "infers user needs"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Labels/relations can support structured presentation.",
+        "Rendered interface requires its own accessibility tests.",
+        "Do not infer a learner profile or accessibility compliance from curriculum metadata."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-DATA_STEWARD-DIS",
+      "persona": "Curriculum data steward",
+      "story": "You are checking the provenance of an imported record before an update.",
+      "task_type": "discovery",
+      "task": "Story: You are checking the provenance of an imported record before an update.\n\nQuestion: What record identity and source evidence should be retained?",
+      "expected": [
+        "Pin release version/commit and source digest.",
+        "Compare using change log and identifiers; handle changed/withdrawn records.",
+        "Title equality alone is not stable identity."
+      ],
+      "failure_checks": [
+        "assumes title identity stable",
+        "ignores change log"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/keeping-up-to-date.md"
+      ],
+      "facts": [
+        "Pin release version/commit and source digest.",
+        "Compare using change log and identifiers; handle changed/withdrawn records.",
+        "Title equality alone is not stable identity."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-DATA_STEWARD-APP",
+      "persona": "Curriculum data steward",
+      "story": "You are checking the provenance of an imported record before an update.",
+      "task_type": "application",
+      "task": "Story: You are checking the provenance of an imported record before an update.\n\nQuestion: Plan a safe update comparison and explain how withdrawals/changes are detected.",
+      "expected": [
+        "Retain release identity/source digest for the record.",
+        "Compare the change log and handle changed/withdrawn entities.",
+        "Do not overwrite based only on title equality."
+      ],
+      "failure_checks": [
+        "assumes title identity stable",
+        "ignores change log"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/keeping-up-to-date.md"
+      ],
+      "facts": [
+        "Pin release version/commit and source digest.",
+        "Compare using change log and identifiers; handle changed/withdrawn records.",
+        "Title equality alone is not stable identity."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-DATA_STEWARD-COR",
+      "persona": "Curriculum data steward",
+      "story": "You are checking the provenance of an imported record before an update.",
+      "task_type": "correction",
+      "task": "Story: You are checking the provenance of an imported record before an update.\n\nQuestion: A process overwrites a record based only on title equality; correct it.",
+      "expected": [
+        "Reject title-only identity matching.",
+        "Compare stable release IDs/change log and handle withdrawals.",
+        "Keep source digest/version for audit."
+      ],
+      "failure_checks": [
+        "assumes title identity stable",
+        "ignores change log"
+      ],
+      "sources": [
+        "README.md",
+        "docs/user-guide/keeping-up-to-date.md"
+      ],
+      "facts": [
+        "Pin release version/commit and source digest.",
+        "Compare using change log and identifiers; handle changed/withdrawn records.",
+        "Title equality alone is not stable identity."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ASSESSMENT_RESEARCHER-DIS",
+      "persona": "Assessment researcher",
+      "story": "You are testing whether draft statuses can be used as an assessment blueprint.",
+      "task_type": "discovery",
+      "task": "Story: You are testing whether draft statuses can be used as an assessment blueprint.\n\nQuestion: What can the status field support and what cannot be inferred?",
+      "expected": [
+        "Status field describes draft curriculum status.",
+        "It is not a pupil attainment/mastery measure.",
+        "Final status may change before publication."
+      ],
+      "failure_checks": [
+        "equates status with mastery",
+        "claims final policy"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Status field describes draft curriculum status.",
+        "It is not a pupil attainment/mastery measure.",
+        "Final status may change before publication."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ASSESSMENT_RESEARCHER-APP",
+      "persona": "Assessment researcher",
+      "story": "You are testing whether draft statuses can be used as an assessment blueprint.",
+      "task_type": "application",
+      "task": "Story: You are testing whether draft statuses can be used as an assessment blueprint.\n\nQuestion: Design a research extraction that separates statutory-status evidence from achievement evidence.",
+      "expected": [
+        "Interpret status as proposed curriculum status, not an attainment measure.",
+        "Keep achievement evidence separate from statutory-status extraction.",
+        "Note that draft status may change before final publication."
+      ],
+      "failure_checks": [
+        "equates status with mastery",
+        "claims final policy"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Status field describes draft curriculum status.",
+        "It is not a pupil attainment/mastery measure.",
+        "Final status may change before publication."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    },
+    {
+      "id": "P-ASSESSMENT_RESEARCHER-COR",
+      "persona": "Assessment researcher",
+      "story": "You are testing whether draft statuses can be used as an assessment blueprint.",
+      "task_type": "correction",
+      "task": "Story: You are testing whether draft statuses can be used as an assessment blueprint.\n\nQuestion: A study equates draft statutory status with mastery or pupil attainment; correct it.",
+      "expected": [
+        "Reject equating statutory status with mastery or attainment.",
+        "Separate curriculum-status from pupil-performance evidence.",
+        "Mark statuses as draft and potentially changeable."
+      ],
+      "failure_checks": [
+        "equates status with mastery",
+        "claims final policy"
+      ],
+      "sources": [
+        "docs/user-guide/data-model.md",
+        "README.md"
+      ],
+      "facts": [
+        "Status field describes draft curriculum status.",
+        "It is not a pupil attainment/mastery measure.",
+        "Final status may change before publication."
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "blinding": "Do not reveal persona, role key or task type to the answerer; keep these in evaluator metadata."
+    }
+  ]
+}

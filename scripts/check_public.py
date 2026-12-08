@@ -1,0 +1,89 @@
+"""Compare unauthenticated Pages responses with the exact public Git revision."""
+
+import argparse
+import hashlib
+import json
+import re
+from urllib.request import Request, urlopen
+
+from corpus import COMMIT
+
+REPOSITORY = "chris-page-gov/okf-uk-national-curriculum"
+BASE = "https://chris-page-gov.github.io/okf-uk-national-curriculum/"
+GITHUB = "https://api.github.com/repos/" + REPOSITORY
+
+
+def fetch(url):
+    request = Request(
+        url,
+        headers={
+            "User-Agent": "curriculum-edition-verification/0.1",
+            "Accept-Encoding": "identity",
+        },
+    )
+    with urlopen(request, timeout=45) as response:
+        return response.read()
+
+
+def check(revision):
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Supply the full public Git revision")
+    repo = json.loads(fetch(GITHUB))
+    assert not repo["private"] and repo["default_branch"] == "main"
+    tip = json.loads(fetch(GITHUB + "/commits/main"))["sha"]
+    assert tip == revision, "Default branch revision changed"
+    deployments = json.loads(
+        fetch(GITHUB + "/deployments?environment=github-pages&per_page=20")
+    )
+    deploy = next(d for d in deployments if d["sha"] == revision)
+    status = json.loads(fetch(deploy["statuses_url"]))[0]
+    assert status["state"] == "success", status["state"]
+    raw = f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}/"
+    selected = [
+        "index.html",
+        "walkthrough.html",
+        "evaluation.html",
+        "web/atlas.js",
+        "web/evaluate.js",
+        "okf-explorer.json",
+        "okf-bundle.json",
+        "data/manifest.json",
+        "data/explorer/runtime.json",
+        "data/linked/00.yamlld",
+        "data/linked/00.jsonld.gz",
+        "examples/personas.yamlld",
+        "docs/media/curriculum-atlas.en-GB.vtt",
+        "validation/graph.json",
+    ]
+    files = {}
+    for name in selected:
+        live = fetch(BASE + name)
+        reference = fetch(raw + name)
+        if live != reference:
+            raise ValueError("Published bytes differ: " + name)
+        files[name] = {"bytes": len(live), "sha256": hashlib.sha256(live).hexdigest()}
+    descriptor = json.loads(fetch(BASE + "okf-explorer.json"))
+    assert descriptor["snapshot"] == COMMIT
+    assert (
+        descriptor["counts"]["records"] == 7932
+        and descriptor["counts"]["relationships"] == 38918
+    )
+    return {
+        "status": "passed",
+        "repository": repo["html_url"],
+        "visibility": repo["visibility"],
+        "default_branch": "main",
+        "commit": revision,
+        "deployment_id": deploy["id"],
+        "deployed_at": status["created_at"],
+        "site": BASE,
+        "source_revision": COMMIT,
+        "counts": descriptor["counts"],
+        "files": files,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("revision")
+    print(json.dumps(check(parser.parse_args().revision), indent=2))

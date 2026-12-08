@@ -1,0 +1,20 @@
+[project]
+name = "okf-uk-national-curriculum"
+version = "0.1.0"
+description = "Linked edition of England's draft 2028 curriculum"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "rdflib>=7.5,<8",
+    "PyYAML>=6.0.2,<7",
+    "jsonschema>=4.23,<5",
+    "pyshacl>=0.31,<1",
+    "mcp>=1.26,<2",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14,<1",
+]

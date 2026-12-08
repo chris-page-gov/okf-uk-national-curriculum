@@ -1,0 +1,1517 @@
+'@context':
+  '@version': 1.1
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  okf: https://chris-page-gov.github.io/okf-explorer/ns#
+  prov: http://www.w3.org/ns/prov#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  assertions:
+    '@id': okf:assertion
+    '@container': '@set'
+    '@context':
+      source:
+        '@id': rdf:subject
+        '@type': '@id'
+      predicate:
+        '@id': rdf:predicate
+        '@type': '@id'
+      target:
+        '@id': rdf:object
+        '@type': '@id'
+      kind: rdfs:label
+      label: rdfs:label
+      inverse_label: okf:inverseLabel
+      assertion_status:
+        '@id': okf:assertionStatus
+        '@type': '@vocab'
+      assertion_scope:
+        '@id': okf:assertionScope
+        '@type': '@vocab'
+      official: okf:OfficialAssertion
+      normalized: okf:NormalizedAssertion
+      inferred: okf:InferredAssertion
+      model-derived: okf:ModelDerivedAssertion
+      real-world: okf:RealWorldScope
+      synthetic-fixture: okf:SyntheticFixtureScope
+      authority:
+        '@id': okf:authority
+        '@context':
+          class:
+            '@id': okf:authorityClass
+            '@type': '@vocab'
+          official: okf:OfficialAuthority
+          derived: okf:DerivedAuthority
+          model-assisted: okf:ModelAssistedAuthority
+          synthetic: okf:SyntheticAuthority
+          unclassified: okf:UnclassifiedAuthority
+          label: rdfs:label
+          source:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+      derivation:
+        '@id': okf:derivationMethod
+        '@type': '@id'
+      derivation_activity:
+        '@id': prov:wasGeneratedBy
+        '@type': '@id'
+      rule:
+        '@id': okf:rule
+        '@type': '@id'
+      supporting_assertions:
+        '@id': prov:wasDerivedFrom
+        '@type': '@id'
+        '@container': '@set'
+      confidence_score:
+        '@id': okf:confidenceScore
+        '@type': xsd:decimal
+      strength:
+        '@id': okf:strength
+        '@type': xsd:decimal
+      count:
+        '@id': okf:count
+        '@type': xsd:integer
+      observed_at:
+        '@id': prov:generatedAtTime
+        '@type': xsd:dateTime
+      stale_after:
+        '@id': okf:staleAfter
+        '@type': xsd:dateTime
+      review_status: okf:reviewStatus
+      evidence:
+        '@id': prov:hadPrimarySource
+        '@container': '@set'
+        '@context':
+          type: okf:evidenceType
+          url:
+            '@id': https://schema.org/url
+            '@type': '@id'
+          resource:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+          source_artifact: okf:sourceArtifact
+          source_sha256: okf:sourceSha256
+          source_field: okf:sourceField
+          field_provenance: okf:fieldProvenance
+          source_value: okf:sourceValue
+          source_value_sha256: okf:sourceValueSha256
+          source_value_hash_canonicalization: okf:sourceValueHashCanonicalization
+          literal_sha256: okf:literalSha256
+          locator: okf:sourceLocator
+          normalization:
+            '@id': okf:normalizationRule
+            '@type': '@id'
+          rule_id:
+            '@id': okf:rule
+            '@type': '@id'
+          rationale: okf:rationale
+          retrieved_at:
+            '@id': prov:generatedAtTime
+            '@type': xsd:dateTime
+      rights:
+        '@id': okf:rights
+        '@context':
+          source:
+            '@id': http://purl.org/dc/terms/license
+            '@type': '@id'
+          assertion: okf:assertionRights
+  search_variants:
+    '@id': okf:searchVariant
+    '@container': '@set'
+    '@context':
+      value: rdf:value
+      kind: okf:variantKind
+      language: http://purl.org/dc/terms/language
+      visible:
+        '@id': okf:visible
+        '@type': xsd:boolean
+      activity:
+        '@id': prov:wasGeneratedBy
+        '@type': '@id'
+      rule:
+        '@id': okf:rule
+        '@type': '@id'
+  RelationshipAssertion:
+    '@id': https://chris-page-gov.github.io/okf-explorer/ns#RelationshipAssertion
+    '@context':
+      source:
+        '@id': rdf:subject
+        '@type': '@id'
+      predicate:
+        '@id': rdf:predicate
+        '@type': '@id'
+      target:
+        '@id': rdf:object
+        '@type': '@id'
+      kind: rdfs:label
+      label: rdfs:label
+      inverse_label: okf:inverseLabel
+      assertion_status:
+        '@id': okf:assertionStatus
+        '@type': '@vocab'
+      assertion_scope:
+        '@id': okf:assertionScope
+        '@type': '@vocab'
+      official: okf:OfficialAssertion
+      normalized: okf:NormalizedAssertion
+      inferred: okf:InferredAssertion
+      model-derived: okf:ModelDerivedAssertion
+      real-world: okf:RealWorldScope
+      synthetic-fixture: okf:SyntheticFixtureScope
+      authority:
+        '@id': okf:authority
+        '@context':
+          class:
+            '@id': okf:authorityClass
+            '@type': '@vocab'
+          official: okf:OfficialAuthority
+          derived: okf:DerivedAuthority
+          model-assisted: okf:ModelAssistedAuthority
+          synthetic: okf:SyntheticAuthority
+          unclassified: okf:UnclassifiedAuthority
+          label: rdfs:label
+          source:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+      derivation:
+        '@id': okf:derivationMethod
+        '@type': '@id'
+      derivation_activity:
+        '@id': prov:wasGeneratedBy
+        '@type': '@id'
+      rule:
+        '@id': okf:rule
+        '@type': '@id'
+      supporting_assertions:
+        '@id': prov:wasDerivedFrom
+        '@type': '@id'
+        '@container': '@set'
+      confidence_score:
+        '@id': okf:confidenceScore
+        '@type': xsd:decimal
+      strength:
+        '@id': okf:strength
+        '@type': xsd:decimal
+      count:
+        '@id': okf:count
+        '@type': xsd:integer
+      observed_at:
+        '@id': prov:generatedAtTime
+        '@type': xsd:dateTime
+      stale_after:
+        '@id': okf:staleAfter
+        '@type': xsd:dateTime
+      review_status: okf:reviewStatus
+      evidence:
+        '@id': prov:hadPrimarySource
+        '@container': '@set'
+        '@context':
+          type: okf:evidenceType
+          url:
+            '@id': https://schema.org/url
+            '@type': '@id'
+          resource:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+          source_artifact: okf:sourceArtifact
+          source_sha256: okf:sourceSha256
+          source_field: okf:sourceField
+          field_provenance: okf:fieldProvenance
+          source_value: okf:sourceValue
+          source_value_sha256: okf:sourceValueSha256
+          source_value_hash_canonicalization: okf:sourceValueHashCanonicalization
+          literal_sha256: okf:literalSha256
+          locator: okf:sourceLocator
+          normalization:
+            '@id': okf:normalizationRule
+            '@type': '@id'
+          rule_id:
+            '@id': okf:rule
+            '@type': '@id'
+          rationale: okf:rationale
+          retrieved_at:
+            '@id': prov:generatedAtTime
+            '@type': xsd:dateTime
+      rights:
+        '@id': okf:rights
+        '@context':
+          source:
+            '@id': http://purl.org/dc/terms/license
+            '@type': '@id'
+          assertion: okf:assertionRights
+  route: okf:route
+  core_role: okf:coreRole
+'@graph':
+- '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  route: records/vocabulary-ContentForAllPupils.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/PupilTier
+  http://www.w3.org/2000/01/rdf-schema#isDefinedBy:
+  - '@id': https://nationalcurriculum.uk/def/natcurric
+  http://www.w3.org/2004/02/skos/core#definition:
+  - '@value': Content the programme of study does not restrict to a group of pupils.
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': Content for all pupils
+    '@language': en
+- '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  route: records/vocabulary-DraftStatutoryContent.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/StatutoryStatus
+  http://www.w3.org/2000/01/rdf-schema#isDefinedBy:
+  - '@id': https://nationalcurriculum.uk/def/natcurric
+  http://www.w3.org/2004/02/skos/core#definition:
+  - '@value': 'Content that is shown as statutory in the draft curriculum: schools would be legally required to teach it if it is statutory when the curriculum comes into force. The status may change before the final curriculum is published.'
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': Draft statutory content
+    '@language': en
+- '@id': https://nationalcurriculum.uk/id/2028/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+  route: records/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentGroup
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Computing Key Stage 1 - Artificial Intelligence (AI)
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor:
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  https://nationalcurriculum.uk/def/natcurric/includesStrandOrSubStrand:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  https://nationalcurriculum.uk/def/natcurric/isContentGroupOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/scheme-ks1-computing
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4ea0b834d49a6dfa99c291a2fcefe52571f5e6bb0fd1b50b65daaff715e83421
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4ea0b834d49a6dfa99c291a2fcefe52571f5e6bb0fd1b50b65daaff715e83421/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: 4ea0b834d49a6dfa99c291a2fcefe52571f5e6bb0fd1b50b65daaff715e83421
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/27206702247a3bf6c855adad809b431d2da24e99b174695ced6f517fd9ab80d2
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/27206702247a3bf6c855adad809b431d2da24e99b174695ced6f517fd9ab80d2/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: 27206702247a3bf6c855adad809b431d2da24e99b174695ced6f517fd9ab80d2
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/081c7c46c0aee21c29039863a5e40d7d4a6b696dd651eaa625489d2da3b4051d
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/081c7c46c0aee21c29039863a5e40d7d4a6b696dd651eaa625489d2da3b4051d/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: 081c7c46c0aee21c29039863a5e40d7d4a6b696dd651eaa625489d2da3b4051d
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fd80d1a4737beb3db6bf6359ea48ecfcb3821c171d0b80b994fe6c077e1b235c
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fd80d1a4737beb3db6bf6359ea48ecfcb3821c171d0b80b994fe6c077e1b235c/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: fd80d1a4737beb3db6bf6359ea48ecfcb3821c171d0b80b994fe6c077e1b235c
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/7ac6019eafd5ed8eb82f6a8043bea85f97f5a2756fab2be62fbc137fed46e1de
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesStrandOrSubStrand
+  target: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  kind: includesStrandOrSubStrand
+  label: includes strand or sub-strand
+  inverse_label: is strand or sub-strand included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/7ac6019eafd5ed8eb82f6a8043bea85f97f5a2756fab2be62fbc137fed46e1de/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesStrandOrSubStrand
+    source_value_sha256: 7ac6019eafd5ed8eb82f6a8043bea85f97f5a2756fab2be62fbc137fed46e1de
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d8458f9c49b794b658197790c64fe49fdb5ae6e3336e845bba7a74fb6bfa0780
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks1-computing-artificial-intelligence-ai-777f4a09
+  predicate: https://nationalcurriculum.uk/def/natcurric/isContentGroupOf
+  target: https://nationalcurriculum.uk/id/2028/scheme-ks1-computing
+  kind: isContentGroupOf
+  label: is content group of
+  inverse_label: has content group
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d8458f9c49b794b658197790c64fe49fdb5ae6e3336e845bba7a74fb6bfa0780/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L77
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/isContentGroupOf
+    source_value_sha256: d8458f9c49b794b658197790c64fe49fdb5ae6e3336e845bba7a74fb6bfa0780
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-dbf01348
+  route: records/guidance-dbf01348.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': At key stage 1, AI may be demonstrated by teachers or explored through simulations. Pupils are not required to operate AI tools independently.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  route: records/substrand-artificial-intelligence-ai-777f4a09.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SubStrand
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/strand-computing-data-analysis-and-artificial-intelligence-ai
+  http://www.w3.org/2004/02/skos/core#definition:
+  - '@value': 'The knowledge and skills needed to use AI tools effectively, including the differences between different types of AI, the role of data in training and testing AI technology, and the opportunities these offer. The ethical and societal issues of fairness, accountability and transparency that can arise, and issues of data protection.
+
+
+      Any use of AI should adhere to relevant Department for Education guidance and legal, ethical and safeguarding requirements, ensuring AI is used safely and responsibly.'
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#narrower:
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-analyse-how-ai-technology-is-transforming-the-workplace-and-4ad1f15b
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-describe-in-simple-terms-how-machine-learning-uses-patterns-bc289f47
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-evaluate-how-the-selection-and-quality-of-training-data-61b86ff2
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-explain-how-ai-technology-is-used-across-disciplines-and-b25d574f
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-explain-how-biased-training-data-can-lead-to-biased-outcomes-38afaf9e
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-explain-the-benefits-and-challenges-that-ai-technology-da07c487
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-different-types-of-ai-technology-including-machine-dec73744
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-issues-in-simple-examples-of-training-data-6b844cf3
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-issues-that-may-arise-when-ai-technology-is-f11008df
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-recognise-a-range-of-tasks-that-ai-technology-can-perform-f0972020
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-recognise-that-an-ai-technology-might-overfit-its-model-to-9fd8009f
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-how-and-why-ai-technology-might-present-false-709af10a
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-how-generative-ai-creates-content-by-making-907701a5
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-the-environmental-impact-of-training-and-running-8f1cf77c
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-use-ai-technology-responsibly-making-informed-judgements-8ee23076
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': Artificial Intelligence (AI)
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/descriptorStem:
+  - '@value': Pupils should be taught
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c4287fb76ea99f181c49ef01c6f8ebb130350a9a61549d7f01c6c79623a39e72
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c4287fb76ea99f181c49ef01c6f8ebb130350a9a61549d7f01c6c79623a39e72/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L2063
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: c4287fb76ea99f181c49ef01c6f8ebb130350a9a61549d7f01c6c79623a39e72
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/e522f926dff495d0353447560468282c2e391fe547adad4c5a9ac280a4c001c3
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/e522f926dff495d0353447560468282c2e391fe547adad4c5a9ac280a4c001c3/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L2063
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: e522f926dff495d0353447560468282c2e391fe547adad4c5a9ac280a4c001c3
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/1d12fc4f9c41edda2e1d1e876167b7f02527625c5365f2022cee51336aea73d3
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/1d12fc4f9c41edda2e1d1e876167b7f02527625c5365f2022cee51336aea73d3/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L2063
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: 1d12fc4f9c41edda2e1d1e876167b7f02527625c5365f2022cee51336aea73d3
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/85dc0a330e01be02a6272f0127dbde65933dab832acf6134c3a517b63e552927
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/85dc0a330e01be02a6272f0127dbde65933dab832acf6134c3a517b63e552927/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L2063
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: 85dc0a330e01be02a6272f0127dbde65933dab832acf6134c3a517b63e552927
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/96440c85150c10fa9ca2484ca1cb34492ccb01280536ed89be56f3164ade3f8f
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/96440c85150c10fa9ca2484ca1cb34492ccb01280536ed89be56f3164ade3f8f/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L2063
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 96440c85150c10fa9ca2484ca1cb34492ccb01280536ed89be56f3164ade3f8f
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/example-31fbc8cd
+  route: records/example-31fbc8cd.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Voice assistants can respond to spoken commands, but they do not understand language in the way people do.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Example
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Example - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/examplePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://nationalcurriculum.uk/id/2028/scheme-ks1-computing
+  route: records/scheme-ks1-computing.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Pupils begin to use digital devices purposefully and safely, knowing simple ways to protect themselves and their information. They explore how technology can be both helpful and unhelpful in everyday tasks. They learn that devices are made of different parts, can follow simple instructions and can connect to share information. Pupils create and edit basic digital content using text and images, give and receive simple feedback and start to question whether online information is always accurate. They follow and create simple sequences of instructions (algorithms) and notice patterns. They understand that AI is a technology that can mimic human behaviour and help people do tasks, but that it does not think or feel, and its outputs may be incorrect or misleading. Data analysis is not specified at key stage 1, as pupils begin to develop the relevant statistical understanding through mathematics.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Scheme
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': KS1 Computing
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/coversKeyStage:
+  - '@id': https://nationalcurriculum.uk/id/2028/key-stage-1
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  https://nationalcurriculum.uk/def/natcurric/isSchemeOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/subject-computing
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/26cfccb0551aacc6267be4f671c88196820b2d1d64a04d9b0718c4a6ca6424d8
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/scheme-ks1-computing
+  predicate: https://nationalcurriculum.uk/def/natcurric/coversKeyStage
+  target: https://nationalcurriculum.uk/id/2028/key-stage-1
+  kind: coversKeyStage
+  label: covers key stage
+  inverse_label: is key stage covered by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/26cfccb0551aacc6267be4f671c88196820b2d1d64a04d9b0718c4a6ca6424d8/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L278
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/coversKeyStage
+    source_value_sha256: 26cfccb0551aacc6267be4f671c88196820b2d1d64a04d9b0718c4a6ca6424d8
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f66be39d01c9f1b4e3aadcda66cabbab9584455b1cd30c82683d25bfa3c97e42
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/scheme-ks1-computing
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f66be39d01c9f1b4e3aadcda66cabbab9584455b1cd30c82683d25bfa3c97e42/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L278
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: f66be39d01c9f1b4e3aadcda66cabbab9584455b1cd30c82683d25bfa3c97e42
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/a6f42e67fcdc7f6ebc02d1a8d379c8d4e53ae8b36db0599778b9c42a812a2239
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/scheme-ks1-computing
+  predicate: https://nationalcurriculum.uk/def/natcurric/isSchemeOf
+  target: https://nationalcurriculum.uk/id/2028/subject-computing
+  kind: isSchemeOf
+  label: is scheme of
+  inverse_label: has scheme
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/a6f42e67fcdc7f6ebc02d1a8d379c8d4e53ae8b36db0599778b9c42a812a2239/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L278
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/isSchemeOf
+    source_value_sha256: a6f42e67fcdc7f6ebc02d1a8d379c8d4e53ae8b36db0599778b9c42a812a2239
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/subject-computing
+  route: records/subject-computing.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Subject
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Computing
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/coversStrand:
+  - '@id': https://nationalcurriculum.uk/id/2028/strand-computing-algorithms-programs-and-systems
+  - '@id': https://nationalcurriculum.uk/id/2028/strand-computing-data-analysis-and-artificial-intelligence-ai
+  - '@id': https://nationalcurriculum.uk/id/2028/strand-computing-digital-literacy-and-creative-making
+  https://nationalcurriculum.uk/def/natcurric/hasAim:
+  - '@id': https://nationalcurriculum.uk/id/2028/aim-computing-268f3b59
+  - '@id': https://nationalcurriculum.uk/id/2028/aim-computing-3508c75f
+  - '@id': https://nationalcurriculum.uk/id/2028/aim-computing-547024eb
+  - '@id': https://nationalcurriculum.uk/id/2028/aim-computing-565297de
+  - '@id': https://nationalcurriculum.uk/id/2028/aim-computing-e3508b0f
+  https://nationalcurriculum.uk/def/natcurric/hasGlossary:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-computing
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  https://nationalcurriculum.uk/def/natcurric/isSubjectOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/subjectgroup-computing
+  https://nationalcurriculum.uk/def/natcurric/subjectRationale:
+  - '@value': 'A high-quality computing education inspires pupils’ curiosity, confidence and agency in a world increasingly shaped by data, automation and artificial intelligence (AI). It equips them with the fundamental computing knowledge and skills needed to become critical users and creative producers of digital artefacts, applying computational thinking to solve problems and innovate.
+
+      Pupils develop a foundational understanding of computer science by designing and evaluating algorithms and implementing them as programs. They learn how data is collected, represented, processed and applied to create new insights and support decisions. They apply this growing knowledge and understanding to create and evaluate digital artefacts with increasing independence, purpose and technical skill.
+
+      As they progress, pupils deepen their understanding of the opportunities digital technologies offer and their ethical, social and environmental implications. Pupils develop the digital literacy needed to adapt to ongoing technological change and the confidence needed for lifelong learning, future employment and active participation in the digital society they will help shape.'
+    '@language': en
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ad596c5997add4397389fb9a85bc57bbb560d026c68514b4fd0413f69a870506
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/subject-computing
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ad596c5997add4397389fb9a85bc57bbb560d026c68514b4fd0413f69a870506/evidence/e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-programme-structure.ttl#L310
+    source_artifact: data/natcurric-2028/subjects/computing/computing-programme-structure.ttl
+    source_sha256: e38db95f0e15014601484c07c4b235d8126e5ad6cde6d7dd76166ba221b76599
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: ad596c5997add4397389fb9a85bc57bbb560d026c68514b4fd0413f69a870506
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  route: records/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': understand that information produced by AI technology may be incorrect or misleading
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/descriptorConnector:
+  - '@value': to
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasExample:
+  - '@id': https://nationalcurriculum.uk/id/2028/example-e464b43d
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c60cd03ae105aabe52f7445009b202e719e1246bc4dda781824bee0993750236
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c60cd03ae105aabe52f7445009b202e719e1246bc4dda781824bee0993750236/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: c60cd03ae105aabe52f7445009b202e719e1246bc4dda781824bee0993750236
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fa3b8792437b0aa49cd8d8cc4a20a623b0a706d3494e4696a52c0e091776a9a2
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasExample
+  target: https://nationalcurriculum.uk/id/2028/example-e464b43d
+  kind: hasExample
+  label: has example
+  inverse_label: is example of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fa3b8792437b0aa49cd8d8cc4a20a623b0a706d3494e4696a52c0e091776a9a2/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasExample
+    source_value_sha256: fa3b8792437b0aa49cd8d8cc4a20a623b0a706d3494e4696a52c0e091776a9a2
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c20d83dae4cbfd18e11bb389b0ed699225b891585e108ab04775526bc4f77eca
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c20d83dae4cbfd18e11bb389b0ed699225b891585e108ab04775526bc4f77eca/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: c20d83dae4cbfd18e11bb389b0ed699225b891585e108ab04775526bc4f77eca
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/64f36b5bcad8ec270b38a6422e2de5946bc78a414ead323f3e3761cc2b532756
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/64f36b5bcad8ec270b38a6422e2de5946bc78a414ead323f3e3761cc2b532756/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 64f36b5bcad8ec270b38a6422e2de5946bc78a414ead323f3e3761cc2b532756
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  route: records/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#narrower:
+  - '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-make-plausible-suggestions-about-the-type-of-data-required-48058181
+  - '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-make-predictions-about-the-reliability-of-a-simple-image-9987dc22
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': understand that AI technology uses patterns in data to sort data into categories
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/descriptorConnector:
+  - '@value': to
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/69a2151b676f3b60ce44c4255bfb561daf8256cadf884e927a900b6d6be8642e
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/69a2151b676f3b60ce44c4255bfb561daf8256cadf884e927a900b6d6be8642e/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L762
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: 69a2151b676f3b60ce44c4255bfb561daf8256cadf884e927a900b6d6be8642e
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f9bbce2630d675e4dbf90e40ae83b4ba1eb430bbdf4aabad5103ae3b5bd291ce
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f9bbce2630d675e4dbf90e40ae83b4ba1eb430bbdf4aabad5103ae3b5bd291ce/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L762
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: f9bbce2630d675e4dbf90e40ae83b4ba1eb430bbdf4aabad5103ae3b5bd291ce
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fe823500ee475a2819c3265ed7c16baceec38fee80ee57a23b6416dac59241d5
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fe823500ee475a2819c3265ed7c16baceec38fee80ee57a23b6416dac59241d5/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L762
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: fe823500ee475a2819c3265ed7c16baceec38fee80ee57a23b6416dac59241d5
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/example-8f37798a
+  route: records/example-8f37798a.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Voice assistants and image recognition are examples of AI technology.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Example
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Example - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/examplePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  route: records/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': be aware that computers can be designed to perform tasks that mimic human behaviour, but they do not think or feel
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/descriptorConnector:
+  - '@value': to
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasExample:
+  - '@id': https://nationalcurriculum.uk/id/2028/example-31fbc8cd
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  https://nationalcurriculum.uk/def/natcurric/hasSupportingGuidance:
+  - '@id': https://nationalcurriculum.uk/id/2028/guidance-dbf01348
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/25d5d732fbd06688ce99a8937d573d6d5aa96796c8fed487216019e4e1058345
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/25d5d732fbd06688ce99a8937d573d6d5aa96796c8fed487216019e4e1058345/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L124
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: 25d5d732fbd06688ce99a8937d573d6d5aa96796c8fed487216019e4e1058345
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/412d3e185453292b7ff04739e40794bd7386a26ab56a2902397caaf892f7678e
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasExample
+  target: https://nationalcurriculum.uk/id/2028/example-31fbc8cd
+  kind: hasExample
+  label: has example
+  inverse_label: is example of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/412d3e185453292b7ff04739e40794bd7386a26ab56a2902397caaf892f7678e/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L124
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasExample
+    source_value_sha256: 412d3e185453292b7ff04739e40794bd7386a26ab56a2902397caaf892f7678e
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2486cd491c5fc95913d43504a1304e7e2c8e2be4367cff09cc3fdaa252185088
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2486cd491c5fc95913d43504a1304e7e2c8e2be4367cff09cc3fdaa252185088/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L124
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: 2486cd491c5fc95913d43504a1304e7e2c8e2be4367cff09cc3fdaa252185088
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2dec2b2afec75a172e403269b97b1e15a6946350b8b31791d8300239d5596b8d
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2dec2b2afec75a172e403269b97b1e15a6946350b8b31791d8300239d5596b8d/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L124
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 2dec2b2afec75a172e403269b97b1e15a6946350b8b31791d8300239d5596b8d
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f3a3eecd0e32b9cdb3a05bc428d1af83147777d3f6c7fc8756df0b26d6b7bf58
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasSupportingGuidance
+  target: https://nationalcurriculum.uk/id/2028/guidance-dbf01348
+  kind: hasSupportingGuidance
+  label: has supporting guidance
+  inverse_label: is supporting guidance of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f3a3eecd0e32b9cdb3a05bc428d1af83147777d3f6c7fc8756df0b26d6b7bf58/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L124
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasSupportingGuidance
+    source_value_sha256: f3a3eecd0e32b9cdb3a05bc428d1af83147777d3f6c7fc8756df0b26d6b7bf58
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/key-stage-1
+  route: records/key-stage-1.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/KeyStage
+  http://www.w3.org/2000/01/rdf-schema#comment:
+  - '@value': 'Key stage 1: years 1 and 2 (ages 5 to 7).'
+    '@language': en
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Key Stage 1
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#notation:
+  - '@value': KS1
+  https://nationalcurriculum.uk/def/natcurric/isKeyStageOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/phase-primary
+  https://nationalcurriculum.uk/def/natcurric/lowerAgeBoundary:
+  - '@value': '5'
+    '@type': http://www.w3.org/2001/XMLSchema#nonNegativeInteger
+  https://nationalcurriculum.uk/def/natcurric/upperAgeBoundary:
+  - '@value': '7'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  route: records/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': identify common uses of AI technology in everyday life
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/descriptorConnector:
+  - '@value': to
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasExample:
+  - '@id': https://nationalcurriculum.uk/id/2028/example-8f37798a
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/03e16d1db195ce68527a1b82e5f5ee48b58947170ebcebe07077db016cae1bfe
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/substrand-artificial-intelligence-ai-777f4a09
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/03e16d1db195ce68527a1b82e5f5ee48b58947170ebcebe07077db016cae1bfe/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L423
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: 03e16d1db195ce68527a1b82e5f5ee48b58947170ebcebe07077db016cae1bfe
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/bfb5f8622e5d1ee08d9841997914600d1d1c1e4bc8135af51daa1ac41efd06aa
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasExample
+  target: https://nationalcurriculum.uk/id/2028/example-8f37798a
+  kind: hasExample
+  label: has example
+  inverse_label: is example of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/bfb5f8622e5d1ee08d9841997914600d1d1c1e4bc8135af51daa1ac41efd06aa/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L423
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasExample
+    source_value_sha256: bfb5f8622e5d1ee08d9841997914600d1d1c1e4bc8135af51daa1ac41efd06aa
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/858eeb17a37a185bfd9d8ad3f35622dc005d08108af8d63502a1a11ae6b8c09d
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/858eeb17a37a185bfd9d8ad3f35622dc005d08108af8d63502a1a11ae6b8c09d/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L423
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: 858eeb17a37a185bfd9d8ad3f35622dc005d08108af8d63502a1a11ae6b8c09d
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/51fb9cdfae236a579e2fc9c655f7b8a0cdfb8cabd4e780818a91ca9cdab4b6d2
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/51fb9cdfae236a579e2fc9c655f7b8a0cdfb8cabd4e780818a91ca9cdab4b6d2/evidence/b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl#L423
+    source_artifact: data/natcurric-2028/subjects/computing/computing-knowledge-taxonomy.ttl
+    source_sha256: b335bd4c87f8b3abeaeb7d5f564e02da39a6a78bcbb8a4cbbe7c3d2987cdbec7
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 51fb9cdfae236a579e2fc9c655f7b8a0cdfb8cabd4e780818a91ca9cdab4b6d2
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/example-e464b43d
+  route: records/example-e464b43d.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': An AI tool may provide an answer that sounds convincing but is incorrect because it identifies patterns in data rather than understanding information in the way people do.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Example
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Example - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/examplePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent

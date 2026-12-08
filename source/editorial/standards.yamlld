@@ -1,0 +1,79 @@
+'@context':
+  dct: http://purl.org/dc/terms/
+  schema: https://schema.org/
+  name: schema:name
+  description: schema:description
+  references:
+    '@id': dct:references
+    '@type': '@id'
+'@graph':
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md
+  '@type': schema:CreativeWork
+  name: International curriculum design review
+  references:
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-1
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-2
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-3
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-4
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-5
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-6
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-7
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-8
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-9
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-10
+  - https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-11
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-1
+  '@type': schema:CreativeWork
+  name: ACARA version 9
+  description: Preserve curriculum version and original statement order.
+  references: https://www.australiancurriculum.edu.au/machine-readable-australian-curriculum
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-2
+  '@type': schema:CreativeWork
+  name: Udir Grep
+  description: Inspect subject, stage and language before proposing an alignment.
+  references: https://www.udir.no/om-udir/data/kl06-grep/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-3
+  '@type': schema:CreativeWork
+  name: CASE specification
+  description: Represent a framework item independently of its associations and framework version.
+  references: https://standards.1edtech.org/case/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-4
+  '@type': schema:CreativeWork
+  name: OpenSALT
+  description: Support human inspection and editing of proposed framework alignments.
+  references: https://opensalt.net/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-5
+  '@type': schema:CreativeWork
+  name: Learning Commons alignment example
+  description: Retain evidence and review status for proposed standards alignment.
+  references: https://learningcommons.org/resources/academic-standards-alignment/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-6
+  '@type': schema:CreativeWork
+  name: DCMI LRMI
+  description: Link a resource to an explicit curriculum target.
+  references: https://www.dublincore.org/specifications/lrmi/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-7
+  '@type': schema:CreativeWork
+  name: SKOS
+  description: Preserve concepts, schemes, label languages and the strength of a mapping.
+  references: https://www.w3.org/TR/skos-reference/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-8
+  '@type': schema:CreativeWork
+  name: UNESCO Thesaurus
+  description: Use a multilingual vocabulary for discovery and review each proposed mapping.
+  references: https://vocabularies.unesco.org/browser/thesaurus/en/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-9
+  '@type': schema:CreativeWork
+  name: EEF metacognition and self-regulation
+  description: Review how the activity models checking an answer against observable evidence.
+  references: https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-10
+  '@type': schema:CreativeWork
+  name: CAST UDL Guidelines
+  description: Allow different ways of responding while preserving the intended learning goal.
+  references: https://udlguidelines.cast.org/
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/research/international.md#design-11
+  '@type': schema:CreativeWork
+  name: Cabinet paper, printed page A12
+  description: Record SIF as historical evidence of school data exchange in Warwickshire.
+  references: https://warwickshire.moderngov.co.uk/Data/Cabinet/200912171345/Agenda/iP2pxtz04u2bFmr9LAdHJ2fZAn8a.pdf#page=42

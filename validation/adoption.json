@@ -1,0 +1,19 @@
+{
+  "schema": "okf-repository-adoption-check.v1",
+  "scope": "repository-foundations-only",
+  "core_validation": "not-run",
+  "semantic_validation": "not-run",
+  "consumer_validation": "not-run",
+  "workflow_execution": "not-run",
+  "publication_authority": "unchanged",
+  "existing_workflows": [
+    ".github/workflows/validate.yml"
+  ],
+  "declared_core_version": "0.3",
+  "semantic_contract_schema": "okf-repository-semantic-contract.v2",
+  "publication_contract_schema": "okf-repository-publication-contract.v1",
+  "publication_contract_validation": "supported-schema-passed",
+  "tracking_context": "passed",
+  "status": "passed",
+  "errors": []
+}

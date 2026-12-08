@@ -1,0 +1,104 @@
+{
+  "counts": {
+    "draft_status": {
+      "Draft non-statutory content": 3310,
+      "Draft statutory content": 4005,
+      "Unspecified": 617
+    },
+    "record_kind": {
+      "Aim": 93,
+      "Class": 28,
+      "Concept": 4061,
+      "ConceptScheme": 3,
+      "ContentDescriptor": 2055,
+      "ContentGroup": 482,
+      "ContentSelectionGuidance": 1,
+      "Curriculum": 1,
+      "DatatypeProperty": 12,
+      "Discipline": 13,
+      "Example": 1614,
+      "Glossary": 2,
+      "GlossaryTerm": 212,
+      "KeyStage": 4,
+      "KnowledgeTaxonomy": 1,
+      "ObjectProperty": 42,
+      "Phase": 2,
+      "Phoneme": 77,
+      "PupilTier": 2,
+      "Scheme": 57,
+      "StatutoryStatus": 4,
+      "Strand": 63,
+      "SubContentDescriptor": 1596,
+      "SubStrand": 116,
+      "Subject": 17,
+      "SubjectGroup": 13,
+      "SubjectPractice": 16,
+      "SubjectPracticeGroup": 4,
+      "SubjectPracticeStatement": 51,
+      "SupportingGuidance": 1420,
+      "WordList": 105,
+      "WordListItem": 799,
+      "YearGroup": 11
+    },
+    "stage": {
+      "Key Stage 1": 1270,
+      "Key Stage 2": 2730,
+      "Key Stage 3": 2711,
+      "Key Stage 4": 1156,
+      "Unspecified": 768
+    },
+    "subject": {
+      "Art and design": 175,
+      "Biology": 446,
+      "Chemistry": 382,
+      "Citizenship": 227,
+      "Computing": 357,
+      "Design and technology": 115,
+      "Drama": 37,
+      "English": 1877,
+      "Food and nutrition": 128,
+      "Geography": 188,
+      "History": 267,
+      "Languages": 1628,
+      "Mathematics": 1084,
+      "Music": 217,
+      "Physical education": 212,
+      "Physics": 418,
+      "Relationships, sex and health education": 249,
+      "Unspecified": 133
+    },
+    "tier": {
+      "Additional content for higher-attaining pupils": 49,
+      "Content for all pupils": 3602,
+      "Unspecified": 4281
+    },
+    "year": {
+      "Unspecified": 5979,
+      "Year 1": 338,
+      "Year 10": 1,
+      "Year 11": 1,
+      "Year 2": 418,
+      "Year 3": 460,
+      "Year 4": 480,
+      "Year 5": 494,
+      "Year 6": 465,
+      "Year 7": 1,
+      "Year 8": 1,
+      "Year 9": 1
+    }
+  },
+  "errors": [],
+  "inputs": {
+    "bundle": {
+      "path": "domain-profile/facet-plane.json",
+      "sha256": "17b845bb376d4ebb768a48ff45f42329f288b77377b382a9c8ad2658cfdc4d05"
+    },
+    "profile": {
+      "path": "domain-profile/profile.json",
+      "sha256": "6be5588cec82998c1cae61b65d335032cb17c600881c811b5f2c4ec2de3c81e4"
+    }
+  },
+  "limits": "Validates supplied producer bytes; does not prove domain relevance, full-source coverage or actual browser behaviour.",
+  "schema": "okf-foundry-facet-receipt.v1",
+  "status": "passed"
+}

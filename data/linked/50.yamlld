@@ -1,0 +1,2901 @@
+'@context':
+  '@version': 1.1
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  okf: https://chris-page-gov.github.io/okf-explorer/ns#
+  prov: http://www.w3.org/ns/prov#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  assertions:
+    '@id': okf:assertion
+    '@container': '@set'
+    '@context':
+      source:
+        '@id': rdf:subject
+        '@type': '@id'
+      predicate:
+        '@id': rdf:predicate
+        '@type': '@id'
+      target:
+        '@id': rdf:object
+        '@type': '@id'
+      kind: rdfs:label
+      label: rdfs:label
+      inverse_label: okf:inverseLabel
+      assertion_status:
+        '@id': okf:assertionStatus
+        '@type': '@vocab'
+      assertion_scope:
+        '@id': okf:assertionScope
+        '@type': '@vocab'
+      official: okf:OfficialAssertion
+      normalized: okf:NormalizedAssertion
+      inferred: okf:InferredAssertion
+      model-derived: okf:ModelDerivedAssertion
+      real-world: okf:RealWorldScope
+      synthetic-fixture: okf:SyntheticFixtureScope
+      authority:
+        '@id': okf:authority
+        '@context':
+          class:
+            '@id': okf:authorityClass
+            '@type': '@vocab'
+          official: okf:OfficialAuthority
+          derived: okf:DerivedAuthority
+          model-assisted: okf:ModelAssistedAuthority
+          synthetic: okf:SyntheticAuthority
+          unclassified: okf:UnclassifiedAuthority
+          label: rdfs:label
+          source:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+      derivation:
+        '@id': okf:derivationMethod
+        '@type': '@id'
+      derivation_activity:
+        '@id': prov:wasGeneratedBy
+        '@type': '@id'
+      rule:
+        '@id': okf:rule
+        '@type': '@id'
+      supporting_assertions:
+        '@id': prov:wasDerivedFrom
+        '@type': '@id'
+        '@container': '@set'
+      confidence_score:
+        '@id': okf:confidenceScore
+        '@type': xsd:decimal
+      strength:
+        '@id': okf:strength
+        '@type': xsd:decimal
+      count:
+        '@id': okf:count
+        '@type': xsd:integer
+      observed_at:
+        '@id': prov:generatedAtTime
+        '@type': xsd:dateTime
+      stale_after:
+        '@id': okf:staleAfter
+        '@type': xsd:dateTime
+      review_status: okf:reviewStatus
+      evidence:
+        '@id': prov:hadPrimarySource
+        '@container': '@set'
+        '@context':
+          type: okf:evidenceType
+          url:
+            '@id': https://schema.org/url
+            '@type': '@id'
+          resource:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+          source_artifact: okf:sourceArtifact
+          source_sha256: okf:sourceSha256
+          source_field: okf:sourceField
+          field_provenance: okf:fieldProvenance
+          source_value: okf:sourceValue
+          source_value_sha256: okf:sourceValueSha256
+          source_value_hash_canonicalization: okf:sourceValueHashCanonicalization
+          literal_sha256: okf:literalSha256
+          locator: okf:sourceLocator
+          normalization:
+            '@id': okf:normalizationRule
+            '@type': '@id'
+          rule_id:
+            '@id': okf:rule
+            '@type': '@id'
+          rationale: okf:rationale
+          retrieved_at:
+            '@id': prov:generatedAtTime
+            '@type': xsd:dateTime
+      rights:
+        '@id': okf:rights
+        '@context':
+          source:
+            '@id': http://purl.org/dc/terms/license
+            '@type': '@id'
+          assertion: okf:assertionRights
+  search_variants:
+    '@id': okf:searchVariant
+    '@container': '@set'
+    '@context':
+      value: rdf:value
+      kind: okf:variantKind
+      language: http://purl.org/dc/terms/language
+      visible:
+        '@id': okf:visible
+        '@type': xsd:boolean
+      activity:
+        '@id': prov:wasGeneratedBy
+        '@type': '@id'
+      rule:
+        '@id': okf:rule
+        '@type': '@id'
+  RelationshipAssertion:
+    '@id': https://chris-page-gov.github.io/okf-explorer/ns#RelationshipAssertion
+    '@context':
+      source:
+        '@id': rdf:subject
+        '@type': '@id'
+      predicate:
+        '@id': rdf:predicate
+        '@type': '@id'
+      target:
+        '@id': rdf:object
+        '@type': '@id'
+      kind: rdfs:label
+      label: rdfs:label
+      inverse_label: okf:inverseLabel
+      assertion_status:
+        '@id': okf:assertionStatus
+        '@type': '@vocab'
+      assertion_scope:
+        '@id': okf:assertionScope
+        '@type': '@vocab'
+      official: okf:OfficialAssertion
+      normalized: okf:NormalizedAssertion
+      inferred: okf:InferredAssertion
+      model-derived: okf:ModelDerivedAssertion
+      real-world: okf:RealWorldScope
+      synthetic-fixture: okf:SyntheticFixtureScope
+      authority:
+        '@id': okf:authority
+        '@context':
+          class:
+            '@id': okf:authorityClass
+            '@type': '@vocab'
+          official: okf:OfficialAuthority
+          derived: okf:DerivedAuthority
+          model-assisted: okf:ModelAssistedAuthority
+          synthetic: okf:SyntheticAuthority
+          unclassified: okf:UnclassifiedAuthority
+          label: rdfs:label
+          source:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+      derivation:
+        '@id': okf:derivationMethod
+        '@type': '@id'
+      derivation_activity:
+        '@id': prov:wasGeneratedBy
+        '@type': '@id'
+      rule:
+        '@id': okf:rule
+        '@type': '@id'
+      supporting_assertions:
+        '@id': prov:wasDerivedFrom
+        '@type': '@id'
+        '@container': '@set'
+      confidence_score:
+        '@id': okf:confidenceScore
+        '@type': xsd:decimal
+      strength:
+        '@id': okf:strength
+        '@type': xsd:decimal
+      count:
+        '@id': okf:count
+        '@type': xsd:integer
+      observed_at:
+        '@id': prov:generatedAtTime
+        '@type': xsd:dateTime
+      stale_after:
+        '@id': okf:staleAfter
+        '@type': xsd:dateTime
+      review_status: okf:reviewStatus
+      evidence:
+        '@id': prov:hadPrimarySource
+        '@container': '@set'
+        '@context':
+          type: okf:evidenceType
+          url:
+            '@id': https://schema.org/url
+            '@type': '@id'
+          resource:
+            '@id': http://purl.org/dc/terms/source
+            '@type': '@id'
+          source_artifact: okf:sourceArtifact
+          source_sha256: okf:sourceSha256
+          source_field: okf:sourceField
+          field_provenance: okf:fieldProvenance
+          source_value: okf:sourceValue
+          source_value_sha256: okf:sourceValueSha256
+          source_value_hash_canonicalization: okf:sourceValueHashCanonicalization
+          literal_sha256: okf:literalSha256
+          locator: okf:sourceLocator
+          normalization:
+            '@id': okf:normalizationRule
+            '@type': '@id'
+          rule_id:
+            '@id': okf:rule
+            '@type': '@id'
+          rationale: okf:rationale
+          retrieved_at:
+            '@id': prov:generatedAtTime
+            '@type': xsd:dateTime
+      rights:
+        '@id': okf:rights
+        '@context':
+          source:
+            '@id': http://purl.org/dc/terms/license
+            '@type': '@id'
+          assertion: okf:assertionRights
+  route: okf:route
+  core_role: okf:coreRole
+'@graph':
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  route: records/contentdescriptor-compose-fae4cedc.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-improvising-composing-and-arranging-49be4f79
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#narrower:
+  - '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-harmonically-using-primary-and-secondary-chords-8e8e4eb3
+  - '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-melodically-by-continuing-and-developing-given-starting-90a00407
+  - '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-rhythmically-using-untuned-percussion-and-in-combination-b70a0f5f
+  - '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-stylistically-in-keeping-with-a-given-style-or-genre-d9f47bf2
+  - '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-texturally-by-combining-melody-harmony-and-bass-lines-and-136ff128
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': 'compose:'
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/descriptorConnector:
+  - '@value': to
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f0d3059634b4b3587c6df8c05ba6daa475f7a8d5c9a38448fdce0cba350de8f9
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f0d3059634b4b3587c6df8c05ba6daa475f7a8d5c9a38448fdce0cba350de8f9/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: f0d3059634b4b3587c6df8c05ba6daa475f7a8d5c9a38448fdce0cba350de8f9
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ada80dae40b4f0ec0ad8394b33665ea90ab55ceb05979edaf60b7d1c37891a9a
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/substrand-improvising-composing-and-arranging-49be4f79
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ada80dae40b4f0ec0ad8394b33665ea90ab55ceb05979edaf60b7d1c37891a9a/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: ada80dae40b4f0ec0ad8394b33665ea90ab55ceb05979edaf60b7d1c37891a9a
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/e068199afae8d5aa5151677cc37c711059366bf8bb3752d4dad379d760a0c810
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/e068199afae8d5aa5151677cc37c711059366bf8bb3752d4dad379d760a0c810/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: e068199afae8d5aa5151677cc37c711059366bf8bb3752d4dad379d760a0c810
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5a093a9752694cac315f12e08a0eca049729c0e0fbfe4f81a0b642f5aa53b8a6
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-harmonically-using-primary-and-secondary-chords-8e8e4eb3
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5a093a9752694cac315f12e08a0eca049729c0e0fbfe4f81a0b642f5aa53b8a6/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: 5a093a9752694cac315f12e08a0eca049729c0e0fbfe4f81a0b642f5aa53b8a6
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5fd06110c52672ea256176ffa2bba7947791f70b67c5a83c2e2ecf025fcc0eaa
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-melodically-by-continuing-and-developing-given-starting-90a00407
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5fd06110c52672ea256176ffa2bba7947791f70b67c5a83c2e2ecf025fcc0eaa/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: 5fd06110c52672ea256176ffa2bba7947791f70b67c5a83c2e2ecf025fcc0eaa
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/15e56d817af232deb81c55b581514455482778ae8723bd7632e0573f144cf6e9
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-rhythmically-using-untuned-percussion-and-in-combination-b70a0f5f
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/15e56d817af232deb81c55b581514455482778ae8723bd7632e0573f144cf6e9/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: 15e56d817af232deb81c55b581514455482778ae8723bd7632e0573f144cf6e9
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/e55c110e03cb1281ebaf67e7d84af0dd993f9b88ded96ece406ad2f4a5f2d073
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-stylistically-in-keeping-with-a-given-style-or-genre-d9f47bf2
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/e55c110e03cb1281ebaf67e7d84af0dd993f9b88ded96ece406ad2f4a5f2d073/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: e55c110e03cb1281ebaf67e7d84af0dd993f9b88ded96ece406ad2f4a5f2d073
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/543d7632cbcda52726a43c78a73c18d2bbf5578b2fc8544d62f4b6383cd5ac22
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: http://www.w3.org/2004/02/skos/core#narrower
+  target: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-texturally-by-combining-melody-harmony-and-bass-lines-and-136ff128
+  kind: narrower
+  label: narrower concept
+  inverse_label: broader concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/543d7632cbcda52726a43c78a73c18d2bbf5578b2fc8544d62f4b6383cd5ac22/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#narrower
+    source_value_sha256: 543d7632cbcda52726a43c78a73c18d2bbf5578b2fc8544d62f4b6383cd5ac22
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/8af0976048f38c42122e72d5f05e27f12377ed00182c0fa9031406b1087218d7
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/8af0976048f38c42122e72d5f05e27f12377ed00182c0fa9031406b1087218d7/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: 8af0976048f38c42122e72d5f05e27f12377ed00182c0fa9031406b1087218d7
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5e7d6f7035aa2d7c709c49fff484feae1b82e12a7ff543ef8bc8e42570946969
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-compose-fae4cedc
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5e7d6f7035aa2d7c709c49fff484feae1b82e12a7ff543ef8bc8e42570946969/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L98
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 5e7d6f7035aa2d7c709c49fff484feae1b82e12a7ff543ef8bc8e42570946969
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796
+  route: records/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-communities-and-belonging-5141645d
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': how communities are shaped and change, and different ideas about representation and identity
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/descriptorConnector:
+  - '@value': about
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasExample:
+  - '@id': https://nationalcurriculum.uk/id/2028/example-68297d1e
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/8681bc84d718490bde5220f4f3cb5293696663ed6dc3f2e20107031ffcbbdce0
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/8681bc84d718490bde5220f4f3cb5293696663ed6dc3f2e20107031ffcbbdce0/evidence/a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L265
+    source_artifact: data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl
+    source_sha256: a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 8681bc84d718490bde5220f4f3cb5293696663ed6dc3f2e20107031ffcbbdce0
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/db9fd4c8a958e587bbe6b3b091983e5fca83632a7f7424a2cb8a4e26d9a42861
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/substrand-communities-and-belonging-5141645d
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/db9fd4c8a958e587bbe6b3b091983e5fca83632a7f7424a2cb8a4e26d9a42861/evidence/a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L265
+    source_artifact: data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl
+    source_sha256: a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: db9fd4c8a958e587bbe6b3b091983e5fca83632a7f7424a2cb8a4e26d9a42861
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/62c6d4b152b6c0af5bcbf000a64821dff6e7b5a50c04fe5d398781432b94e670
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/62c6d4b152b6c0af5bcbf000a64821dff6e7b5a50c04fe5d398781432b94e670/evidence/a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L265
+    source_artifact: data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl
+    source_sha256: a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: 62c6d4b152b6c0af5bcbf000a64821dff6e7b5a50c04fe5d398781432b94e670
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2cf327a96ec3d8fa07fc05185a5c39dc0fa9a499b875774a723b5d4723fc60af
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasExample
+  target: https://nationalcurriculum.uk/id/2028/example-68297d1e
+  kind: hasExample
+  label: has example
+  inverse_label: is example of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2cf327a96ec3d8fa07fc05185a5c39dc0fa9a499b875774a723b5d4723fc60af/evidence/a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L265
+    source_artifact: data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl
+    source_sha256: a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasExample
+    source_value_sha256: 2cf327a96ec3d8fa07fc05185a5c39dc0fa9a499b875774a723b5d4723fc60af
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d90a179e54b207a3d24803d77e20ed2559f71c33a9805dfa1cde49c86417ddbb
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d90a179e54b207a3d24803d77e20ed2559f71c33a9805dfa1cde49c86417ddbb/evidence/a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L265
+    source_artifact: data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl
+    source_sha256: a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: d90a179e54b207a3d24803d77e20ed2559f71c33a9805dfa1cde49c86417ddbb
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c8f8739e79ce2934b6dd2b1e393bc0a8d99fd0c720a3b10f6f7231283690d2aa
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-communities-are-shaped-and-change-and-different-ideas-a4538796
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c8f8739e79ce2934b6dd2b1e393bc0a8d99fd0c720a3b10f6f7231283690d2aa/evidence/a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl#L265
+    source_artifact: data/natcurric-2028/subjects/citizenship/citizenship-knowledge-taxonomy.ttl
+    source_sha256: a8c2b6db5111c568fefc25fd585400aaa3abe419f9c68a91e2657883acbccd67
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: c8f8739e79ce2934b6dd2b1e393bc0a8d99fd0c720a3b10f6f7231283690d2aa
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-use-of-alcohol-and-drugs-can-lead-people-to-take-3d949d57
+  route: records/contentdescriptor-how-the-use-of-alcohol-and-drugs-can-lead-people-to-take-3d949d57.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/substrand-intimate-and-sexual-relationships-including-sexual-health-6941749d
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': how the use of alcohol and drugs can lead people to take risks in their sexual behaviour
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/0066f27125ab05a5a7599bf8084b96181a8e4689c5b878a588ffafc506562da8
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-use-of-alcohol-and-drugs-can-lead-people-to-take-3d949d57
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/ContentDescriptor
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/0066f27125ab05a5a7599bf8084b96181a8e4689c5b878a588ffafc506562da8/evidence/7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L267
+    source_artifact: data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl
+    source_sha256: 7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 0066f27125ab05a5a7599bf8084b96181a8e4689c5b878a588ffafc506562da8
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/afc64e91acaee95e579b165ea596381ad55bc8ffcb9f81d7dc00e4847970367f
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-use-of-alcohol-and-drugs-can-lead-people-to-take-3d949d57
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/substrand-intimate-and-sexual-relationships-including-sexual-health-6941749d
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/afc64e91acaee95e579b165ea596381ad55bc8ffcb9f81d7dc00e4847970367f/evidence/7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L267
+    source_artifact: data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl
+    source_sha256: 7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: afc64e91acaee95e579b165ea596381ad55bc8ffcb9f81d7dc00e4847970367f
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/0fe81675d3ba01534d6f90c360bfa94202c5877ce2e41613b5ab4f7e5c70af93
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-use-of-alcohol-and-drugs-can-lead-people-to-take-3d949d57
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/0fe81675d3ba01534d6f90c360bfa94202c5877ce2e41613b5ab4f7e5c70af93/evidence/7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L267
+    source_artifact: data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl
+    source_sha256: 7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: 0fe81675d3ba01534d6f90c360bfa94202c5877ce2e41613b5ab4f7e5c70af93
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/6a3555a85f035e5ebf6d00c93bf713a6ee3840ed821d5a17ea45a12e18dc7251
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-use-of-alcohol-and-drugs-can-lead-people-to-take-3d949d57
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/6a3555a85f035e5ebf6d00c93bf713a6ee3840ed821d5a17ea45a12e18dc7251/evidence/7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L267
+    source_artifact: data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl
+    source_sha256: 7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: 6a3555a85f035e5ebf6d00c93bf713a6ee3840ed821d5a17ea45a12e18dc7251
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d02a91dd757147bd0a3792e03c6068915d5b08246be94ad8899af5c7378343c9
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-use-of-alcohol-and-drugs-can-lead-people-to-take-3d949d57
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d02a91dd757147bd0a3792e03c6068915d5b08246be94ad8899af5c7378343c9/evidence/7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl#L267
+    source_artifact: data/natcurric-2028/subjects/relationships-sex-and-health-education/relationships-sex-and-health-education-knowledge-taxonomy.ttl
+    source_sha256: 7a6a2610943eb1b96363f05af5cc3205f05807ead1840e7a1fb8082a3025ac22
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: d02a91dd757147bd0a3792e03c6068915d5b08246be94ad8899af5c7378343c9
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  route: records/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentGroup
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Design and technology Key Stage 2 - Material, structures and systems
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor:
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-how-inputs-processes-and-outputs-work-together-so-that-6e3c9739
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-how-material-combinations-and-modifications-influence-9ba1a429
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-how-materials-impact-the-natural-and-made-world-including-384306c8
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-how-structural-forms-and-arrangements-affect-stability-e1384c45
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-properties-and-behaviour-of-materials-affect-how-ad3c1a1f
+  https://nationalcurriculum.uk/def/natcurric/includesStrandOrSubStrand:
+  - '@id': https://nationalcurriculum.uk/id/2028/strand-design-and-technology-material-structures-and-systems
+  https://nationalcurriculum.uk/def/natcurric/isContentGroupOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/scheme-ks2-design-and-technology
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/19f12c34820281a7b235cc23c01abf5f35d1f95b27f5e69c2e67f975a1f36b22
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/ContentGroup
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/19f12c34820281a7b235cc23c01abf5f35d1f95b27f5e69c2e67f975a1f36b22/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 19f12c34820281a7b235cc23c01abf5f35d1f95b27f5e69c2e67f975a1f36b22
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ebe7c68ad529377ecba15fbaa7788f65e474f55fc7cb1d9d4f9811670ff3b1cb
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-inputs-processes-and-outputs-work-together-so-that-6e3c9739
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ebe7c68ad529377ecba15fbaa7788f65e474f55fc7cb1d9d4f9811670ff3b1cb/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: ebe7c68ad529377ecba15fbaa7788f65e474f55fc7cb1d9d4f9811670ff3b1cb
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2f46f7c045549e509cc4e2dbbb8aa85b856061de1e1f3dd18131854baa32c872
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-material-combinations-and-modifications-influence-9ba1a429
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2f46f7c045549e509cc4e2dbbb8aa85b856061de1e1f3dd18131854baa32c872/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: 2f46f7c045549e509cc4e2dbbb8aa85b856061de1e1f3dd18131854baa32c872
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4ba198399a8774be1fc126096e09e47b68abccb89bcc1327863c2e23c394e10b
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-materials-impact-the-natural-and-made-world-including-384306c8
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4ba198399a8774be1fc126096e09e47b68abccb89bcc1327863c2e23c394e10b/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: 4ba198399a8774be1fc126096e09e47b68abccb89bcc1327863c2e23c394e10b
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/a529667fef3034c3abf5b3c34bf34102930b4a0c3b197f3a470eeec2fbcc50d6
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-structural-forms-and-arrangements-affect-stability-e1384c45
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/a529667fef3034c3abf5b3c34bf34102930b4a0c3b197f3a470eeec2fbcc50d6/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: a529667fef3034c3abf5b3c34bf34102930b4a0c3b197f3a470eeec2fbcc50d6
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/60338815b7f40dc858b6d60d74aebe4db8afe5cc73e820082eb410cc5c2c51b4
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-how-the-properties-and-behaviour-of-materials-affect-how-ad3c1a1f
+  kind: includesContentDescriptor
+  label: includes content descriptor
+  inverse_label: is content descriptor included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/60338815b7f40dc858b6d60d74aebe4db8afe5cc73e820082eb410cc5c2c51b4/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesContentDescriptor
+    source_value_sha256: 60338815b7f40dc858b6d60d74aebe4db8afe5cc73e820082eb410cc5c2c51b4
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/7015a5d694315578b960d66983e51800a3c83f5b0099afbdf95b21724ec53c46
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: https://nationalcurriculum.uk/def/natcurric/includesStrandOrSubStrand
+  target: https://nationalcurriculum.uk/id/2028/strand-design-and-technology-material-structures-and-systems
+  kind: includesStrandOrSubStrand
+  label: includes strand or sub-strand
+  inverse_label: is strand or sub-strand included by
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/7015a5d694315578b960d66983e51800a3c83f5b0099afbdf95b21724ec53c46/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: https://nationalcurriculum.uk/def/natcurric/includesStrandOrSubStrand
+    source_value_sha256: 7015a5d694315578b960d66983e51800a3c83f5b0099afbdf95b21724ec53c46
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c730ff29a36320eedcf34a8a2fa1e94cacaf5c50971a552d3b0798787d654050
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/contentgroup-ks2-design-and-technology-strand-design-and-technology-material-structures-and-systems
+  predicate: https://nationalcurriculum.uk/def/natcurric/isContentGroupOf
+  target: https://nationalcurriculum.uk/id/2028/scheme-ks2-design-and-technology
+  kind: isContentGroupOf
+  label: is content group of
+  inverse_label: has content group
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c730ff29a36320eedcf34a8a2fa1e94cacaf5c50971a552d3b0798787d654050/evidence/4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl#L129
+    source_artifact: data/natcurric-2028/subjects/design-and-technology/design-and-technology-programme-structure.ttl
+    source_sha256: 4e26628065f4e9fa6b7d74f138b03386e48a41b54c63b51ca06f3973c184eb67
+    source_field: https://nationalcurriculum.uk/def/natcurric/isContentGroupOf
+    source_value_sha256: c730ff29a36320eedcf34a8a2fa1e94cacaf5c50971a552d3b0798787d654050
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/example-058600f1
+  route: records/example-058600f1.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': My friends are coming to play. [describes a plan in progress now]
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Example
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Example - 4
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/examplePosition:
+  - '@value': '4'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/a3457090fff79b4871b0b1f458baf89e21ee80543976f94a4e7a80344fb106f9
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-058600f1
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/Example
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/a3457090fff79b4871b0b1f458baf89e21ee80543976f94a4e7a80344fb106f9/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L61
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: a3457090fff79b4871b0b1f458baf89e21ee80543976f94a4e7a80344fb106f9
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/103979a94f04e075d583a120e7a400d18cc8df96cc8499cf53864c1d0842e19e
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-058600f1
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/103979a94f04e075d583a120e7a400d18cc8df96cc8499cf53864c1d0842e19e/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L61
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 103979a94f04e075d583a120e7a400d18cc8df96cc8499cf53864c1d0842e19e
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/example-5aacc73c
+  route: records/example-5aacc73c.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': He lives in Birmingham. [present tense]
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Example
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Example - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/examplePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/b40aa7f65fb9025fd97481d33ea4168900dae97d4166b8235f38ff2b43a75982
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-5aacc73c
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/Example
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/b40aa7f65fb9025fd97481d33ea4168900dae97d4166b8235f38ff2b43a75982/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L516
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: b40aa7f65fb9025fd97481d33ea4168900dae97d4166b8235f38ff2b43a75982
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/95c7e49996f916edac211fc42b72b868063417528e6372a86f52fd6d3b9ae362
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-5aacc73c
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/95c7e49996f916edac211fc42b72b868063417528e6372a86f52fd6d3b9ae362/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L516
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 95c7e49996f916edac211fc42b72b868063417528e6372a86f52fd6d3b9ae362
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/example-c80a4850
+  route: records/example-c80a4850.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': change, earth systems and interconnections through study of a coastal, glacial or river environment
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Example
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Example - 3
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/examplePosition:
+  - '@value': '3'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/08cd694130df04c9efa388b6eb17c5b22cab43a361d744de98a7ff56ca8480b7
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-c80a4850
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/Example
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/08cd694130df04c9efa388b6eb17c5b22cab43a361d744de98a7ff56ca8480b7/evidence/bebf077c33f3cab282baff7d313010b5f3d3f4699e822911e3c0d423fbb11eeb
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl#L1005
+    source_artifact: data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl
+    source_sha256: bebf077c33f3cab282baff7d313010b5f3d3f4699e822911e3c0d423fbb11eeb
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 08cd694130df04c9efa388b6eb17c5b22cab43a361d744de98a7ff56ca8480b7
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4b9646186b047ee97b310980a15e951a2ce3e9ea4e39db04844065de2e65ec99
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-c80a4850
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4b9646186b047ee97b310980a15e951a2ce3e9ea4e39db04844065de2e65ec99/evidence/bebf077c33f3cab282baff7d313010b5f3d3f4699e822911e3c0d423fbb11eeb
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl#L1005
+    source_artifact: data/natcurric-2028/subjects/geography/geography-knowledge-taxonomy.ttl
+    source_sha256: bebf077c33f3cab282baff7d313010b5f3d3f4699e822911e3c0d423fbb11eeb
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 4b9646186b047ee97b310980a15e951a2ce3e9ea4e39db04844065de2e65ec99
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/example-f3b3bddd
+  route: records/example-f3b3bddd.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': "What is the \U0001D45Bth term of the following linear sequence: −2, 2, 6, 10...?"
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/Example
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Example - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/examplePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/9ed33314a23d1f61ab496076354d64011d83b570b5e0c53a308d7e306c3b53d0
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-f3b3bddd
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/Example
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/9ed33314a23d1f61ab496076354d64011d83b570b5e0c53a308d7e306c3b53d0/evidence/f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L8107
+    source_artifact: data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl
+    source_sha256: f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 9ed33314a23d1f61ab496076354d64011d83b570b5e0c53a308d7e306c3b53d0
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fd3c855b9d4fa03353b13bfbb98bc88f3aca0d10f32a5d72a534db7d2febc35d
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/example-f3b3bddd
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fd3c855b9d4fa03353b13bfbb98bc88f3aca0d10f32a5d72a534db7d2febc35d/evidence/f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl#L8107
+    source_artifact: data/natcurric-2028/subjects/mathematics/mathematics-knowledge-taxonomy.ttl
+    source_sha256: f42a22879ad4b4e35e5635ad6d77e2f5c8e94bd99e470e1b578a95b981698ffd
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: fd3c855b9d4fa03353b13bfbb98bc88f3aca0d10f32a5d72a534db7d2febc35d
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/glossaryterm-computing-b925fc2a
+  route: records/glossaryterm-computing-b925fc2a.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  http://www.w3.org/2004/02/skos/core#definition:
+  - '@value': Computer systems designed to perform tasks that normally require human intelligence, such as recognising speech, generating text, or identifying patterns.
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-computing
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': Artificial intelligence (AI)
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#topConceptOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-computing
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f038deb4fe438ec953853637a9df45aa9ba885c22ebdefeaed654933f0b0c1ba
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-b925fc2a
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f038deb4fe438ec953853637a9df45aa9ba885c22ebdefeaed654933f0b0c1ba/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: f038deb4fe438ec953853637a9df45aa9ba885c22ebdefeaed654933f0b0c1ba
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/cac40fec9d2bebbbcf25d1fb11dd55d87988012c945191272cd2fb2dd4460b93
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-b925fc2a
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/glossary-computing
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/cac40fec9d2bebbbcf25d1fb11dd55d87988012c945191272cd2fb2dd4460b93/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: cac40fec9d2bebbbcf25d1fb11dd55d87988012c945191272cd2fb2dd4460b93
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5305f6ce89184fcc7b4709ef897060d76f349c53f0e6feb2d45c2c80b09adcb8
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-b925fc2a
+  predicate: http://www.w3.org/2004/02/skos/core#topConceptOf
+  target: https://nationalcurriculum.uk/id/2028/glossary-computing
+  kind: topConceptOf
+  label: top concept of
+  inverse_label: incoming · top concept of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5305f6ce89184fcc7b4709ef897060d76f349c53f0e6feb2d45c2c80b09adcb8/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/2004/02/skos/core#topConceptOf
+    source_value_sha256: 5305f6ce89184fcc7b4709ef897060d76f349c53f0e6feb2d45c2c80b09adcb8
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/95b85750011416816aaa6f1d3ce29e8a0c8f2efeb433801dcf03393b6761732a
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-b925fc2a
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/95b85750011416816aaa6f1d3ce29e8a0c8f2efeb433801dcf03393b6761732a/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L818
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 95b85750011416816aaa6f1d3ce29e8a0c8f2efeb433801dcf03393b6761732a
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/glossaryterm-computing-be454a91
+  route: records/glossaryterm-computing-be454a91.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  http://www.w3.org/2004/02/skos/core#definition:
+  - '@value': The practice of protecting digital systems, devices, networks, and data from attack or unauthorised access.
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-computing
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': Cybersecurity
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#topConceptOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-computing
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/77bebb292bf9747b27a6861114bafa26c7606b8be8c6d29be860d321662b7a70
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-be454a91
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/77bebb292bf9747b27a6861114bafa26c7606b8be8c6d29be860d321662b7a70/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L854
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 77bebb292bf9747b27a6861114bafa26c7606b8be8c6d29be860d321662b7a70
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4f5e10cbaf151882df5646934cc824bc9fd1c6f6d09600c5851140b1902de91b
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-be454a91
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/glossary-computing
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4f5e10cbaf151882df5646934cc824bc9fd1c6f6d09600c5851140b1902de91b/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L854
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: 4f5e10cbaf151882df5646934cc824bc9fd1c6f6d09600c5851140b1902de91b
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/667a7e60e7caf55640f6fd35395071777268094d7924e2c047cc92dd68cf1ce7
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-be454a91
+  predicate: http://www.w3.org/2004/02/skos/core#topConceptOf
+  target: https://nationalcurriculum.uk/id/2028/glossary-computing
+  kind: topConceptOf
+  label: top concept of
+  inverse_label: incoming · top concept of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/667a7e60e7caf55640f6fd35395071777268094d7924e2c047cc92dd68cf1ce7/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L854
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/2004/02/skos/core#topConceptOf
+    source_value_sha256: 667a7e60e7caf55640f6fd35395071777268094d7924e2c047cc92dd68cf1ce7
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f16e18948aa9d7af3baefc2a96820a771337ad477ce753476130372f20b59ac0
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-be454a91
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f16e18948aa9d7af3baefc2a96820a771337ad477ce753476130372f20b59ac0/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L854
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: f16e18948aa9d7af3baefc2a96820a771337ad477ce753476130372f20b59ac0
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/glossaryterm-computing-fc990623
+  route: records/glossaryterm-computing-fc990623.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  http://www.w3.org/2004/02/skos/core#definition:
+  - '@value': A programming structure that repeats instructions.
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-computing
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': Loop
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#topConceptOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-computing
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/0fb223372c77835728ecb753aeac3b991580ef1a2364e7f6b8f22bccded62422
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-fc990623
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/0fb223372c77835728ecb753aeac3b991580ef1a2364e7f6b8f22bccded62422/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L1052
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 0fb223372c77835728ecb753aeac3b991580ef1a2364e7f6b8f22bccded62422
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4e195397c67671921da0e8a89331e23d4fe9e263a372492606b935f3b7053739
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-fc990623
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/glossary-computing
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/4e195397c67671921da0e8a89331e23d4fe9e263a372492606b935f3b7053739/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L1052
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: 4e195397c67671921da0e8a89331e23d4fe9e263a372492606b935f3b7053739
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/59841c94e9504333ceb10ff8d9a4d2434a4e579492be590425fd7a0fc6f7b9de
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-fc990623
+  predicate: http://www.w3.org/2004/02/skos/core#topConceptOf
+  target: https://nationalcurriculum.uk/id/2028/glossary-computing
+  kind: topConceptOf
+  label: top concept of
+  inverse_label: incoming · top concept of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/59841c94e9504333ceb10ff8d9a4d2434a4e579492be590425fd7a0fc6f7b9de/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L1052
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: http://www.w3.org/2004/02/skos/core#topConceptOf
+    source_value_sha256: 59841c94e9504333ceb10ff8d9a4d2434a4e579492be590425fd7a0fc6f7b9de
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/8e55c05871e0393d033f4426fd82270632eb58d0cb68ef419fea49b391eb54a6
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-computing-fc990623
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/8e55c05871e0393d033f4426fd82270632eb58d0cb68ef419fea49b391eb54a6/evidence/761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/computing/computing-glossary.ttl#L1052
+    source_artifact: data/natcurric-2028/subjects/computing/computing-glossary.ttl
+    source_sha256: 761413f37f94d9c5bdc8cd4760e0bb3217029bbb2ededd09038bdedf2ff2113a
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 8e55c05871e0393d033f4426fd82270632eb58d0cb68ef419fea49b391eb54a6
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/glossaryterm-english-d555829d
+  route: records/glossaryterm-english-d555829d.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  http://www.w3.org/2004/02/skos/core#definition:
+  - '@value': Articulating ideas, developing understanding and engaging with others through speaking, listening and communication.
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-english
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': Oracy
+    '@language': en
+  http://www.w3.org/2004/02/skos/core#topConceptOf:
+  - '@id': https://nationalcurriculum.uk/id/2028/glossary-english
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/3261fa15ae214a719d4926329476ddd1f5d50b1a96b5310fb1250d8a96b1b0ea
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-english-d555829d
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/GlossaryTerm
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/3261fa15ae214a719d4926329476ddd1f5d50b1a96b5310fb1250d8a96b1b0ea/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L2737
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 3261fa15ae214a719d4926329476ddd1f5d50b1a96b5310fb1250d8a96b1b0ea
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5031906ff737ed2e6e698876284e9d5f5bb1e69f28852195be160bcda067ff82
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-english-d555829d
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/glossary-english
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5031906ff737ed2e6e698876284e9d5f5bb1e69f28852195be160bcda067ff82/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L2737
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: 5031906ff737ed2e6e698876284e9d5f5bb1e69f28852195be160bcda067ff82
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/9c626b41c8872e1cffe8873212d811d73dbc04083b6dca71eceba9e7411656ba
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-english-d555829d
+  predicate: http://www.w3.org/2004/02/skos/core#topConceptOf
+  target: https://nationalcurriculum.uk/id/2028/glossary-english
+  kind: topConceptOf
+  label: top concept of
+  inverse_label: incoming · top concept of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/9c626b41c8872e1cffe8873212d811d73dbc04083b6dca71eceba9e7411656ba/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L2737
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: http://www.w3.org/2004/02/skos/core#topConceptOf
+    source_value_sha256: 9c626b41c8872e1cffe8873212d811d73dbc04083b6dca71eceba9e7411656ba
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/3aa7991cf3ec499c3e688e1b6bd5b52b182771599fb5076a5cb178f29d1770d5
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/glossaryterm-english-d555829d
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/3aa7991cf3ec499c3e688e1b6bd5b52b182771599fb5076a5cb178f29d1770d5/evidence/f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-glossary.ttl#L2737
+    source_artifact: data/natcurric-2028/subjects/english/english-glossary.ttl
+    source_sha256: f9bea82f8cc327936712f843bc14c5f53d1949e9fb73e32f3cb7c5f8bab25b9a
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 3aa7991cf3ec499c3e688e1b6bd5b52b182771599fb5076a5cb178f29d1770d5
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-0b0fae3a
+  route: records/guidance-0b0fae3a.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': This can be explored using body percussion and with untuned percussion instruments.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/77e8020b185523b9154366a8d1fb529a14cf35a6832ab72e484f25d693ca7613
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-0b0fae3a
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/77e8020b185523b9154366a8d1fb529a14cf35a6832ab72e484f25d693ca7613/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L1042
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 77e8020b185523b9154366a8d1fb529a14cf35a6832ab72e484f25d693ca7613
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d39eaca6f93bc0c3a1e50588cf0dd3d06fdd689a9cfddaabe3b9b2c3949cb14f
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-0b0fae3a
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d39eaca6f93bc0c3a1e50588cf0dd3d06fdd689a9cfddaabe3b9b2c3949cb14f/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L1042
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: d39eaca6f93bc0c3a1e50588cf0dd3d06fdd689a9cfddaabe3b9b2c3949cb14f
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-3e75d31e
+  route: records/guidance-3e75d31e.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': This might include poems or songs they have encountered in the wider curriculum or their own poetry.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c0adbdb0e2181b11a4c66104fb4de94c3c155f9e1722200f24a1ffc479e30527
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-3e75d31e
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c0adbdb0e2181b11a4c66104fb4de94c3c155f9e1722200f24a1ffc479e30527/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L4261
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: c0adbdb0e2181b11a4c66104fb4de94c3c155f9e1722200f24a1ffc479e30527
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/baf609ebc065c3dfaa9a60f624404344f7e729323c8b36690f0c2d3e342827d3
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-3e75d31e
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/baf609ebc065c3dfaa9a60f624404344f7e729323c8b36690f0c2d3e342827d3/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L4261
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: baf609ebc065c3dfaa9a60f624404344f7e729323c8b36690f0c2d3e342827d3
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-4ce7befe
+  route: records/guidance-4ce7befe.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Pupils could observe that electrically insulating components have a high resistance, conducting components have a lower resistance and that the bigger the resistance, the smaller the current.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c7195a32c031d729931a7095fddab31935a9a6d0e1f8c87d380edb41089348d3
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-4ce7befe
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/c7195a32c031d729931a7095fddab31935a9a6d0e1f8c87d380edb41089348d3/evidence/da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl#L6037
+    source_artifact: data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl
+    source_sha256: da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: c7195a32c031d729931a7095fddab31935a9a6d0e1f8c87d380edb41089348d3
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/9a512af206849bbb42dfe8c73158587636434a1f0fa813a46d552122e2732da9
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-4ce7befe
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/9a512af206849bbb42dfe8c73158587636434a1f0fa813a46d552122e2732da9/evidence/da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl#L6037
+    source_artifact: data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl
+    source_sha256: da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 9a512af206849bbb42dfe8c73158587636434a1f0fa813a46d552122e2732da9
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-760c2472
+  route: records/guidance-760c2472.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Modelling this supports pupils to understand how writers influence a reader.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/66928781cfa4a18dd2f161c3a3bb5ce266c8fcb26c0433efe1367577e5025213
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-760c2472
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/66928781cfa4a18dd2f161c3a3bb5ce266c8fcb26c0433efe1367577e5025213/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L5500
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 66928781cfa4a18dd2f161c3a3bb5ce266c8fcb26c0433efe1367577e5025213
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fd1284b2e7fef330f0161536c11e9e93c1c8e5979aa06c415299aa44dc81cb3c
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-760c2472
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fd1284b2e7fef330f0161536c11e9e93c1c8e5979aa06c415299aa44dc81cb3c/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L5500
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: fd1284b2e7fef330f0161536c11e9e93c1c8e5979aa06c415299aa44dc81cb3c
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-bbbccce6
+  route: records/guidance-bbbccce6.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': '–cian is used if the root word ends in c or cs. Example words: musician, electrician, magician, politician, mathematician.'
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 5
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '5'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ffe8788768f0af833271ff7c26d9517a1e67ba5b575ab2e03f6ec4d8a360259e
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-bbbccce6
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/ffe8788768f0af833271ff7c26d9517a1e67ba5b575ab2e03f6ec4d8a360259e/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L7061
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: ffe8788768f0af833271ff7c26d9517a1e67ba5b575ab2e03f6ec4d8a360259e
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/31b5a794adc59ad89bcebd997e5179aefdded8eab293844826d59196d5a0d7fe
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-bbbccce6
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/31b5a794adc59ad89bcebd997e5179aefdded8eab293844826d59196d5a0d7fe/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L7061
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 31b5a794adc59ad89bcebd997e5179aefdded8eab293844826d59196d5a0d7fe
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-d45dff3c
+  route: records/guidance-d45dff3c.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Pupils might explore how messages can be communicated through different modes. This could include learning basic sign language or considering how communication changes in contexts such as telephone conversations, where visual cues are not available.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5b50c7e416b2f16d7430f9224fdd66bd78a5a55dc5e6f1b6ff0814fa29507c14
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-d45dff3c
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/5b50c7e416b2f16d7430f9224fdd66bd78a5a55dc5e6f1b6ff0814fa29507c14/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L7523
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 5b50c7e416b2f16d7430f9224fdd66bd78a5a55dc5e6f1b6ff0814fa29507c14
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/6b32f0228fe8809fec088d0e2fc6cec375c48674099927a570e254965e0d4539
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-d45dff3c
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/6b32f0228fe8809fec088d0e2fc6cec375c48674099927a570e254965e0d4539/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L7523
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 6b32f0228fe8809fec088d0e2fc6cec375c48674099927a570e254965e0d4539
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-df459647
+  route: records/guidance-df459647.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Clear planning supports pupils to draft paragraphs with greater confidence.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f8409880f6daf8516a1b4756f570e751121d4068c5801ae4ea75b59e01487fa2
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-df459647
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/f8409880f6daf8516a1b4756f570e751121d4068c5801ae4ea75b59e01487fa2/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L7803
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: f8409880f6daf8516a1b4756f570e751121d4068c5801ae4ea75b59e01487fa2
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/826e6e603fa48a8eaf239a629e14476d6755a91e1514aeb0ff9babf22545897c
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-df459647
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/826e6e603fa48a8eaf239a629e14476d6755a91e1514aeb0ff9babf22545897c/evidence/4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl#L7803
+    source_artifact: data/natcurric-2028/subjects/english/english-knowledge-taxonomy.ttl
+    source_sha256: 4c7326ac42b865ef5fbadf68ce0fd819ec4d90c131c36168978e904fa96b7723
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 826e6e603fa48a8eaf239a629e14476d6755a91e1514aeb0ff9babf22545897c
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/guidance-ebef5e7e
+  route: records/guidance-ebef5e7e.md
+  core_role: concept
+  http://purl.org/dc/terms/description:
+  - '@value': Pupils could link water's properties to reactions of acids and consider how water’s ability to dissolve gases links to climate change through the acidification of the oceans.
+    '@language': en
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  http://www.w3.org/2000/01/rdf-schema#label:
+  - '@value': Guidance - 1
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/guidancePosition:
+  - '@value': '1'
+    '@type': http://www.w3.org/2001/XMLSchema#positiveInteger
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fecc96ddb5c00ba6ab19e96084158189e2bd9557c3b2eaa82c8bdaba3a8c654c
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-ebef5e7e
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SupportingGuidance
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/fecc96ddb5c00ba6ab19e96084158189e2bd9557c3b2eaa82c8bdaba3a8c654c/evidence/da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl#L7521
+    source_artifact: data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl
+    source_sha256: da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: fecc96ddb5c00ba6ab19e96084158189e2bd9557c3b2eaa82c8bdaba3a8c654c
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/b8470a92f3ade54989f7299cc6eeec971f37e715bd9325321a04cdba5a19f600
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/guidance-ebef5e7e
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/b8470a92f3ade54989f7299cc6eeec971f37e715bd9325321a04cdba5a19f600/evidence/da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl#L7521
+    source_artifact: data/natcurric-2028/subjects/the-sciences/the-sciences-knowledge-taxonomy.ttl
+    source_sha256: da8e4a3424cbaf475844e37b82de14db75169ba4ff6c407fc30f2558d395fbfb
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: b8470a92f3ade54989f7299cc6eeec971f37e715bd9325321a04cdba5a19f600
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://nationalcurriculum.uk/id/2028/subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2
+  route: records/subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2.md
+  core_role: concept
+  http://www.w3.org/1999/02/22-rdf-syntax-ns#type:
+  - '@id': http://www.w3.org/2004/02/skos/core#Concept
+  - '@id': https://nationalcurriculum.uk/def/natcurric/SubContentDescriptor
+  http://www.w3.org/2004/02/skos/core#broader:
+  - '@id': https://nationalcurriculum.uk/id/2028/contentdescriptor-listen-attentively-using-musical-vocabulary-when-recalling-2da25c98
+  http://www.w3.org/2004/02/skos/core#inScheme:
+  - '@id': https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  http://www.w3.org/2004/02/skos/core#prefLabel:
+  - '@value': pulse, metre, tempo and rhythm
+    '@language': en
+  https://nationalcurriculum.uk/def/natcurric/hasPupilTier:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus:
+  - '@id': https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/3ad146a5589c7d77968dcce30e860e5be0c021bf88608567c5927336c31bb63d
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2
+  predicate: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+  target: https://nationalcurriculum.uk/def/natcurric/SubContentDescriptor
+  kind: type
+  label: has type
+  inverse_label: type of
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/3ad146a5589c7d77968dcce30e860e5be0c021bf88608567c5927336c31bb63d/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L1501
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    source_value_sha256: 3ad146a5589c7d77968dcce30e860e5be0c021bf88608567c5927336c31bb63d
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/21c02fe548e957ae756cf6972e6c51303cac3cada6f008cfa6823ee5e6788cdf
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2
+  predicate: http://www.w3.org/2004/02/skos/core#broader
+  target: https://nationalcurriculum.uk/id/2028/contentdescriptor-listen-attentively-using-musical-vocabulary-when-recalling-2da25c98
+  kind: broader
+  label: broader concept
+  inverse_label: narrower concept
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/21c02fe548e957ae756cf6972e6c51303cac3cada6f008cfa6823ee5e6788cdf/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L1501
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#broader
+    source_value_sha256: 21c02fe548e957ae756cf6972e6c51303cac3cada6f008cfa6823ee5e6788cdf
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d6486f63a68b8ded6848f8c5bdf15a512e5fc344680e2a24aa837e5ea1fa3b21
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2
+  predicate: http://www.w3.org/2004/02/skos/core#inScheme
+  target: https://nationalcurriculum.uk/id/2028/knowledge-taxonomy
+  kind: inScheme
+  label: in concept scheme
+  inverse_label: scheme contains
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/d6486f63a68b8ded6848f8c5bdf15a512e5fc344680e2a24aa837e5ea1fa3b21/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L1501
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: http://www.w3.org/2004/02/skos/core#inScheme
+    source_value_sha256: d6486f63a68b8ded6848f8c5bdf15a512e5fc344680e2a24aa837e5ea1fa3b21
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/887bd9e46ba65d60e731bd2a3516ab12c7f936908dc74cb7582600dee8eec68f
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+  target: https://nationalcurriculum.uk/def/natcurric/ContentForAllPupils
+  kind: hasPupilTier
+  label: has pupil tier
+  inverse_label: incoming · has pupil tier
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/887bd9e46ba65d60e731bd2a3516ab12c7f936908dc74cb7582600dee8eec68f/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L1501
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasPupilTier
+    source_value_sha256: 887bd9e46ba65d60e731bd2a3516ab12c7f936908dc74cb7582600dee8eec68f
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.
+- '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2f1ba281b5858c98518487a23dc189fee5a96e30c5be7beb8585adecc22c2849
+  '@type':
+  - RelationshipAssertion
+  - rdf:Statement
+  source: https://nationalcurriculum.uk/id/2028/subcontentdescriptor-pulse-metre-tempo-and-rhythm-f5c223e2
+  predicate: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+  target: https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent
+  kind: hasStatutoryStatus
+  label: has statutory status
+  inverse_label: incoming · has statutory status
+  assertion_status: official
+  assertion_scope: real-world
+  authority:
+    class: official
+    label: Department for Education · consultation draft
+    source: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/README.md
+  derivation: https://chris-page-gov.github.io/okf-uk-national-curriculum/method/transcribed-rdf
+  observed_at: '2026-12-08T01:08:00Z'
+  evidence:
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/assertion/2f1ba281b5858c98518487a23dc189fee5a96e30c5be7beb8585adecc22c2849/evidence/ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    type: TurtleStatement
+    url: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl#L1501
+    source_artifact: data/natcurric-2028/subjects/music/music-knowledge-taxonomy.ttl
+    source_sha256: ee621cd1221050fd35ad04edacc12b308007f12a596716d982831b5a5a58cea8
+    source_field: https://nationalcurriculum.uk/def/natcurric/hasStatutoryStatus
+    source_value_sha256: 2f1ba281b5858c98518487a23dc189fee5a96e30c5be7beb8585adecc22c2849
+    source_value_hash_canonicalization: UTF-8 compact JSON array of three absolute IRIs plus LF
+    retrieved_at: '2026-12-08T01:08:00Z'
+  rights:
+    source: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+    assertion: Contains public sector information licensed under the Open Government Licence v3.0.

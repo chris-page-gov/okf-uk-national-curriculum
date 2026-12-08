@@ -1,0 +1,14 @@
+Source: docs/user-guide/sparql-examples.md lines 48-60; upstream commit bbeadfe17683104f1cefe6bbd226fbb6de5a6870; SHA-256 cd229f22a59ac6ae8b441599dc98ac090688c5fc009f2855de846a738615e5be.
+48: ### Follow the stated direction
+49: 
+50: Each link is stated in **one direction** in the data (see
+51: [Object properties](data-model.md#object-properties)). The ontology defines an inverse for every
+52: link but `natcurric:hasPupilTier` and `natcurric:hasStatutoryStatus`, but the inverse is not in
+53: the data and no store used here infers it. So:
+54: 
+55: - use the stated property, for example `?scheme natcurric:isSchemeOf nat:subject-history`;
+56: - or follow it backwards with an inverse path,
+57:   `nat:subject-history ^natcurric:isSchemeOf ?scheme`;
+58: - do not use the inverse property: `nat:subject-history natcurric:hasScheme ?scheme` returns
+59:   nothing.
+60: 

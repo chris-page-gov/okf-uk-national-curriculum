@@ -1,16 +1,17 @@
 # Repository status
 
-- Lifecycle: initialisation only
-- Acquisition: disabled
-- Generation: disabled
-- CI: scaffolded but disabled
-- Remote creation, push and publication: never performed by the scaffolder
-- Next gate: review this bootstrap, make the initialisation-only default-branch
-  commit, configure required checks, then open domain work on a feature branch
-
 ## BOOT-01 — Review the producer foundations
 
-The producer maintainer owns this open item. Review the declared source
-boundary and disabled publication settings. Close BOOT-01 when the review
-records the decision, the checked commit and its evidence. Keep this heading
-when the item closes so earlier handovers still reach the decision.
+Closed on 8 December 2026. The initial main commit was `38f5d334d9f1a10a9e76074ea7300fd1a1b998fc`. The first edition implements a separate read-only producer for the England consultation draft. Release candidates use manual, exact-byte checks. [Bootstrap record](validation/bootstrap.json) · [Publication contract](okf.publication.json)
+
+## CUR-01 — Edition 0.1.0
+
+The producer maintainer owns source, graph, runtime and deployment checks. Each graph rebuild starts from the immutable source inventory. Change the edition only after checking new source terms, identifying additions and removals, and rerunning the consumer, persona and release checks. [Reproduction and evidence](docs/verification.md)
+
+## CUR-02 — Practitioner evaluation
+
+Open. Educators, learners and other constituents can complete a blind case through the evaluation harness. Record observed answers and criterion-level marks with consent. Classroom suitability and learning impact require direct evidence. The evaluation guide distinguishes completed client trials, failed attempts and unobserved human tasks. [Evaluation guide](docs/evaluation.md)
+
+## CUR-03 — Historical interoperability
+
+Open. The Warwickshire record documents SIF for school data exchange. A platform design brief or procurement specification identifying its content or learning design standard would complete the historical account. [Source and context](research/international.md#warwickshire)

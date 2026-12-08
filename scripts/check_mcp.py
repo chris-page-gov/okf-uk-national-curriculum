@@ -1,0 +1,57 @@
+"""Run a curriculum evidence journey over the MCP stdio transport."""
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+
+async def check():
+    server = Path(__file__).with_name("mcp_server.py")
+    params = StdioServerParameters(command=sys.executable, args=[str(server)])
+    async with stdio_client(params) as channels, ClientSession(*channels) as client:
+        await client.initialize()
+        names = sorted(t.name for t in (await client.list_tools()).tools)
+
+        async def call(tool, **kwargs):
+            result = await client.call_tool(tool, kwargs)
+            assert not result.isError, result.content
+            return json.loads(result.content[0].text)
+
+        search = await call(
+            "search_curriculum",
+            query="incorrect or misleading",
+            subject="Computing",
+            stage="Key Stage 1",
+        )
+        descriptor = "contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4"
+        assert any(r["id"] == descriptor for r in search["records"])
+        links = await call(
+            "curriculum_links", identifier=descriptor, predicate="hasExample"
+        )
+        example = links["links"][0]["record"]
+        assert example == "example-e464b43d"
+        value = await call("read_curriculum", identifier=example)
+        trail = await call(
+            "curriculum_trail", start=example, target=descriptor, max_steps=1
+        )
+        assert trail["path"][0]["direction"] == "in"
+        assert value["source"][0]["x-sha256"] and "#L" in value["source"][0]["resource"]
+        return {
+            "status": "passed",
+            "transport": "stdio",
+            "tools": names,
+            "source_revision": search["source_revision"],
+            "descriptor": descriptor,
+            "example": example,
+            "assertion": links["links"][0]["assertion"]["@id"],
+            "source_citation": value["source"][0]["resource"],
+            "reverse_traversal": trail["path"][0]["direction"],
+        }
+
+
+if __name__ == "__main__":
+    print(json.dumps(asyncio.run(check()), indent=2))

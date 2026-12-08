@@ -1,0 +1,31 @@
+{
+  "contract_schema": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/repository-contract.schema.json",
+  "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
+  "repositories": [
+    {
+      "contract_schema": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/repository-contract.schema.json",
+      "core_version": "0.3",
+      "errors": [],
+      "migration_warning_count": 0,
+      "path": ".",
+      "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
+      "relationship_files_declared": 98,
+      "relationship_rows_sampled": 300,
+      "relationship_schemas_checked": 1,
+      "repository": "okf-uk-national-curriculum",
+      "semantic_assertions_sampled": 331,
+      "semantic_documents_checked": 11,
+      "semantic_state": "generated-yaml-ld-sharded-graph",
+      "status": "conformant",
+      "validation_error_count": 0,
+      "warnings": []
+    }
+  ],
+  "schema": "okf-repository-reconciliation-report.v1",
+  "summary": {
+    "conformant": 1,
+    "migration": 0,
+    "non_conformant": 0,
+    "repositories": 1
+  }
+}

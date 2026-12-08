@@ -1,0 +1,37 @@
+---
+type: SubStrand
+title: Britain, Europe and the world c. 1918 to the present
+status: draft
+generated:
+  at: '2026-12-08T01:08:00Z'
+  by: curriculum-okf/0.1.0
+sources:
+- id: turtle-1
+  resource: https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl#L2191
+  x-sha256: 838508fae82b36dde9bf2a83a1f55ae340224c8210b81cfc5ff89cfd776d98bb
+x-iri: https://nationalcurriculum.uk/id/2028/substrand-britain-europe-and-the-world-c-1918-to-the-present-36cca814
+x-draft-scope: England, consultation draft 2028
+---
+
+# Britain, Europe and the world c. 1918 to the present
+
+England's consultation draft for proposed first teaching in 2028. Source edition 0.1.0.
+
+## Source values
+
+- **pref label** (en) · Britain, Europe and the world c. 1918 to the present
+- **descriptor stem** (en) · Pupils should be taught
+
+## Linked records
+
+- type · [Sub-Strand](vocabulary-SubStrand.md)
+- broader · [Substantive knowledge in history](strand-history-substantive-knowledge-in-history.md)
+- in scheme · [Knowledge taxonomy of the national curriculum in England](knowledge-taxonomy.md)
+- narrower · [Britain, Europe and the world c. 1918 to the present. Pupils should come to understand the major political, social and economic changes in Britain and the key transformations that have shaped the modern world, including the Holocaust and the Second World War. Teachers should incorporate local history where appropriate.](contentdescriptor-britain-europe-and-the-world-c-1918-to-the-present-pupils-680a842c.md)
+- has statutory status · [Draft statutory content](vocabulary-DraftStatutoryContent.md)
+
+## Evidence
+
+- [Pinned Turtle source 1](https://github.com/chris-page-gov/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/data/natcurric-2028/subjects/history/history-knowledge-taxonomy.ttl#L2191)
+
+Contains public sector information licensed under the Open Government Licence v3.0.

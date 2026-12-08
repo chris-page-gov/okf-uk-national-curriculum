@@ -1,0 +1,18 @@
+'@context':
+  schema: https://schema.org/
+  dcterms: http://purl.org/dc/terms/
+  teaches: {'@id': schema:teaches, '@type': '@id'}
+  assesses: {'@id': schema:assesses, '@type': '@id'}
+  references: {'@id': dcterms:references, '@type': '@id'}
+  name: schema:name
+  description: schema:description
+'@graph':
+  - '@id': https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthrough.html#activity
+    '@type': schema:LearningResource
+    name: Check the robot's description
+    description: "Place a red circle beside two blue squares. Read aloud an invented machine description saying there are three blue squares. Ask the child to point, speak, draw or use counters to show what they can check. Ask which words to change and why. Award one point for noticing the disagreement, one for identifying two blue squares and one for explaining how checking the layout helped. Record only an anonymous task outcome."
+    teaches: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+    assesses: https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4
+    references:
+      - https://udlguidelines.cast.org/
+      - https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/metacognition-and-self-regulation

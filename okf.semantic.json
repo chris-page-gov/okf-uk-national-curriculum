@@ -1,32 +1,147 @@
 {
   "schema": "okf-repository-semantic-contract.v2",
   "repository": {
-    "name": "okf-bundle",
-    "role": "governed-producer",
-    "root_index": "README.md"
+    "name": "okf-uk-national-curriculum",
+    "role": "large-corpus-producer",
+    "root_index": "bundle/index.md"
   },
   "okf_core": {
     "version": "0.3",
     "specification": "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md",
-    "status": "migration"
+    "status": "conformant"
   },
   "semantic_layer": {
     "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
-    "state": "migration",
+    "state": "generated-yaml-ld-sharded-graph",
     "authoritative_inputs": [
-      "source/"
+      "source/upstream/",
+      "source/inventory.json",
+      "source/editorial/learning.yamlld",
+      "source/editorial/standards.yamlld",
+      "evaluation/persona-cases.json",
+      "evaluation/cases.json"
     ],
-    "outputs": [],
+    "outputs": [
+      {
+        "path": "examples/ai-at-key-stage-1.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "examples/ai-at-key-stage-1.jsonld",
+        "role": "semantic-json-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/linked/*.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/linked/*.jsonld.gz",
+        "role": "semantic-json-ld-shards",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/manifest.json",
+        "role": "semantic-manifest",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/predicates.json",
+        "role": "predicate-registry",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/iri-routes.json",
+        "role": "iri-route-registry",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "validation/graph.json",
+        "role": "semantic-validation",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "okf-explorer.json",
+        "role": "explorer-runtime",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/explorer/runtime.json",
+        "role": "relationship-runtime-manifest",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/explorer/incident/manifest.json",
+        "role": "relationship-route-locator",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/explorer/incident/bucket-*.json.gz",
+        "role": "relationship-route-locator",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "data/explorer/official/*.json.gz",
+        "role": "relationship-runtime",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "profiles/runtime/*.schema.json",
+        "role": "relationship-runtime-schema",
+        "generated": false,
+        "required": true
+      },
+      {
+        "path": "profiles/bundle-wiki/v1/semantic-assertion.schema.json",
+        "role": "relationship-schema",
+        "generated": false,
+        "required": true
+      },
+      {
+        "path": "examples/personas.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "examples/personas.jsonld",
+        "role": "semantic-json-ld",
+        "generated": true,
+        "required": true
+      },
+      {
+        "path": "source/editorial/standards.yamlld",
+        "role": "semantic-yaml-ld",
+        "generated": false,
+        "required": true
+      }
+    ],
     "context_policy": "pinned-local-contexts-no-browser-remote-expansion",
     "identity_policy": "absolute-semantic-iri-plus-validated-local-route",
     "limitations": [
-      "The bootstrap declares a migration boundary only; no semantic corpus or assertion has been reviewed."
+      "Qualified edges connect two named curriculum records. The source-faithful distributions also retain blank nodes, literal attributes and catalogue metadata.",
+      "The source describes England’s 2028 consultation proposals."
     ]
   },
   "relationship_contract": {
     "schema": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v1/semantic-assertion.schema.json",
-    "authoring": "runtime-assertion-migration",
-    "direct_triple_policy": "migration-pending",
+    "authoring": "generated-yaml-ld-sharded-assertion-graph",
+    "direct_triple_policy": "generated-from-one-assertion-source-across-pinned-shards",
     "predicate_policy": "absolute-iri",
     "required_fields": [
       "id",
@@ -48,13 +163,22 @@
     ]
   },
   "tooling": {
-    "setup": [],
-    "build": [],
-    "check": []
+    "setup": [
+      "uv sync --locked"
+    ],
+    "build": [
+      "uv run --locked python scripts/build.py",
+      "uv run --locked python scripts/build_explorer.py --explorer ../okf-explorer",
+      "uv run --locked python scripts/editorial.py",
+      "uv run --locked python scripts/evaluation_graph.py"
+    ],
+    "check": [
+      "uv run --locked python scripts/check.py"
+    ]
   },
   "reader": {
     "consumer": "https://chris-page-gov.github.io/okf-explorer/",
-    "delivery": "yaml-ld-small-graph",
+    "delivery": "json-large-corpus-chunks",
     "preserves": [
       "direction",
       "semantic-identities",

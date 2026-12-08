@@ -1,0 +1,24 @@
+[
+  {
+    "descriptor": "https://nationalcurriculum.uk/id/2028/contentdescriptor-be-aware-that-computers-can-be-designed-to-perform-tasks-27e465eb",
+    "descriptorStatus": "https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent",
+    "example": "https://nationalcurriculum.uk/id/2028/example-31fbc8cd",
+    "exampleStatus": "https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent"
+  },
+  {
+    "descriptor": "https://nationalcurriculum.uk/id/2028/contentdescriptor-identify-common-uses-of-ai-technology-in-everyday-life-5571fc0d",
+    "descriptorStatus": "https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent",
+    "example": "https://nationalcurriculum.uk/id/2028/example-8f37798a",
+    "exampleStatus": "https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent"
+  },
+  {
+    "descriptor": "https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-ai-technology-uses-patterns-in-data-to-sort-341d17b3",
+    "descriptorStatus": "https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent"
+  },
+  {
+    "descriptor": "https://nationalcurriculum.uk/id/2028/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4",
+    "descriptorStatus": "https://nationalcurriculum.uk/def/natcurric/DraftStatutoryContent",
+    "example": "https://nationalcurriculum.uk/id/2028/example-e464b43d",
+    "exampleStatus": "https://nationalcurriculum.uk/def/natcurric/DraftNonStatutoryContent"
+  }
+]

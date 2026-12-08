@@ -12,3 +12,8 @@ __pycache__/
 _site/
 generated/
 release-assurance/tmp/
+
+.ruff_cache/
+
+# Trial keys stay with the evaluator until marking and adjudication are complete.
+evaluation/blind-key-*.json

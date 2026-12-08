@@ -1,0 +1,7 @@
+# Contributing
+
+For a problem in this independent edition, open an issue here with the source release, curriculum identifier, expected result and the relevant page or command. Proposed changes to the builder, navigation and evaluation should include a reproducing check. Treat exact curriculum wording, language tags, source IRIs and the distinctions between descriptors, examples and guidance as source data.
+
+Oak welcomes issues about its data, model or documentation. Search its existing issues and include the release and the affected file or IRI. Oak does not accept upstream pull requests during the draft. Corrections are made through subsequent releases. DfE owns decisions about programme content and welcomes feedback through its consultation. [Oak contribution guidance](https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/CONTRIBUTING.md) · [DfE consultation](https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child)
+
+Use a private report for security issues, possible rights infringements or material that should be removed. Keep pupil, family and staff information out of examples, evaluation submissions and public issues. [Local security policy](SECURITY.md) · [Oak private reporting routes](https://github.com/oaknational/national-curriculum-dataset/blob/bbeadfe17683104f1cefe6bbd226fbb6de5a6870/SECURITY.md)
